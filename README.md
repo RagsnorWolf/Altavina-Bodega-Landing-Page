@@ -213,8 +213,8 @@ Servidor local: `node _kit/serve.mjs altavina 4175` desde la raíz del bench.
 
 | Chequeo | Comando | Resultado |
 |---|---|---|
-| Interacción v5 | `node qa/interactions.mjs http://127.0.0.1:4175` | _(completar)_ |
-| Crawl de 27 páginas | `node qa/crawl.mjs http://127.0.0.1:4175` | _(completar)_ |
+| Interacción v5 | `node qa/interactions.mjs http://127.0.0.1:4175` | `CHECKS 26 · FAIL 0` (hero, turntable, catálogo, 3 fichas con render, visor, móvil 390, reduced-motion, consola limpia) |
+| Crawl de 27 páginas | `node qa/crawl.mjs http://127.0.0.1:4175` | `TOTAL 27 · FAIL 0` (0 imágenes rotas, 0 overflow, 0 errores de consola, 0 HTTP ≥ 400) |
 | Ids y anclas | sonda propia | 27 páginas, 169 ids, 0 duplicados, 0 anclas huérfanas |
 | Publicado | deploy Vercel `altavina.vercel.app` | _(completar)_ |
 
