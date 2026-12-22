@@ -125,6 +125,8 @@ altavina/
                           consola, HTTP)
     interactions.mjs      QA de interacción v5 (carrusel, giro, teclado, catálogo,
                           fichas, visor, móvil 390, reduced-motion)
+    csp.mjs               valida que la CSP de vercel.json autorice el script inline
+                          (hash sha256) de las 27 páginas y que no haya handlers on*
     bottles.mjs           renderiza bottleSvg a PNG 2x con fondo transparente
   vendor/gsap/            gsap.min.js + ScrollTrigger.min.js
   CREDITS.md · DIRECTION.md · README.md
@@ -216,7 +218,8 @@ Servidor local: `node _kit/serve.mjs altavina 4175` desde la raíz del bench.
 | Interacción v5 | `node qa/interactions.mjs http://127.0.0.1:4175` | `CHECKS 26 · FAIL 0` (hero, turntable, catálogo, 3 fichas con render, visor, móvil 390, reduced-motion, consola limpia) |
 | Crawl de 27 páginas | `node qa/crawl.mjs http://127.0.0.1:4175` | `TOTAL 27 · FAIL 0` (0 imágenes rotas, 0 overflow, 0 errores de consola, 0 HTTP ≥ 400) |
 | Ids y anclas | sonda propia | 27 páginas, 169 ids, 0 duplicados, 0 anclas huérfanas |
-| Publicado | deploy Vercel `altavina.vercel.app` | _(completar)_ |
+| CSP vs. HTML | `node qa/csp.mjs` | 27 páginas · 27 scripts inline · 1 hash autorizado (`sha256-QjKj/ggDKFnOMIOIiazoomH5Dx675xXy3SoYsjIIzxY=`) · 0 handlers `on*` |
+| Publicado | deploy Vercel `altavina.vercel.app` (conectado a `main` del repo) | crawl en vivo `TOTAL 27 · FAIL 0`; interacción en vivo `CHECKS 26 · FAIL 0`; CSP activa con el script inline autorizado (`html.no-js` → `js`), cabeceras HSTS / Permissions-Policy / caché por asset verificadas y 404 personalizado con estado 404 |
 
 ## Notas honestas
 
