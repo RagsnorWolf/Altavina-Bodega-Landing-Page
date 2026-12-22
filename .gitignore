@@ -10,3 +10,6 @@ node_modules/
 # - textures/: etiquetas PNG que genera tools/blender/label.py a partir de tools/fonts-master/
 tools/blender/hdri/
 tools/blender/textures/
+
+.vercel
+.env*
