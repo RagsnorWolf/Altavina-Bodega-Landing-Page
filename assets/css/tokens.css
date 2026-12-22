@@ -1,0 +1,72 @@
+/* ALTAVIÑA — tokens. Un solo acento saturado; dos temas (noche / papel). */
+
+:root {
+  color-scheme: dark;
+
+  --font-display: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --font-sans: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+
+  --bg: #0a0807;
+  --bg-2: #0f0b09;
+  --surface: #161110;
+  --surface-2: #1e1714;
+  --ink: #f3ead9;
+  --ink-soft: #c9b9a2;
+  --muted: #9b8a76;
+  --line: rgba(243, 234, 217, 0.14);
+  --line-strong: rgba(243, 234, 217, 0.28);
+  --accent: #b23a2b;
+  --accent-deep: #8e2a1e;
+  --accent-text: #e6856e;
+  --accent-ink: #f8efe4;
+  --foil: #c9a227;
+  --success: #2f7d5b;
+  --warn: #b8802a;
+  --error: #e0796f;
+
+  --gutter: clamp(1.25rem, 4.4vw, 3.5rem);
+  --max: 1320px;
+  --gap: clamp(1rem, 1.7vw, 1.75rem);
+
+  --step--1: 0.8125rem;
+  --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+  --step-1: clamp(1.125rem, 1.05rem + 0.35vw, 1.25rem);
+  --step-2: clamp(1.35rem, 1.2rem + 0.8vw, 1.75rem);
+  --step-3: clamp(1.75rem, 1.4rem + 1.5vw, 2.5rem);
+  --step-4: clamp(2.3rem, 1.7rem + 2.8vw, 4rem);
+  --step-5: clamp(3rem, 2rem + 5vw, 6.5rem);
+
+  --dur-1: 120ms;
+  --dur-2: 220ms;
+  --dur-3: 420ms;
+  --dur-4: 760ms;
+  --dur-5: 1200ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+  --r: 2px;
+  --header-h: 74px;
+}
+
+.theme-paper {
+  color-scheme: light;
+  --bg: #f2e9da;
+  --bg-2: #eadfcc;
+  --surface: #f8f2e6;
+  --surface-2: #fdf9f0;
+  --ink: #17110d;
+  --ink-soft: #3f352c;
+  --muted: #665b4e;
+  --line: rgba(23, 17, 13, 0.2);
+  --line-strong: rgba(23, 17, 13, 0.42);
+  --accent: #96291c;
+  --accent-deep: #761e14;
+  --accent-text: #86231a;
+  --accent-ink: #f8f1e7;
+  --foil: #8a6a1c;
+  --success: #256347;
+  --warn: #8a5c14;
+  --error: #a4261b;
+}

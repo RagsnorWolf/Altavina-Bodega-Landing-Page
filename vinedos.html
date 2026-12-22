@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="es-AR" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Los viñedos — Altavina</title>
+  <meta name="description" content="Mapa interactivo de las ocho parcelas de Altavina en Los Chacayes: altitud, suelo, superficie y el vino que sale de cada bloque. Bodega ficticia de demostración.">
+  <link rel="canonical" href="https://altavina.vercel.app/vinedos.html">
+  <meta name="theme-color" content="#0a0807">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Altavina">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:title" content="Los viñedos — Altavina">
+  <meta property="og:description" content="Mapa interactivo de las ocho parcelas de Altavina en Los Chacayes: altitud, suelo, superficie y el vino que sale de cada bloque. Bodega ficticia de demostración.">
+  <meta property="og:url" content="https://altavina.vercel.app/vinedos.html">
+  <meta property="og:image" content="https://altavina.vercel.app/assets/img/photos/vinedo-andes-1600.webp">
+  <meta property="og:image:alt" content="Hileras de viña frente a la cordillera de los Andes (fotografía de ambientación)">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" as="image" type="image/webp" imagesrcset="assets/img/photos/vinedo-andes-640.webp 640w, assets/img/photos/vinedo-andes-1000.webp 1000w, assets/img/photos/vinedo-andes-1600.webp 1600w" imagesizes="100vw" fetchpriority="high">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="preload" href="assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/fraunces-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script>document.documentElement.classList.replace("no-js","js");</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Los viñedos — Altavina","description":"Mapa interactivo de las ocho parcelas de Altavina en Los Chacayes: altitud, suelo, superficie y el vino que sale de cada bloque. Demostración.","url":"https://altavina.vercel.app/vinedos.html","inLanguage":"es-AR","isPartOf":{"@type":"WebSite","name":"Altavina","url":"https://altavina.vercel.app"},"mainEntity":{"@type":"ItemList","numberOfItems":8,"itemListElement":[{"@type":"ListItem","position":1,"name":"Parcela 9 · La Alta — Gran Altavina","url":"https://altavina.vercel.app/vino-gran-altavina.html"},{"@type":"ListItem","position":2,"name":"Parcela 0 · El casco — Reserva de Familia","url":"https://altavina.vercel.app/vino-reserva-de-familia.html"},{"@type":"ListItem","position":3,"name":"Parcela 7 · Piedra Negra — Piedra Negra","url":"https://altavina.vercel.app/vino-piedra-negra.html"},{"@type":"ListItem","position":4,"name":"Parcela 1 · Cota 1180 — Cota 1180","url":"https://altavina.vercel.app/vino-cota-1180.html"},{"@type":"ListItem","position":5,"name":"Parcela 2 · Bajo el molino — Blanco de Altura","url":"https://altavina.vercel.app/vino-blanco-de-altura.html"},{"@type":"ListItem","position":6,"name":"Parcela 4 — Altavina Malbec","url":"https://altavina.vercel.app/vino-altavina-malbec.html"},{"@type":"ListItem","position":7,"name":"Parcela 4 · bloque norte — Rosado de Noche","url":"https://altavina.vercel.app/vino-rosado-de-noche.html"},{"@type":"ListItem","position":8,"name":"Parcelas 2 y 5 — Método Tradicional","url":"https://altavina.vercel.app/vino-metodo-tradicional.html"}]}}</script>
+</head>
+<body data-page="vinedos">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="hdr">
+  <div class="hdr__in">
+    <a class="brand" href="index.html">
+      <span class="brand__mark">ALTAVIÑA</span>
+      <span class="brand__sub">Bodega de altura · Valle de Uco</span>
+    </a>
+    <nav class="hdr__nav" aria-label="Navegación principal">
+      <a href="vinos.html">Vinos</a>
+      <a href="bodega.html">Bodega</a>
+      <a href="vinedos.html" aria-current="page">Viñedos</a>
+      <a href="experiencias.html">Experiencias</a>
+      <a href="club.html">Club</a>
+      <a href="contacto.html">Contacto</a>
+    </nav>
+    <div class="hdr__actions">
+      <button class="icon-btn" type="button" data-open-search aria-label="Buscar en el sitio">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      </button>
+      <button class="hdr__shop" type="button" data-open-cart aria-label="Abrir tu selección">
+        <span class="hdr__shop-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5.5 8.5h13l-1 11.5h-11z"/><path d="M9 8.5V6.8a3 3 0 0 1 6 0v1.7"/></svg></span>
+        <span class="hdr__shop-label">Selección</span>
+        <span data-cart-count data-empty="true">0</span>
+      </button>
+      <button class="menu-btn" type="button" data-menu-open aria-expanded="false" aria-controls="menu">
+        Menú
+        <span class="menu-btn__bars" aria-hidden="true"><span></span><span></span></span>
+      </button>
+    </div>
+  </div>
+</header>
+<aside class="altimeter" data-altimeter aria-hidden="true">
+  <span class="altimeter__now" data-alt-now>1.180</span>
+  <span class="altimeter__unit">m s.n.m.</span>
+  <div class="altimeter__track"><span class="altimeter__dot" data-alt-dot></span></div>
+  <span class="altimeter__label" data-alt-label>Cota 1.180</span>
+</aside>
+<main id="contenido">
+  <section class="page-head">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Migas de pan"><a href="index.html">Inicio</a><span aria-hidden="true">/</span><span aria-current="page">Viñedos</span></nav>
+    <div class="page-head__grid">
+      <div>
+        <p class="eyebrow eyebrow--accent">Los viñedos</p>
+        <h1 id="page-title" class="section-title">Ocho parcelas.<br>Un solo <em>mapa</em>.</h1>
+      </div>
+      <div class="page-head__aside">
+        <p>84 hectáreas divididas en ocho bloques entre 1.180 y 1.210 metros. Cada uno tiene su suelo, su exposición y su vino. Tocá una parcela del mapa para leer su ficha.</p>
+        <p class="mono muted" style="margin-top:1rem">33°43′S · 69°23′W · 84 ha</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+  <figure class="photo-band">
+    <img class="photo" src="assets/img/photos/vinedo-andes-1000.webp" srcset="assets/img/photos/vinedo-andes-640.webp 640w, assets/img/photos/vinedo-andes-1000.webp 1000w, assets/img/photos/vinedo-andes-1600.webp 1600w" sizes="100vw" width="1000" height="667" alt="Hileras de viña frente a la cordillera de los Andes (fotografía de ambientación)" loading="eager" fetchpriority="high" decoding="async">
+    <figcaption><span>Hileras frente a los Andes · Los Chacayes</span><span class="photo-credit">Ambientación · Foto: <a href="https://commons.wikimedia.org/wiki/File:Vineyard_in_Mendoza,_Argentina.jpg" rel="noopener" target="_blank">David (Flickr)</a> · <a href="https://creativecommons.org/licenses/by/2.0/" rel="license noopener" target="_blank">CC BY 2.0</a> · <a href="legal.html#fotografias">Wikimedia Commons</a></span></figcaption>
+  </figure>
+
+  <section class="section" id="mapa" data-cota="1210" data-cota-label="El mapa">
+    <div class="wrap">
+      <div class="section-head">
+  <div>
+    <p class="eyebrow">01 — El mapa</p>
+    <h2 class="section-title">La finca,<br>bloque por <em>bloque</em>.</h2>
+  </div>
+  <div class="section-head__aside"><p>Un esquema para leer la finca de un vistazo: arriba las parcelas más altas, abajo la cota base y el acceso. Pasá el puntero por el mapa o elegí una parcela en la lista.</p></div>
+</div>
+      <div class="plots" data-plots data-active="gran-altavina">
+        <div class="plots__left">
+          <div class="plots__map"><svg class="plotmap" viewBox="0 0 800 600" role="img" aria-label="Mapa ilustrado de la finca: ocho parcelas entre 1.180 y 1.210 metros, la bodega, el portón y la Ruta 92">
+        <defs>
+          <pattern id="plot-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+            <path d="M40 0H0v40" fill="none" stroke="currentColor" stroke-opacity=".07"/>
+          </pattern>
+        </defs>
+        <rect width="800" height="600" fill="url(#plot-grid)"/>
+        <g class="plotmap__contours" aria-hidden="true">
+          <path d="M-10 86C140 58 304 84 470 62S706 74 812 52"/>
+          <path d="M-10 202C150 182 330 208 500 188S720 198 812 182"/>
+          <path d="M-10 350C180 328 360 354 540 332S726 344 812 326"/>
+          <path d="M-10 506C200 484 380 508 560 486S742 476 812 456"/>
+          <path d="M-10 566C220 544 420 566 610 548S752 540 812 524"/>
+        </g>
+        <g class="plotmap__road" aria-hidden="true">
+          <path class="plotmap__road-bed" d="M-20 572C160 558 330 566 470 552S700 540 820 516"/>
+          <path class="plotmap__road-line" d="M-20 572C160 558 330 566 470 552S700 540 820 516"/>
+          <path class="plotmap__access" d="M612 502C606 520 620 534 648 548"/>
+        </g>
+        <g class="plotmap__blocks">
+        <g class="plot-block is-active" data-plot-block="gran-altavina">
+        <path class="plot-block__shape" d="M58 84 L246 52 L285 156 L92 188 Z"/>
+        <text class="plot-block__code" x="170" y="114" text-anchor="middle">P9</text>
+        <text class="plot-block__place" x="170" y="131" text-anchor="middle">La Alta</text>
+      </g>
+        <g class="plot-block" data-plot-block="reserva-de-familia">
+        <path class="plot-block__shape" d="M562 74 L742 100 L722 206 L548 180 Z"/>
+        <text class="plot-block__code" x="652" y="146" text-anchor="middle">P0</text>
+        <text class="plot-block__place" x="652" y="163" text-anchor="middle">El casco</text>
+      </g>
+        <g class="plot-block" data-plot-block="piedra-negra">
+        <path class="plot-block__shape" d="M316 44 L530 62 L508 168 L322 156 Z"/>
+        <text class="plot-block__code" x="418" y="112" text-anchor="middle">P7</text>
+        <text class="plot-block__place" x="418" y="129" text-anchor="middle">Piedra Negra</text>
+      </g>
+        <g class="plot-block" data-plot-block="cota-1180">
+        <path class="plot-block__shape" d="M96 222 L288 194 L314 310 L118 334 Z"/>
+        <text class="plot-block__code" x="205" y="264" text-anchor="middle">P1</text>
+        <text class="plot-block__place" x="205" y="281" text-anchor="middle">Cota 1180</text>
+      </g>
+        <g class="plot-block" data-plot-block="blanco-de-altura">
+        <path class="plot-block__shape" d="M586 222 L748 240 L738 346 L592 330 Z"/>
+        <text class="plot-block__code" x="666" y="282" text-anchor="middle">P2</text>
+        <text class="plot-block__place" x="666" y="299" text-anchor="middle">Bajo el molino</text>
+      </g>
+        <g class="plot-block" data-plot-block="altavina-malbec">
+        <path class="plot-block__shape" d="M342 190 L548 202 L552 322 L354 314 Z"/>
+        <text class="plot-block__code" x="449" y="254" text-anchor="middle">P4</text>
+        <text class="plot-block__place" x="449" y="271" text-anchor="middle">Parcela 4</text>
+      </g>
+        <g class="plot-block" data-plot-block="rosado-de-noche">
+        <path class="plot-block__shape" d="M70 372 L266 348 L280 468 L88 490 Z"/>
+        <text class="plot-block__code" x="174" y="416" text-anchor="middle">P4N</text>
+        <text class="plot-block__place" x="174" y="433" text-anchor="middle">Bloque norte</text>
+      </g>
+        <g class="plot-block" data-plot-block="metodo-tradicional">
+        <path class="plot-block__shape" d="M316 350 L556 358 L548 474 L310 468 Z"/>
+        <text class="plot-block__code" x="430" y="410" text-anchor="middle">P5</text>
+        <text class="plot-block__place" x="430" y="427" text-anchor="middle">El molino</text>
+      </g>
+        </g>
+        <g class="plotmap__casa" aria-hidden="true">
+          <g transform="translate(576 82)">
+            <path d="M0 9 9 1l9 8v11H0z" fill="none" stroke="currentColor" stroke-width="1.2"/>
+            <path d="M6.5 20v-6h5v6" fill="none" stroke="currentColor" stroke-width="1.1"/>
+          </g>
+          <text x="600" y="97">Bodega</text>
+        </g>
+        <g class="plotmap__gate" aria-hidden="true" transform="translate(612 500)">
+          <path d="M-7 0v12M7 0v12M-7 4h14M-7 8h14" fill="none" stroke="currentColor" stroke-width="1.3"/>
+        </g>
+        <g class="plotmap__north" aria-hidden="true" transform="translate(766 48)">
+          <circle r="16" fill="none" stroke="currentColor" stroke-opacity=".4"/>
+          <path d="M0 -10 4.5 6 0 3 -4.5 6Z" fill="currentColor" fill-opacity=".8"/>
+          <text y="-23" text-anchor="middle">N</text>
+        </g>
+        <g class="plotmap__notes" aria-hidden="true">
+          <text x="30" y="28" class="plotmap__cota">1.210 m · cota alta</text>
+          <path d="M30 36H64" class="plotmap__tick"/>
+          <text x="770" y="388" text-anchor="end" class="plotmap__cota">1.180 m · cota base</text>
+          <path d="M770 396H704" class="plotmap__tick"/>
+          <text x="656" y="526">ACCESO · RIPIO 800 M</text>
+          <text x="30" y="592">0</text>
+          <text x="108" y="592" text-anchor="end">500 m</text>
+          <path d="M28 576H108M28 571v10M108 571v10"/>
+        </g>
+      </svg></div>
+          <p class="plots__pan mono" aria-hidden="true">← Deslizá el mapa →</p>
+          <div class="plot-tabs" role="tablist" aria-label="Elegir una parcela">
+          <button class="plot-tab" type="button" role="tab" id="plot-tab-gran-altavina" aria-controls="plot-panel-gran-altavina" aria-selected="true" tabindex="0" data-plot-btn="gran-altavina">
+            <span class="plot-tab__code">P9</span>
+            <span class="plot-tab__name">La Alta</span>
+            <span class="plot-tab__alt">1.210 m</span>
+          </button>
+          <button class="plot-tab" type="button" role="tab" id="plot-tab-reserva-de-familia" aria-controls="plot-panel-reserva-de-familia" aria-selected="false" tabindex="-1" data-plot-btn="reserva-de-familia">
+            <span class="plot-tab__code">P0</span>
+            <span class="plot-tab__name">El casco</span>
+            <span class="plot-tab__alt">1.200 m</span>
+          </button>
+          <button class="plot-tab" type="button" role="tab" id="plot-tab-piedra-negra" aria-controls="plot-panel-piedra-negra" aria-selected="false" tabindex="-1" data-plot-btn="piedra-negra">
+            <span class="plot-tab__code">P7</span>
+            <span class="plot-tab__name">Piedra Negra</span>
+            <span class="plot-tab__alt">1.195 m</span>
+          </button>
+          <button class="plot-tab" type="button" role="tab" id="plot-tab-cota-1180" aria-controls="plot-panel-cota-1180" aria-selected="false" tabindex="-1" data-plot-btn="cota-1180">
+            <span class="plot-tab__code">P1</span>
+            <span class="plot-tab__name">Cota 1180</span>
+            <span class="plot-tab__alt">1.180 m</span>
+          </button>
+          <button class="plot-tab" type="button" role="tab" id="plot-tab-blanco-de-altura" aria-controls="plot-panel-blanco-de-altura" aria-selected="false" tabindex="-1" data-plot-btn="blanco-de-altura">
+            <span class="plot-tab__code">P2</span>
+            <span class="plot-tab__name">Bajo el molino</span>
+            <span class="plot-tab__alt">1.180 m</span>
+          </button>
+          <button class="plot-tab" type="button" role="tab" id="plot-tab-altavina-malbec" aria-controls="plot-panel-altavina-malbec" aria-selected="false" tabindex="-1" data-plot-btn="altavina-malbec">
+            <span class="plot-tab__code">P4</span>
+            <span class="plot-tab__name">Parcela 4</span>
+            <span class="plot-tab__alt">1.180 m</span>
+          </button>
+          <button class="plot-tab" type="button" role="tab" id="plot-tab-rosado-de-noche" aria-controls="plot-panel-rosado-de-noche" aria-selected="false" tabindex="-1" data-plot-btn="rosado-de-noche">
+            <span class="plot-tab__code">P4N</span>
+            <span class="plot-tab__name">Bloque norte</span>
+            <span class="plot-tab__alt">1.180 m</span>
+          </button>
+          <button class="plot-tab" type="button" role="tab" id="plot-tab-metodo-tradicional" aria-controls="plot-panel-metodo-tradicional" aria-selected="false" tabindex="-1" data-plot-btn="metodo-tradicional">
+            <span class="plot-tab__code">P5</span>
+            <span class="plot-tab__name">El molino</span>
+            <span class="plot-tab__alt">1.180 m</span>
+          </button>
+          </div>
+        </div>
+        <div class="plots__panel">
+          <p class="plots__hint mono">Ficha de la parcela</p>
+          <article class="plot-panel" id="plot-panel-gran-altavina" role="tabpanel" aria-labelledby="plot-tab-gran-altavina" data-plot-panel="gran-altavina" tabindex="0">
+            <p class="eyebrow eyebrow--accent">Parcela 9 · La Alta</p>
+            <div class="plot-panel__head">
+              <p class="plot-panel__alt"><span>1.210</span><small>m s.n.m.</small></p>
+              <span class="tag">Tinto · Malbec</span>
+            </div>
+            <h3 class="plot-panel__wine">Gran Altavina <em>2019</em></h3>
+            <p class="plot-panel__summary">La edición mayor de la casa: solo en añadas excepcionales, solo de una parcela.</p>
+            <dl class="plot-panel__facts">
+              <div><dt>Superficie</dt><dd>2,4 ha</dd></div>
+              <div><dt>Plantada</dt><dd>1998</dd></div>
+              <div><dt>Orientación</dt><dd>Noroeste</dd></div>
+              <div><dt>Profundidad</dt><dd>140 cm</dd></div>
+              <div><dt>Clon</dt><dd>Malbec 595</dd></div>
+              <div><dt>Rendimiento</dt><dd>4.200 kg/ha</dd></div>
+            </dl>
+            <p class="plot-panel__soil"><span class="eyebrow">Suelo</span>Parcela única de 2,4 ha, calcáreo activo</p>
+            <div class="cluster plot-panel__actions">
+              <a class="btn btn--solid btn--sm" href="vino-gran-altavina.html">Ver ficha del vino</a>
+              <button class="btn btn--ghost btn--sm" type="button" data-add-cellar="gran-altavina" aria-pressed="false"><span data-cellar-label>Guardar en mi cava</span></button>
+            </div>
+          </article>
+          <article class="plot-panel" id="plot-panel-reserva-de-familia" role="tabpanel" aria-labelledby="plot-tab-reserva-de-familia" data-plot-panel="reserva-de-familia" tabindex="0" hidden>
+            <p class="eyebrow eyebrow--accent">Parcela 0 · El casco</p>
+            <div class="plot-panel__head">
+              <p class="plot-panel__alt"><span>1.200</span><small>m s.n.m.</small></p>
+              <span class="tag">Tinto · Corte de tres</span>
+            </div>
+            <h3 class="plot-panel__wine">Reserva de Familia <em>2018</em></h3>
+            <p class="plot-panel__summary">El vino de la familia: Malbec, Cabernet Sauvignon y Petit Verdot de la parcela más vieja.</p>
+            <dl class="plot-panel__facts">
+              <div><dt>Superficie</dt><dd>1,8 ha</dd></div>
+              <div><dt>Plantada</dt><dd>1998</dd></div>
+              <div><dt>Orientación</dt><dd>Sudeste</dd></div>
+              <div><dt>Profundidad</dt><dd>150 cm</dd></div>
+              <div><dt>Clon</dt><dd>Malbec · Cab. Sauvignon · Petit Verdot</dd></div>
+              <div><dt>Rendimiento</dt><dd>3.900 kg/ha</dd></div>
+            </dl>
+            <p class="plot-panel__soil"><span class="eyebrow">Suelo</span>Lote familiar de 1,8 ha, plantado en 1998</p>
+            <div class="cluster plot-panel__actions">
+              <a class="btn btn--solid btn--sm" href="vino-reserva-de-familia.html">Ver ficha del vino</a>
+              <button class="btn btn--ghost btn--sm" type="button" data-add-cellar="reserva-de-familia" aria-pressed="false"><span data-cellar-label>Guardar en mi cava</span></button>
+            </div>
+          </article>
+          <article class="plot-panel" id="plot-panel-piedra-negra" role="tabpanel" aria-labelledby="plot-tab-piedra-negra" data-plot-panel="piedra-negra" tabindex="0" hidden>
+            <p class="eyebrow eyebrow--accent">Parcela 7 · Piedra Negra</p>
+            <div class="plot-panel__head">
+              <p class="plot-panel__alt"><span>1.195</span><small>m s.n.m.</small></p>
+              <span class="tag">Tinto · Malbec · Cabernet Franc</span>
+            </div>
+            <h3 class="plot-panel__wine">Piedra Negra <em>2020</em></h3>
+            <p class="plot-panel__summary">Un corte de parcela alta: el pimentón del Franc y la profundidad del Malbec.</p>
+            <dl class="plot-panel__facts">
+              <div><dt>Superficie</dt><dd>2,4 ha</dd></div>
+              <div><dt>Plantada</dt><dd>2002</dd></div>
+              <div><dt>Orientación</dt><dd>Oeste</dd></div>
+              <div><dt>Profundidad</dt><dd>70 cm</dd></div>
+              <div><dt>Clon</dt><dd>Malbec 595 · Franc 327</dd></div>
+              <div><dt>Rendimiento</dt><dd>4.900 kg/ha</dd></div>
+            </dl>
+            <p class="plot-panel__soil"><span class="eyebrow">Suelo</span>Piedra superficial sobre arcilla profunda</p>
+            <div class="cluster plot-panel__actions">
+              <a class="btn btn--solid btn--sm" href="vino-piedra-negra.html">Ver ficha del vino</a>
+              <button class="btn btn--ghost btn--sm" type="button" data-add-cellar="piedra-negra" aria-pressed="false"><span data-cellar-label>Guardar en mi cava</span></button>
+            </div>
+          </article>
+          <article class="plot-panel" id="plot-panel-cota-1180" role="tabpanel" aria-labelledby="plot-tab-cota-1180" data-plot-panel="cota-1180" tabindex="0" hidden>
+            <p class="eyebrow eyebrow--accent">Parcela 1 · Cota 1180</p>
+            <div class="plot-panel__head">
+              <p class="plot-panel__alt"><span>1.180</span><small>m s.n.m.</small></p>
+              <span class="tag">Tinto · Malbec</span>
+            </div>
+            <h3 class="plot-panel__wine">Cota 1180 <em>2021</em></h3>
+            <p class="plot-panel__summary">La parcela que le da nombre a la bodega: concentración sin peso, mineralidad marcada.</p>
+            <dl class="plot-panel__facts">
+              <div><dt>Superficie</dt><dd>1,8 ha</dd></div>
+              <div><dt>Plantada</dt><dd>1998</dd></div>
+              <div><dt>Orientación</dt><dd>Sudeste</dd></div>
+              <div><dt>Profundidad</dt><dd>120 cm</dd></div>
+              <div><dt>Clon</dt><dd>Malbec 595</dd></div>
+              <div><dt>Rendimiento</dt><dd>5.200 kg/ha</dd></div>
+            </dl>
+            <p class="plot-panel__soil"><span class="eyebrow">Suelo</span>Calcáreo, con canto rodado en superficie</p>
+            <div class="cluster plot-panel__actions">
+              <a class="btn btn--solid btn--sm" href="vino-cota-1180.html">Ver ficha del vino</a>
+              <button class="btn btn--ghost btn--sm" type="button" data-add-cellar="cota-1180" aria-pressed="false"><span data-cellar-label>Guardar en mi cava</span></button>
+            </div>
+          </article>
+          <article class="plot-panel" id="plot-panel-blanco-de-altura" role="tabpanel" aria-labelledby="plot-tab-blanco-de-altura" data-plot-panel="blanco-de-altura" tabindex="0" hidden>
+            <p class="eyebrow eyebrow--accent">Parcela 2 · Bajo el molino</p>
+            <div class="plot-panel__head">
+              <p class="plot-panel__alt"><span>1.180</span><small>m s.n.m.</small></p>
+              <span class="tag">Blanco · Chardonnay</span>
+            </div>
+            <h3 class="plot-panel__wine">Blanco de Altura <em>2023</em></h3>
+            <p class="plot-panel__summary">Chardonnay de altura, sin madera: cítrico, salino y con textura de lías.</p>
+            <dl class="plot-panel__facts">
+              <div><dt>Superficie</dt><dd>1,9 ha</dd></div>
+              <div><dt>Plantada</dt><dd>2011</dd></div>
+              <div><dt>Orientación</dt><dd>Este</dd></div>
+              <div><dt>Profundidad</dt><dd>80 cm</dd></div>
+              <div><dt>Clon</dt><dd>Chardonnay 548</dd></div>
+              <div><dt>Rendimiento</dt><dd>7.400 kg/ha</dd></div>
+            </dl>
+            <p class="plot-panel__soil"><span class="eyebrow">Suelo</span>Franco-arenoso, con limo en profundidad</p>
+            <div class="cluster plot-panel__actions">
+              <a class="btn btn--solid btn--sm" href="vino-blanco-de-altura.html">Ver ficha del vino</a>
+              <button class="btn btn--ghost btn--sm" type="button" data-add-cellar="blanco-de-altura" aria-pressed="false"><span data-cellar-label>Guardar en mi cava</span></button>
+            </div>
+          </article>
+          <article class="plot-panel" id="plot-panel-altavina-malbec" role="tabpanel" aria-labelledby="plot-tab-altavina-malbec" data-plot-panel="altavina-malbec" tabindex="0" hidden>
+            <p class="eyebrow eyebrow--accent">Parcela 4</p>
+            <div class="plot-panel__head">
+              <p class="plot-panel__alt"><span>1.180</span><small>m s.n.m.</small></p>
+              <span class="tag">Tinto · Malbec</span>
+            </div>
+            <h3 class="plot-panel__wine">Altavina Malbec <em>2022</em></h3>
+            <p class="plot-panel__summary">El Malbec de todos los días de la casa: fruta roja, piedra y una acidez que refresca.</p>
+            <dl class="plot-panel__facts">
+              <div><dt>Superficie</dt><dd>2,1 ha</dd></div>
+              <div><dt>Plantada</dt><dd>2006</dd></div>
+              <div><dt>Orientación</dt><dd>Oeste</dd></div>
+              <div><dt>Profundidad</dt><dd>90 cm</dd></div>
+              <div><dt>Clon</dt><dd>Malbec 595</dd></div>
+              <div><dt>Rendimiento</dt><dd>6.800 kg/ha</dd></div>
+            </dl>
+            <p class="plot-panel__soil"><span class="eyebrow">Suelo</span>Aluvial, canto rodado y arena</p>
+            <div class="cluster plot-panel__actions">
+              <a class="btn btn--solid btn--sm" href="vino-altavina-malbec.html">Ver ficha del vino</a>
+              <button class="btn btn--ghost btn--sm" type="button" data-add-cellar="altavina-malbec" aria-pressed="false"><span data-cellar-label>Guardar en mi cava</span></button>
+            </div>
+          </article>
+          <article class="plot-panel" id="plot-panel-rosado-de-noche" role="tabpanel" aria-labelledby="plot-tab-rosado-de-noche" data-plot-panel="rosado-de-noche" tabindex="0" hidden>
+            <p class="eyebrow eyebrow--accent">Parcela 4 · bloque norte</p>
+            <div class="plot-panel__head">
+              <p class="plot-panel__alt"><span>1.180</span><small>m s.n.m.</small></p>
+              <span class="tag">Rosado · Malbec</span>
+            </div>
+            <h3 class="plot-panel__wine">Rosado de Noche <em>2023</em></h3>
+            <p class="plot-panel__summary">Rosado pálido de cosecha nocturna: fresco, salino, hecho para la mesa larga.</p>
+            <dl class="plot-panel__facts">
+              <div><dt>Superficie</dt><dd>1,2 ha</dd></div>
+              <div><dt>Plantada</dt><dd>2006</dd></div>
+              <div><dt>Orientación</dt><dd>Norte</dd></div>
+              <div><dt>Profundidad</dt><dd>90 cm</dd></div>
+              <div><dt>Clon</dt><dd>Malbec 595</dd></div>
+              <div><dt>Rendimiento</dt><dd>8.100 kg/ha</dd></div>
+            </dl>
+            <p class="plot-panel__soil"><span class="eyebrow">Suelo</span>Cosecha nocturna, prensado directo</p>
+            <div class="cluster plot-panel__actions">
+              <a class="btn btn--solid btn--sm" href="vino-rosado-de-noche.html">Ver ficha del vino</a>
+              <button class="btn btn--ghost btn--sm" type="button" data-add-cellar="rosado-de-noche" aria-pressed="false"><span data-cellar-label>Guardar en mi cava</span></button>
+            </div>
+          </article>
+          <article class="plot-panel" id="plot-panel-metodo-tradicional" role="tabpanel" aria-labelledby="plot-tab-metodo-tradicional" data-plot-panel="metodo-tradicional" tabindex="0" hidden>
+            <p class="eyebrow eyebrow--accent">Parcelas 2 y 5</p>
+            <div class="plot-panel__head">
+              <p class="plot-panel__alt"><span>1.180</span><small>m s.n.m.</small></p>
+              <span class="tag">Espumante · Chardonnay · Pinot Noir</span>
+            </div>
+            <h3 class="plot-panel__wine">Método Tradicional <em>2021</em></h3>
+            <p class="plot-panel__summary">Espumante de método tradicional, tirada corta: burbuja fina, panadería y cítrico.</p>
+            <dl class="plot-panel__facts">
+              <div><dt>Superficie</dt><dd>1,6 ha</dd></div>
+              <div><dt>Plantada</dt><dd>2011</dd></div>
+              <div><dt>Orientación</dt><dd>Este · Sudeste</dd></div>
+              <div><dt>Profundidad</dt><dd>80 cm</dd></div>
+              <div><dt>Clon</dt><dd>Chardonnay 548 · Pinot Noir 777</dd></div>
+              <div><dt>Rendimiento</dt><dd>6.200 kg/ha</dd></div>
+            </dl>
+            <p class="plot-panel__soil"><span class="eyebrow">Suelo</span>Cosecha temprana, parcelas de altura</p>
+            <div class="cluster plot-panel__actions">
+              <a class="btn btn--solid btn--sm" href="vino-metodo-tradicional.html">Ver ficha del vino</a>
+              <button class="btn btn--ghost btn--sm" type="button" data-add-cellar="metodo-tradicional" aria-pressed="false"><span data-cellar-label>Guardar en mi cava</span></button>
+            </div>
+          </article>
+        </div>
+      </div>
+      <p class="demo-note"><b>Demo</b> El mapa es un esquema ilustrativo y no georreferenciado. Superficies, suelos y coordenadas son datos de demostración; las fotografías son ambientación del paisaje mendocino.</p>
+    </div>
+  </section>
+
+  <section class="section section--surface" id="franjas" data-cota="1195" data-cota-label="Tres franjas">
+    <div class="wrap">
+      <div class="section-head">
+  <div>
+    <p class="eyebrow">02 — Tres franjas</p>
+    <h2 class="section-title">Treinta metros<br>que se <em>notan</em>.</h2>
+  </div>
+  <div class="section-head__aside"><p>Entre la parcela más alta y la más baja hay 30 metros de desnivel y hasta quince días de diferencia en la maduración. El mapa se lee de arriba hacia abajo.</p></div>
+</div>
+      <div class="bandas">
+          <article class="banda" data-reveal>
+            <p class="banda__range">1.210 m</p>
+            <h3>La Alta</h3>
+            <p>La parcela más alta de la finca. Madura entre diez y quince días más tarde, con noches frías que preservan la acidez. De su hilera superior sale Hormiga Negra, la edición limitada de Malbec; Gran Altavina sólo en añadas excepcionales.</p>
+            <ul class="banda__wines">
+              <li><a href="vino-gran-altavina.html"><span>Gran Altavina</span><small>Tinto · 1.210 m</small></a></li>
+              <li><a href="vino-hormiga-negra.html"><span>Hormiga Negra</span><small>Tinto · 1.210 m</small></a></li>
+            </ul>
+          </article>
+          <article class="banda" data-reveal>
+            <p class="banda__range">1.195–1.200 m</p>
+            <h3>Piedra y casco</h3>
+            <p>Arcilla profunda y piedra superficial conviven con el acceso y el casco histórico. La madurez llega antes que en La Alta y el vino gana estructura y especias.</p>
+            <ul class="banda__wines">
+              <li><a href="vino-reserva-de-familia.html"><span>Reserva de Familia</span><small>Tinto · 1.200 m</small></a></li>
+              <li><a href="vino-piedra-negra.html"><span>Piedra Negra</span><small>Tinto · 1.195 m</small></a></li>
+            </ul>
+          </article>
+          <article class="banda" data-reveal>
+            <p class="banda__range">1.180 m</p>
+            <h3>La base de la finca</h3>
+            <p>Cinco etiquetas comparten cota: calcáreo, canto rodado y bolsones de arcilla. La misma altura, distintos suelos y exposiciones; por eso ningún vino sabe al de al lado.</p>
+            <ul class="banda__wines">
+              <li><a href="vino-cota-1180.html"><span>Cota 1180</span><small>Tinto · 1.180 m</small></a></li>
+              <li><a href="vino-blanco-de-altura.html"><span>Blanco de Altura</span><small>Blanco · 1.180 m</small></a></li>
+              <li><a href="vino-altavina-malbec.html"><span>Altavina Malbec</span><small>Tinto · 1.180 m</small></a></li>
+              <li><a href="vino-rosado-de-noche.html"><span>Rosado de Noche</span><small>Rosado · 1.180 m</small></a></li>
+              <li><a href="vino-metodo-tradicional.html"><span>Método Tradicional</span><small>Espumante · 1.180 m</small></a></li>
+            </ul>
+          </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="suelo" data-cota="1180" data-cota-label="El suelo">
+    <div class="wrap">
+      <div class="split-photo">
+        <figure class="split-photo__media" data-reveal>
+          <img class="photo" src="assets/img/photos/camino-1400.webp" srcset="assets/img/photos/camino-800.webp 800w, assets/img/photos/camino-1400.webp 1400w" sizes="(max-width: 940px) 100vw, 680px" width="1400" height="788" alt="Camino de tierra entre dos hileras de viñedos (fotografía de ambientación)" loading="lazy" decoding="async">
+          <figcaption>Camino de tierra entre viñedos. <span class="photo-credit">Ambientación · Foto: <a href="https://commons.wikimedia.org/wiki/File:Vi%C3%B1as_en_Tupungato_Mendoza.jpg" rel="noopener" target="_blank">Daniel Velasquez</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noopener" target="_blank">CC BY-SA 4.0</a> · <a href="legal.html#fotografias">Wikimedia Commons</a></span></figcaption>
+        </figure>
+        <div class="split-photo__copy" data-reveal>
+          <p class="eyebrow">03 — El suelo</p>
+          <h2>El suelo decide<br>antes que la <em>mano</em>.</h2>
+          <p>Debajo de los 1.180 metros la tierra cambia de bloque en bloque. La planta responde a esa diferencia antes que cualquier decisión nuestra: produce menos, madura más despacio y concentra.</p>
+          <ul class="soil-list">
+            <li><b>Calcáreo activo</b><span>Retiene poca agua y obliga a la raíz a profundizar. Parcela 9 y sectores de la 1.</span></li>
+            <li><b>Canto rodado</b><span>Piedra en superficie que drena rápido y guarda el calor del día. Parcela 1.</span></li>
+            <li><b>Arcilla profunda</b><span>Más reserva de agua y madurez temprana. Parcela 7, Piedra Negra.</span></li>
+            <li><b>Franco-arenoso</b><span>Suelo suelto y temprano, ideal para blancos y base de espumantes. Parcela 2.</span></li>
+          </ul>
+          <div class="cluster" style="margin-top:1.5rem">
+            <a class="arrow-link" href="bodega.html#suelo">Ver el perfil de suelo <span aria-hidden="true">→</span></a>
+            <a class="arrow-link" href="diario-caliza.html">Leer la nota sobre la caliza <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--surface section--tight" data-cota="1180" data-cota-label="Caminarlo">
+    <div class="wrap">
+      <div class="contact-band">
+        <div>
+          <p class="eyebrow">04 — Caminarlo</p>
+          <h2 class="section-title" style="font-size:clamp(2rem,1.5rem+2.8vw,3.8rem);margin-top:1rem">El mapa se entiende<br>mejor <em>caminándolo</em>.</h2>
+        </div>
+        <div class="manifesto__aside">
+          <p>Una degustación dura una hora y ya cambia la forma de leer estas parcelas. Si querés recorrer el viñedo, la cosecha con el enólogo se hace sólo en marzo y abril.</p>
+          <div class="cluster"><a class="btn btn--solid" href="experiencias.html#reservar">Reservar una visita</a><a class="btn btn--ghost" href="vinos.html">Ver los nueve vinos</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr__top">
+      <p class="ftr__word">Alta<em>viña</em></p>
+      <p class="ftr__claim">Nueve etiquetas de parcela entre 1.180 y 1.210 metros. Cosecha manual, series cortas, una sola idea: que la altura se sienta en la copa.</p>
+    </div>
+    <div class="ftr__cols">
+      <div class="ftr__col">
+        <h2>Vinos</h2>
+        <ul>
+          <li><a href="vinos.html?tipo=tinto">Tintos</a></li>
+          <li><a href="vinos.html?tipo=blanco">Blancos</a></li>
+          <li><a href="vinos.html?tipo=rosado">Rosados</a></li>
+          <li><a href="vinos.html?tipo=espumante">Espumantes</a></li>
+          <li><a href="tienda.html">Tienda</a></li>
+        </ul>
+      </div>
+      <div class="ftr__col">
+        <h2>La casa</h2>
+        <ul>
+          <li><a href="bodega.html">La bodega</a></li>
+          <li><a href="vinedos.html">Los viñedos</a></li>
+          <li><a href="diario.html">Cuaderno de altura</a></li>
+          <li><a href="experiencias.html">Experiencias</a></li>
+          <li><a href="experiencias.html#reservar">Reservar visita</a></li>
+          <li><a href="club.html">Club privado</a></li>
+          <li><a href="contacto.html">Cómo llegar</a></li>
+        </ul>
+      </div>
+      <div class="ftr__col">
+        <h2>Herramientas</h2>
+        <ul>
+          <li><a href="cava.html">Mi cava</a></li>
+          <li><a href="maridajes.html">Maridajes</a></li>
+          <li><a href="comparar.html">Comparar vinos</a></li>
+          <li><a href="experiencias.html#preguntas">Preguntas frecuentes</a></li>
+          <li><a href="legal.html">Datos y privacidad</a></li>
+        </ul>
+      </div>
+      <div class="ftr__col">
+        <h2>Contacto</h2>
+        <p>Ruta 92 km 12,5 · Los Chacayes, Valle de Uco, Mendoza</p>
+        <p style="margin-top:.6rem"><a href="tel:+5492615550118">+54 9 261 555 0118</a><br><a href="mailto:visitas@altavina.example">visitas@altavina.example</a></p>
+        <p style="margin-top:.6rem">Martes a sábado · 10 a 18 h · lunes cerrado</p>
+      </div>
+    </div>
+    <div class="ftr__bottom">
+      <span>© <span data-year>2026</span> Altavina · Bodega ficticia de demostración</span>
+      <span>33°43′S · 69°23′W · Arte propio · <a href="legal.html#fotografias">Fotografías de ambientación</a></span>
+      <span>Hecho en Mendoza · RagsDigital</span>
+    </div>
+  </div>
+</footer>
+<script type="module" src="assets/js/main.js"></script>
+<div class="scrim" data-scrim aria-hidden="true"></div>
+<aside class="drawer" data-cart-drawer aria-labelledby="cart-title" aria-hidden="true">
+  <div class="drawer__head">
+    <h2 class="drawer__title" id="cart-title">Tu selección</h2>
+    <button class="drawer__close" type="button" data-close-cart aria-label="Cerrar selección">✕</button>
+  </div>
+  <div class="drawer__body" data-cart-body></div>
+  <div class="drawer__foot" data-cart-foot></div>
+</aside>
+<div class="menu" id="menu" data-menu aria-hidden="true">
+  <div class="menu__head">
+    <span class="brand__mark">ALTAVIÑA</span>
+    <button class="drawer__close" type="button" data-menu-close aria-label="Cerrar menú">✕</button>
+  </div>
+  <div class="menu__body">
+    <nav class="menu__list" aria-label="Menú completo">
+      <a href="vinos.html">
+        <span class="menu__num">01</span>
+        <span class="menu__name">Vinos</span>
+        <span class="menu__note">Nueve etiquetas de parcela</span>
+      </a><a href="vinedos.html">
+        <span class="menu__num">02</span>
+        <span class="menu__name">Viñedos</span>
+        <span class="menu__note">Mapa de las ocho parcelas</span>
+      </a><a href="bodega.html">
+        <span class="menu__num">03</span>
+        <span class="menu__name">Bodega</span>
+        <span class="menu__note">La finca y el proceso</span>
+      </a><a href="diario.html">
+        <span class="menu__num">04</span>
+        <span class="menu__name">Cuaderno</span>
+        <span class="menu__note">Notas desde los 1.180 m</span>
+      </a><a href="cava.html">
+        <span class="menu__num">05</span>
+        <span class="menu__name">Mi cava</span>
+        <span class="menu__note">Tu selección y su guarda</span>
+      </a><a href="maridajes.html">
+        <span class="menu__num">06</span>
+        <span class="menu__name">Maridajes</span>
+        <span class="menu__note">Qué abrir con qué</span>
+      </a><a href="experiencias.html">
+        <span class="menu__num">07</span>
+        <span class="menu__name">Experiencias</span>
+        <span class="menu__note">Visitas y catas</span>
+      </a><a href="club.html">
+        <span class="menu__num">08</span>
+        <span class="menu__name">Club</span>
+        <span class="menu__note">Tres niveles, 300 socios</span>
+      </a><a href="tienda.html">
+        <span class="menu__num">09</span>
+        <span class="menu__name">Tienda</span>
+        <span class="menu__note">Compra de demostración</span>
+      </a><a href="comparar.html">
+        <span class="menu__num">10</span>
+        <span class="menu__name">Comparar</span>
+        <span class="menu__note">Fichas lado a lado</span>
+      </a><a href="contacto.html">
+        <span class="menu__num">11</span>
+        <span class="menu__name">Contacto</span>
+        <span class="menu__note">Cómo llegar</span>
+      </a>
+    </nav>
+    <div class="menu__side">
+      <div>
+        <h2>Visitas</h2>
+        <p class="small muted">Martes a sábado · 10 a 18 h</p>
+        <p><a href="tel:+5492615550118">+54 9 261 555 0118</a></p>
+      </div>
+      <div>
+        <h2>Herramientas</h2>
+        <ul class="stack" style="--flow:.4rem">
+          <li><a href="maridajes.html">Motor de maridaje</a></li>
+          <li><a href="comparar.html">Comparar vinos</a></li>
+          <li><a href="cava.html">Mi cava</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Información</h2>
+        <p class="small muted">Ruta 92 km 12,5 · Los Chacayes, Valle de Uco, Mendoza</p>
+        <p class="small muted">33°43′S · 69°23′W</p>
+        <p class="small muted"><a href="legal.html">Legales y privacidad</a></p>
+      </div>
+    </div>
+  </div>
+  <div class="menu__foot">
+    <span>Bodega ficticia · demostración</span>
+    <span>Ruta 92 km 12,5 · Los Chacayes</span>
+    <span>1.180 m s.n.m.</span>
+  </div>
+</div>
+<dialog data-search-dialog aria-label="Buscar en Altavina">
+  <div class="search__head">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+    <input class="search__input" data-search-input type="search" placeholder="Buscá un vino, una página, una experiencia…" aria-label="Buscar" autocomplete="off">
+    <button class="drawer__close" type="button" data-close-search aria-label="Cerrar búsqueda">✕</button>
+  </div>
+  <div class="search__body" data-search-results></div>
+  <div class="search__foot">
+    <span>Atajo: <kbd>Ctrl</kbd> <kbd>K</kbd> · <kbd>/</kbd></span>
+    <span><kbd>↑</kbd><kbd>↓</kbd> mover · <kbd>Enter</kbd> abrir</span>
+  </div>
+</dialog>
+<div class="compare-tray" data-compare-tray hidden>
+  <span class="compare-tray__label" data-compare-label>0 de 3</span>
+  <a class="btn btn--sm" data-compare-go href="comparar.html">Comparar</a>
+  <button class="compare-tray__clear" type="button" data-compare-clear>Vaciar</button>
+</div>
+</body>
+</html>

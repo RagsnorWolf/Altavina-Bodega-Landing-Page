@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="es-AR" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tienda — Altavina</title>
+  <meta name="description" content="Tienda de demostración de Altavina: carrito persistente, envío por provincia y código de pedido. No se procesa ningún pago ni se envía ningún pedido real.">
+  <link rel="canonical" href="https://altavina.vercel.app/tienda.html">
+  <meta name="theme-color" content="#0a0807">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Altavina">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:title" content="Tienda — Altavina">
+  <meta property="og:description" content="Tienda de demostración de Altavina: carrito persistente, envío por provincia y código de pedido. No se procesa ningún pago ni se envía ningún pedido real.">
+  <meta property="og:url" content="https://altavina.vercel.app/tienda.html">
+  <meta property="og:image" content="https://altavina.vercel.app/assets/img/og.jpg">
+  <meta property="og:image:alt" content="Viñedos al atardecer frente a la cordillera de los Andes (fotografía de ambientación)">
+  <meta name="twitter:card" content="summary_large_image">
+  
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="preload" href="assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/fraunces-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script>document.documentElement.classList.replace("no-js","js");</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Tienda — Altavina","description":"Tienda de demostración de Altavina: carrito persistente, envío por provincia y código de pedido. No se procesa ningún pago ni se envía ningún pedido real.","url":"https://altavina.vercel.app/tienda.html","inLanguage":"es-AR","isPartOf":{"@type":"WebSite","name":"Altavina","url":"https://altavina.vercel.app"}}</script>
+</head>
+<body data-page="tienda">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="hdr">
+  <div class="hdr__in">
+    <a class="brand" href="index.html">
+      <span class="brand__mark">ALTAVIÑA</span>
+      <span class="brand__sub">Bodega de altura · Valle de Uco</span>
+    </a>
+    <nav class="hdr__nav" aria-label="Navegación principal">
+      <a href="vinos.html">Vinos</a>
+      <a href="bodega.html">Bodega</a>
+      <a href="vinedos.html">Viñedos</a>
+      <a href="experiencias.html">Experiencias</a>
+      <a href="club.html">Club</a>
+      <a href="contacto.html">Contacto</a>
+    </nav>
+    <div class="hdr__actions">
+      <button class="icon-btn" type="button" data-open-search aria-label="Buscar en el sitio">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      </button>
+      <button class="hdr__shop" type="button" data-open-cart aria-label="Abrir tu selección">
+        <span class="hdr__shop-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5.5 8.5h13l-1 11.5h-11z"/><path d="M9 8.5V6.8a3 3 0 0 1 6 0v1.7"/></svg></span>
+        <span class="hdr__shop-label">Selección</span>
+        <span data-cart-count data-empty="true">0</span>
+      </button>
+      <button class="menu-btn" type="button" data-menu-open aria-expanded="false" aria-controls="menu">
+        Menú
+        <span class="menu-btn__bars" aria-hidden="true"><span></span><span></span></span>
+      </button>
+    </div>
+  </div>
+</header>
+<main id="contenido">
+  <section class="page-head">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Migas de pan"><a href="index.html">Inicio</a><span aria-hidden="true">/</span><span aria-current="page">Tienda</span></nav>
+    <div class="page-head__grid">
+      <div>
+        <p class="eyebrow eyebrow--accent">Tienda</p>
+        <h1 id="page-title" class="section-title">Tu selección,<br>a tu <em>puerta</em>.</h1>
+      </div>
+      <div class="page-head__aside">
+        <p>Envíos a todo el país en 3 a 5 días hábiles. Sin cargo desde $120.000. El carrito queda guardado en este dispositivo.</p>
+        <p class="demo-note"><b>Demo</b> Sitio de demostración: bodega, vinos, precios y disponibilidad son ficticios.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+  <section class="section" data-shop>
+    <div class="wrap">
+      <div class="shop">
+        <div class="shop__main">
+          <div class="empty" data-shop-empty>
+            <p class="eyebrow">Carrito vacío</p>
+            <h2>Tu carrito está vacío.</h2>
+            <p>Elegí tus botellas en el catálogo y volvé acá. Lo que agregues queda guardado aunque cierres el navegador.</p>
+            <a class="btn btn--solid" href="vinos.html">Ir al catálogo</a>
+          </div>
+
+          <div data-shop-filled hidden>
+            <div class="cart-table">
+              <div class="cart-table__head"><span>Vino</span><span>Precio</span><span>Cantidad</span><span>Subtotal</span><span></span></div>
+              <div data-shop-lines></div>
+            </div>
+
+            <form data-checkout novalidate style="margin-top:clamp(2rem,4vw,3rem)">
+              <div class="section-head" style="grid-template-columns:1fr;border-bottom:0;padding-bottom:0;margin-bottom:1.5rem">
+                <div><p class="eyebrow">Paso 3</p><h2 class="section-title" style="font-size:var(--step-2)">Datos de envío</h2></div>
+              </div>
+              <div class="form-grid">
+                <div class="field"><label for="s-name">Nombre y apellido</label><input id="s-name" name="name" type="text" autocomplete="name" required data-field-name><p class="field__error" id="s-name-error" aria-live="polite"></p></div>
+                <div class="field"><label for="s-email">Email</label><input id="s-email" name="email" type="email" autocomplete="email" required data-field-email><p class="field__error" id="s-email-error" aria-live="polite"></p></div>
+                <div class="field"><label for="s-phone">Teléfono</label><input id="s-phone" name="phone" type="tel" autocomplete="tel" required data-field-phone><p class="field__error" id="s-phone-error" aria-live="polite"></p></div>
+                <div class="field"><label for="s-address">Dirección y número</label><input id="s-address" name="address" type="text" autocomplete="street-address" required data-field-address><p class="field__error" id="s-address-error" aria-live="polite"></p></div>
+                <div class="field"><label for="s-city">Ciudad</label><input id="s-city" name="city" type="text" autocomplete="address-level2" required data-field-city><p class="field__error" id="s-city-error" aria-live="polite"></p></div>
+                <div class="field">
+                  <label for="s-province">Provincia</label>
+                  <select id="s-province" name="province" required data-field-province data-ship-province>
+                    <option value="">Elegí una provincia</option>
+                    <option value="Mendoza">Mendoza</option><option value="CABA">CABA</option><option value="Buenos Aires">Buenos Aires</option><option value="Córdoba">Córdoba</option><option value="Santa Fe">Santa Fe</option><option value="Neuquén">Neuquén</option><option value="Río Negro">Río Negro</option><option value="Salta">Salta</option><option value="Tucumán">Tucumán</option><option value="Otra">Otra</option>
+                  </select>
+                  <p class="field__error" id="s-province-error" aria-live="polite"></p>
+                </div>
+                <div class="field"><label for="s-cp">Código postal</label><input id="s-cp" name="cp" type="text" inputmode="numeric" autocomplete="postal-code" required data-field-cp><p class="field__error" id="s-cp-error" aria-live="polite"></p></div>
+                <div class="field"><label for="s-notes">Notas de entrega (opcional)</label><input id="s-notes" name="notes" type="text" data-field-notes></div>
+                <div class="field field--wide">
+                  <label class="check">
+                    <input type="checkbox" name="terms" required data-field-terms>
+                    <span>Autorizo a Altavina a usar estos datos para registrar el pedido. Leí la <a href="legal.html">política de privacidad</a>.</span>
+                  </label>
+                  <p class="field__error" data-terms-error aria-live="polite"></p>
+                </div>
+                <div class="field field--wide">
+                  <button class="btn btn--solid" type="submit">Confirmar pedido (demo)</button>
+                  <p class="form-note" style="margin-top:.75rem">No se procesa ningún pago. El pedido queda guardado en este dispositivo con un código.</p>
+                </div>
+              </div>
+            </form>
+          </div>
+
+          <div data-order-result hidden></div>
+        </div>
+
+        <aside class="shop__aside" data-shop-aside>
+          <p class="eyebrow">Resumen</p>
+          <div data-shop-summary><p class="small muted">Todavía no hay botellas.</p></div>
+          <div class="rule">
+            <p class="form-note">Embalaje reforzado para botellas, con seguro incluido. Cambios y devoluciones hasta 30 días desde la recepción, con la botella sin abrir.</p>
+          </div>
+          <a class="arrow-link" href="vinos.html">Seguir eligiendo <span>→</span></a>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--surface section--tight">
+    <div class="wrap">
+      <div class="section-head">
+  <div>
+    <p class="eyebrow">Cómo comprar</p>
+    <h2 class="section-title">Simple, <em>sin vueltas</em>.</h2>
+  </div>
+  <div class="section-head__aside"><p>Cuatro pasos, carrito persistente y un código de pedido al final. En producción, el paso 3 se conecta a una pasarela de pago y a stock real.</p></div>
+</div>
+      <div class="steps-line">
+        <div><b>01 — Elegí</b><h3>Sumá botellas</h3><p>Desde el catálogo o la ficha de cada vino, con la cantidad exacta.</p></div>
+        <div><b>02 — Revisá</b><h3>Controlá el carrito</h3><p>Subtotal, envío por provincia y envío sin cargo desde $120.000.</p></div>
+        <div><b>03 — Confirmá</b><h3>Completá tus datos</h3><p>Validación real y código de pedido de demostración.</p></div>
+        <div><b>04 — Recibí</b><h3>3 a 5 días hábiles</h3><p>Con seguimiento por email. En esta demo, nada sale del navegador.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr__top">
+      <p class="ftr__word">Alta<em>viña</em></p>
+      <p class="ftr__claim">Nueve etiquetas de parcela entre 1.180 y 1.210 metros. Cosecha manual, series cortas, una sola idea: que la altura se sienta en la copa.</p>
+    </div>
+    <div class="ftr__cols">
+      <div class="ftr__col">
+        <h2>Vinos</h2>
+        <ul>
+          <li><a href="vinos.html?tipo=tinto">Tintos</a></li>
+          <li><a href="vinos.html?tipo=blanco">Blancos</a></li>
+          <li><a href="vinos.html?tipo=rosado">Rosados</a></li>
+          <li><a href="vinos.html?tipo=espumante">Espumantes</a></li>
+          <li><a href="tienda.html">Tienda</a></li>
+        </ul>
+      </div>
+      <div class="ftr__col">
+        <h2>La casa</h2>
+        <ul>
+          <li><a href="bodega.html">La bodega</a></li>
+          <li><a href="vinedos.html">Los viñedos</a></li>
+          <li><a href="diario.html">Cuaderno de altura</a></li>
+          <li><a href="experiencias.html">Experiencias</a></li>
+          <li><a href="experiencias.html#reservar">Reservar visita</a></li>
+          <li><a href="club.html">Club privado</a></li>
+          <li><a href="contacto.html">Cómo llegar</a></li>
+        </ul>
+      </div>
+      <div class="ftr__col">
+        <h2>Herramientas</h2>
+        <ul>
+          <li><a href="cava.html">Mi cava</a></li>
+          <li><a href="maridajes.html">Maridajes</a></li>
+          <li><a href="comparar.html">Comparar vinos</a></li>
+          <li><a href="experiencias.html#preguntas">Preguntas frecuentes</a></li>
+          <li><a href="legal.html">Datos y privacidad</a></li>
+        </ul>
+      </div>
+      <div class="ftr__col">
+        <h2>Contacto</h2>
+        <p>Ruta 92 km 12,5 · Los Chacayes, Valle de Uco, Mendoza</p>
+        <p style="margin-top:.6rem"><a href="tel:+5492615550118">+54 9 261 555 0118</a><br><a href="mailto:visitas@altavina.example">visitas@altavina.example</a></p>
+        <p style="margin-top:.6rem">Martes a sábado · 10 a 18 h · lunes cerrado</p>
+      </div>
+    </div>
+    <div class="ftr__bottom">
+      <span>© <span data-year>2026</span> Altavina · Bodega ficticia de demostración</span>
+      <span>33°43′S · 69°23′W · Arte propio · <a href="legal.html#fotografias">Fotografías de ambientación</a></span>
+      <span>Hecho en Mendoza · RagsDigital</span>
+    </div>
+  </div>
+</footer>
+<script type="module" src="assets/js/main.js"></script>
+<div class="scrim" data-scrim aria-hidden="true"></div>
+<aside class="drawer" data-cart-drawer aria-labelledby="cart-title" aria-hidden="true">
+  <div class="drawer__head">
+    <h2 class="drawer__title" id="cart-title">Tu selección</h2>
+    <button class="drawer__close" type="button" data-close-cart aria-label="Cerrar selección">✕</button>
+  </div>
+  <div class="drawer__body" data-cart-body></div>
+  <div class="drawer__foot" data-cart-foot></div>
+</aside>
+<div class="menu" id="menu" data-menu aria-hidden="true">
+  <div class="menu__head">
+    <span class="brand__mark">ALTAVIÑA</span>
+    <button class="drawer__close" type="button" data-menu-close aria-label="Cerrar menú">✕</button>
+  </div>
+  <div class="menu__body">
+    <nav class="menu__list" aria-label="Menú completo">
+      <a href="vinos.html">
+        <span class="menu__num">01</span>
+        <span class="menu__name">Vinos</span>
+        <span class="menu__note">Nueve etiquetas de parcela</span>
+      </a><a href="vinedos.html">
+        <span class="menu__num">02</span>
+        <span class="menu__name">Viñedos</span>
+        <span class="menu__note">Mapa de las ocho parcelas</span>
+      </a><a href="bodega.html">
+        <span class="menu__num">03</span>
+        <span class="menu__name">Bodega</span>
+        <span class="menu__note">La finca y el proceso</span>
+      </a><a href="diario.html">
+        <span class="menu__num">04</span>
+        <span class="menu__name">Cuaderno</span>
+        <span class="menu__note">Notas desde los 1.180 m</span>
+      </a><a href="cava.html">
+        <span class="menu__num">05</span>
+        <span class="menu__name">Mi cava</span>
+        <span class="menu__note">Tu selección y su guarda</span>
+      </a><a href="maridajes.html">
+        <span class="menu__num">06</span>
+        <span class="menu__name">Maridajes</span>
+        <span class="menu__note">Qué abrir con qué</span>
+      </a><a href="experiencias.html">
+        <span class="menu__num">07</span>
+        <span class="menu__name">Experiencias</span>
+        <span class="menu__note">Visitas y catas</span>
+      </a><a href="club.html">
+        <span class="menu__num">08</span>
+        <span class="menu__name">Club</span>
+        <span class="menu__note">Tres niveles, 300 socios</span>
+      </a><a href="tienda.html">
+        <span class="menu__num">09</span>
+        <span class="menu__name">Tienda</span>
+        <span class="menu__note">Compra de demostración</span>
+      </a><a href="comparar.html">
+        <span class="menu__num">10</span>
+        <span class="menu__name">Comparar</span>
+        <span class="menu__note">Fichas lado a lado</span>
+      </a><a href="contacto.html">
+        <span class="menu__num">11</span>
+        <span class="menu__name">Contacto</span>
+        <span class="menu__note">Cómo llegar</span>
+      </a>
+    </nav>
+    <div class="menu__side">
+      <div>
+        <h2>Visitas</h2>
+        <p class="small muted">Martes a sábado · 10 a 18 h</p>
+        <p><a href="tel:+5492615550118">+54 9 261 555 0118</a></p>
+      </div>
+      <div>
+        <h2>Herramientas</h2>
+        <ul class="stack" style="--flow:.4rem">
+          <li><a href="maridajes.html">Motor de maridaje</a></li>
+          <li><a href="comparar.html">Comparar vinos</a></li>
+          <li><a href="cava.html">Mi cava</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Información</h2>
+        <p class="small muted">Ruta 92 km 12,5 · Los Chacayes, Valle de Uco, Mendoza</p>
+        <p class="small muted">33°43′S · 69°23′W</p>
+        <p class="small muted"><a href="legal.html">Legales y privacidad</a></p>
+      </div>
+    </div>
+  </div>
+  <div class="menu__foot">
+    <span>Bodega ficticia · demostración</span>
+    <span>Ruta 92 km 12,5 · Los Chacayes</span>
+    <span>1.180 m s.n.m.</span>
+  </div>
+</div>
+<dialog data-search-dialog aria-label="Buscar en Altavina">
+  <div class="search__head">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+    <input class="search__input" data-search-input type="search" placeholder="Buscá un vino, una página, una experiencia…" aria-label="Buscar" autocomplete="off">
+    <button class="drawer__close" type="button" data-close-search aria-label="Cerrar búsqueda">✕</button>
+  </div>
+  <div class="search__body" data-search-results></div>
+  <div class="search__foot">
+    <span>Atajo: <kbd>Ctrl</kbd> <kbd>K</kbd> · <kbd>/</kbd></span>
+    <span><kbd>↑</kbd><kbd>↓</kbd> mover · <kbd>Enter</kbd> abrir</span>
+  </div>
+</dialog>
+<div class="compare-tray" data-compare-tray hidden>
+  <span class="compare-tray__label" data-compare-label>0 de 3</span>
+  <a class="btn btn--sm" data-compare-go href="comparar.html">Comparar</a>
+  <button class="compare-tray__clear" type="button" data-compare-clear>Vaciar</button>
+</div>
+</body>
+</html>

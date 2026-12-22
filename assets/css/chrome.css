@@ -1,0 +1,439 @@
+/* ALTAVIÑA — chrome: cursor, velo de transición y retoques de sistema. */
+
+/* La botella WebP ya trae su sombra (elipse en el pie): sin filter: drop-shadow.
+   Cada filtro sobre la imagen fuerza una render surface y, en headless sin GPU,
+   cuesta cientos de ms por botella. */
+.bottle {
+  filter: none;
+}
+
+/* Los renders de estudio (PNG/WebP con alfa) no traen sombra pintada: se la
+   damos sólo en la ficha, donde la botella es grande, y una sombra liviana en
+   las tarjetas del catálogo. */
+.wine-card__media .bottle--render {
+  filter: drop-shadow(0 16px 18px rgba(0, 0, 0, 0.45));
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* ── cursor propio (sólo puntero fino, lo activa chrome.js) ─── */
+
+html.has-cursor,
+html.has-cursor * {
+  cursor: none !important;
+}
+
+.cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 1000;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 260ms var(--ease-soft);
+  will-change: transform;
+}
+
+.cursor.is-on {
+  opacity: 1;
+}
+
+.cursor__dot {
+  position: absolute;
+  left: -3px;
+  top: -3px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #f6efe2;
+  mix-blend-mode: difference;
+}
+
+.cursor__ring {
+  position: absolute;
+  left: -18px;
+  top: -18px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(246, 239, 226, 0.5);
+  transition:
+    left 320ms var(--ease-out),
+    top 320ms var(--ease-out),
+    width 320ms var(--ease-out),
+    height 320ms var(--ease-out),
+    border-color 220ms,
+    background-color 220ms;
+}
+
+.cursor.is-hover .cursor__ring {
+  left: -29px;
+  top: -29px;
+  width: 58px;
+  height: 58px;
+  border-color: var(--accent-text);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+}
+
+/* ── velo de transición entre páginas ───────────────────────── */
+
+.veil {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.7rem;
+  background: #05050a;
+  color: #f3ead9;
+  transform: translateY(100%);
+  transition: transform 520ms cubic-bezier(0.76, 0, 0.24, 1);
+  pointer-events: none;
+  will-change: transform;
+}
+
+.veil.is-in {
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.veil.is-out {
+  transform: translateY(-100%);
+}
+
+.veil__mark {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 4vw, 2.6rem);
+  font-weight: 340;
+  letter-spacing: 0.14em;
+  text-indent: 0.14em;
+}
+
+.veil__meta {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(243, 234, 217, 0.5);
+}
+
+/* ── botones: relleno deslizante ────────────────────────────── */
+
+.btn {
+  position: relative;
+  z-index: 0;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    color 200ms var(--ease-soft) 50ms,
+    border-color 300ms var(--ease-soft);
+}
+
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  background: var(--ink);
+  transform: translateY(102%);
+  transition: transform 480ms var(--ease-out);
+}
+
+.btn:hover {
+  background: transparent;
+  color: var(--bg);
+  border-color: var(--ink);
+}
+
+.btn:hover::before {
+  transform: translateY(0);
+}
+
+.btn--solid::before {
+  background: var(--accent-ink);
+}
+
+.btn--solid:hover {
+  background: var(--accent);
+  color: #1a0f0a;
+  border-color: var(--accent-ink);
+}
+
+.btn--ghost::before {
+  background: var(--surface-2);
+}
+
+.btn--ghost:hover {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+
+.btn[aria-disabled="true"]::before,
+.btn[disabled]::before {
+  display: none;
+}
+
+/* ── enlaces con subrayado vivo ─────────────────────────────── */
+
+.arrow-link {
+  position: relative;
+}
+
+.arrow-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 520ms var(--ease-out);
+}
+
+.arrow-link:hover::after {
+  transform: scaleX(1);
+}
+
+/* ── tarjetas de vino: escenario con arco de luz ────────────── */
+
+.wine-card__media {
+  aspect-ratio: 3 / 4;
+  padding: 1.1rem 1rem 1.4rem;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  background:
+    radial-gradient(90% 48% at 50% 100%, color-mix(in srgb, var(--accent) 32%, transparent), transparent 72%),
+    linear-gradient(180deg, var(--surface-2) 0%, var(--surface) 44%, var(--bg-2) 100%);
+}
+
+.wine-card__media::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 76%;
+  height: 86%;
+  translate: -50% 0;
+  border-radius: 999px 999px 0 0;
+  border: 1px solid rgba(243, 234, 217, 0.09);
+  border-bottom: 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.015) 46%, transparent 100%);
+  pointer-events: none;
+}
+
+.wine-card__media .bottle {
+  position: relative;
+  z-index: 1;
+  /* imagen con proporción propia dentro de un grid de fila automática: con
+     height:% se iba a 900px; contain la encaja en el escenario. */
+  height: 100%;
+  width: 100%;
+  object-fit: contain;
+  transition: transform 700ms var(--ease-out);
+}
+
+.wine-card__media:hover {
+  border-color: var(--accent);
+}
+
+.wine-card:hover .bottle,
+.wine-card:focus-within .bottle {
+  transform: translateY(-8px) scale(1.015);
+}
+
+.wine-card__stamp {
+  top: 0.9rem;
+  left: 0.95rem;
+  right: auto;
+  background: none;
+  border: 0;
+  padding: 0;
+  font-size: 0.5625rem;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+}
+
+.wine-card__meta {
+  color: var(--accent-text);
+}
+
+.wine-card h3 {
+  font-size: clamp(1.4rem, 1.15rem + 0.7vw, 1.85rem);
+  letter-spacing: -0.015em;
+}
+
+.wine-card__note {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.wine-card__foot .btn {
+  min-width: 92px;
+}
+
+.home-wines__all {
+  background:
+    radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, #ffffff 14%, transparent), transparent 58%),
+    var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.home-wines__all .eyebrow,
+.home-wines__all p,
+.home-wines__all .big-arrow,
+.home-wines__all .arrow-link {
+  color: var(--accent-ink);
+}
+
+.home-wines__all .arrow-link {
+  border-color: rgba(248, 239, 228, 0.5);
+}
+
+.home-wines__all .arrow-link::after {
+  background: var(--accent-ink);
+}
+
+.home-wines__all:hover {
+  background:
+    radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, #ffffff 10%, transparent), transparent 58%),
+    var(--accent-deep);
+  border-color: var(--accent-deep);
+  color: var(--accent-ink);
+}
+
+/* ── la finca en papel: editorial ───────────────────────────── */
+
+.finca__band {
+  border-block: 1px solid rgba(23, 17, 13, 0.28);
+}
+
+.finca__band img {
+  object-position: center 82%;
+  filter: saturate(0.95) contrast(1.03) brightness(0.97);
+}
+
+.finca__band figcaption {
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid rgba(23, 17, 13, 0.26);
+  backdrop-filter: none;
+  font-weight: 500;
+}
+
+.finca__band .photo-credit {
+  color: var(--muted);
+}
+
+.finca__band .photo-credit a {
+  text-decoration-color: rgba(23, 17, 13, 0.34);
+}
+
+.finca__copy h2 {
+  font-size: clamp(2.4rem, 1.5rem + 4.2vw, 5.4rem);
+  max-width: 11ch;
+  line-height: 0.95;
+  letter-spacing: -0.025em;
+}
+
+.finca__copy h2 em {
+  color: var(--accent);
+}
+
+.theme-paper .finca__copy p {
+  color: var(--ink-soft);
+}
+
+.finca__copy h2 + p::first-letter {
+  font-family: var(--font-display);
+  font-size: 3.3em;
+  line-height: 0.8;
+  float: left;
+  padding: 0.07em 0.14em 0 0;
+  color: var(--accent);
+}
+
+.finca__figure .soil-svg {
+  border: 1px solid rgba(23, 17, 13, 0.22);
+  background: var(--surface);
+}
+
+.theme-paper .plot-note {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem 1.5rem;
+  border-top: 1px solid rgba(23, 17, 13, 0.38);
+  padding-top: 1.1rem;
+  margin-top: clamp(2rem, 4vw, 3rem);
+  color: var(--muted);
+}
+
+.theme-paper .plot-note > div {
+  border-left: 1px solid rgba(23, 17, 13, 0.18);
+  padding-left: 1rem;
+}
+
+.theme-paper .plot-note > div:first-child {
+  border-left: 0;
+  padding-left: 0;
+}
+
+.theme-paper .plot-note b {
+  color: var(--ink);
+  font-size: 1.08rem;
+}
+
+@media (max-width: 880px) {
+  .theme-paper .plot-note {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .theme-paper .plot-note > div:nth-child(3) {
+    border-left: 0;
+    padding-left: 0;
+  }
+  .theme-paper .plot-note > div:nth-child(n + 3) {
+    padding-top: 0.8rem;
+    border-top: 1px solid rgba(23, 17, 13, 0.14);
+  }
+  .home-wines__all {
+    min-height: 240px;
+  }
+}
+
+@media (max-width: 520px) {
+  .theme-paper .plot-note > div {
+    border-left: 0;
+    padding-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn::before {
+    display: none;
+  }
+  .btn {
+    transition: background-color var(--dur-2), color var(--dur-2), border-color var(--dur-2);
+  }
+  .btn:hover {
+    background: var(--ink);
+  }
+  .btn--solid:hover {
+    background: var(--accent-deep);
+    color: var(--accent-ink);
+  }
+  .btn--ghost:hover {
+    background: var(--surface-2);
+  }
+  .cursor,
+  .veil {
+    display: none;
+  }
+}

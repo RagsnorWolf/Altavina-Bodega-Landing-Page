@@ -1,0 +1,12 @@
+# QA, capturas, renders intermedios y cachés locales: no se publican.
+_qa/
+**/__pycache__/
+*.pyc
+.vercel/
+node_modules/
+
+# Insumos pesados y reproducibles del pipeline Blender (ver README):
+# - hdri/  : HDRI CC0 de Poly Haven (studio_small_08), descargable desde polyhaven.com/a/studio_small_08
+# - textures/: etiquetas PNG que genera tools/blender/label.py a partir de tools/fonts-master/
+tools/blender/hdri/
+tools/blender/textures/

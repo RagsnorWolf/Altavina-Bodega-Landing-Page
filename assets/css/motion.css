@@ -1,0 +1,350 @@
+/* ALTAVIÑA — movimiento. Todo con causa: entrar, dibujar, cambiar de estado. */
+
+@keyframes draw-cota {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes scroll-line {
+  0% {
+    transform: translateY(-100%);
+  }
+  55%,
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes hero-veil {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes hero-ring-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes hero-float {
+  from {
+    translate: 0 7px;
+  }
+  to {
+    translate: 0 -7px;
+  }
+}
+
+@keyframes hero-ghost {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+  to {
+    opacity: 0.9;
+    transform: none;
+  }
+}
+
+@keyframes hero-hint-spin {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-38deg);
+  }
+}
+
+@keyframes page-orbit {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.5;
+  }
+  to {
+    transform: translate3d(-9%, 11%, 0) scale(1.14);
+    opacity: 0.9;
+  }
+}
+
+@keyframes page-sheen {
+  from {
+    background-position: -55% 0;
+  }
+  to {
+    background-position: 155% 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero__title,
+  .hero__promise,
+  .hero__top,
+  .hero__actions,
+  .hero__meta,
+  .hero__stage {
+    animation: hero-rise 1.15s var(--ease-out) both;
+  }
+
+  .hero__title {
+    animation-delay: 0.18s;
+  }
+  .hero__promise {
+    animation-delay: 0.32s;
+  }
+  .hero__actions {
+    animation-delay: 0.44s;
+  }
+  .hero__meta {
+    animation-delay: 0.56s;
+  }
+  .hero__stage {
+    animation-delay: 0.26s;
+  }
+  .hero__top {
+    animation-delay: 0.08s;
+  }
+
+  .hero__media img {
+    animation: hero-veil 1.6s var(--ease-out) both;
+  }
+
+  /* cabeceras de página: halo cálido a la deriva, filete luminoso y entrada
+     escalonada del título, el copete y la columna lateral */
+  .page-head::before {
+    content: "";
+    position: absolute;
+    right: -8%;
+    top: -55%;
+    width: min(62vw, 720px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle, color-mix(in srgb, var(--accent) 20%, transparent) 0%, color-mix(in srgb, var(--accent) 6%, transparent) 44%, transparent 68%);
+    filter: blur(10px);
+    pointer-events: none;
+    animation: page-orbit 15s ease-in-out infinite alternate;
+  }
+
+  .page-head::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent-text) 70%, transparent) 45%, transparent) no-repeat;
+    background-size: 38% 100%;
+    pointer-events: none;
+    opacity: 0.7;
+    animation: page-sheen 9s linear infinite;
+  }
+
+  .page-head > .wrap {
+    position: relative;
+    z-index: 1;
+  }
+
+  .page-head .crumbs,
+  .page-head .eyebrow,
+  .page-head h1,
+  .page-head__aside > * {
+    animation: hero-rise 0.95s var(--ease-out) both;
+  }
+  .page-head .crumbs {
+    animation-delay: 0.02s;
+  }
+  .page-head .eyebrow {
+    animation-delay: 0.08s;
+  }
+  .page-head h1 {
+    animation-delay: 0.15s;
+  }
+  .page-head__aside > *:first-child {
+    animation-delay: 0.26s;
+  }
+  .page-head__aside > *:nth-child(2) {
+    animation-delay: 0.36s;
+  }
+  .page-head__aside > *:nth-child(3) {
+    animation-delay: 0.44s;
+  }
+}
+
+/* ── revelado por bloque ────────────────────────────────────── */
+
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity var(--dur-4) var(--ease-out),
+    transform var(--dur-4) var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 70ms);
+}
+
+.js [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* líneas enmascaradas para titulares */
+.js [data-reveal="lines"] .line {
+  display: block;
+  overflow: hidden;
+}
+
+.js [data-reveal="lines"] .line > span {
+  display: block;
+  transform: translateY(108%);
+  transition: transform 900ms var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 90ms);
+}
+
+.js [data-reveal="lines"].is-in .line > span {
+  transform: none;
+}
+
+/* reglas que se dibujan */
+.js [data-rule] {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1s var(--ease-out);
+}
+
+.js [data-rule].is-in {
+  transform: scaleX(1);
+}
+
+/* barras de estructura: se llenan al entrar */
+.js .bars[data-reveal] .bar__fill {
+  transform: scaleX(0);
+}
+
+.js .bars[data-reveal].is-in .bar__fill {
+  transform: scaleX(var(--v, 0.5));
+}
+
+/* sello: entrada con giro mínimo */
+.js [data-seal] {
+  opacity: 0;
+  transform: rotate(-14deg) scale(0.94);
+  transition:
+    opacity 700ms var(--ease-out),
+    transform 900ms var(--ease-out);
+}
+
+.js [data-seal].is-in {
+  opacity: 1;
+  transform: rotate(-8deg) scale(1);
+}
+
+/* imagen de ficha con entrada suave */
+.js .wine-media__stage[data-reveal] .bottle {
+  transition: opacity 900ms var(--ease-out) 120ms, transform var(--dur-4) var(--ease-out);
+}
+
+/* ── hover de tarjetas ──────────────────────────────────────── */
+
+.wine-card__media::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 42%;
+  background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--accent) 10%, transparent));
+  opacity: 0;
+  transition: opacity var(--dur-3);
+  pointer-events: none;
+}
+
+.wine-card:hover .wine-card__media::after {
+  opacity: 1;
+}
+
+/* ── carrito: pulso del contador al cambiar ─────────────────── */
+
+@keyframes count-pop {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.35);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+[data-cart-count].is-pop {
+  animation: count-pop 320ms var(--ease-out);
+}
+
+/* ── altímetro: transición del punto ────────────────────────── */
+
+.altimeter__dot {
+  transition: top 220ms var(--ease-soft);
+}
+
+/* ── foco / selección ───────────────────────────────────────── */
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cota-line {
+    stroke-dashoffset: 0;
+    animation: none;
+  }
+  .hero__scroll i::after,
+  .hero__ring,
+  .hero__bottle-wrap,
+  .hero__drag svg,
+  .page-head::before,
+  .page-head::after,
+  .page-head .crumbs,
+  .page-head .eyebrow,
+  .page-head h1,
+  .page-head__aside > * {
+    animation: none;
+  }
+  .hero__bottle,
+  .hero__tt,
+  .hero__dot-bar i {
+    transition: none;
+  }
+  .js [data-reveal],
+  .js [data-seal] {
+    opacity: 1;
+    transform: none;
+  }
+  .js [data-reveal="lines"] .line > span {
+    transform: none;
+  }
+  .js [data-rule] {
+    transform: none;
+  }
+  .js .bar__fill {
+    transform: scaleX(var(--v, 0.5));
+  }
+}
