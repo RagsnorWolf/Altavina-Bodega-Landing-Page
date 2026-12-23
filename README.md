@@ -239,7 +239,7 @@ Servidor local: `node _kit/serve.mjs altavina 4175` desde la raíz del bench.
 | Crawl de 30 páginas | `node qa/crawl.mjs http://127.0.0.1:4175` | `TOTAL 30 · FAIL 0` (0 imágenes rotas, 0 overflow, 0 errores de consola, 0 HTTP ≥ 400) |
 | Ids y anclas | sonda propia (`_qa/probe-ids.mjs`) | 30 páginas, 179 ids, 0 duplicados, 0 anclas huérfanas |
 | CSP vs. HTML | `node qa/csp.mjs` | 30 páginas · 30 scripts inline · 1 hash autorizado (`sha256-QjKj/ggDKFnOMIOIiazoomH5Dx675xXy3SoYsjIIzxY=`) · 0 handlers `on*` |
-| Publicado | deploy Vercel `altavina.vercel.app` (conectado a `main` del repo) | crawl en vivo `TOTAL 27 · FAIL 0`; interacción en vivo `CHECKS 26 · FAIL 0`; CSP activa con el script inline autorizado (`html.no-js` → `js`), cabeceras HSTS / Permissions-Policy / caché por asset verificadas y 404 personalizado con estado 404 |
+| Publicado | deploy Vercel `altavina-ofn41q2tq-ragsnor.vercel.app` → alias `altavina.vercel.app` (main `1d16b7c`) | crawl en vivo `TOTAL 30 · FAIL 0`; interacción en vivo `CHECKS 34 · FAIL 0`; CSP activa con el script inline autorizado (`html.no-js` → `js`), cabeceras HSTS / Permissions-Policy / caché por asset verificadas, 29 URLs en sitemap y 404 personalizado con estado 404 |
 
 ## Notas honestas
 
