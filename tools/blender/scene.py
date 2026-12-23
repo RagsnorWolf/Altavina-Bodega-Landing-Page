@@ -358,8 +358,8 @@ def mat_wine():
     b.inputs["IOR"].default_value = 1.345
     b.inputs["Transmission Weight"].default_value = 1.0
     vol = nt.nodes.new("ShaderNodeVolumeAbsorption")
-    vol.inputs["Color"].default_value = (0.93, 0.030, 0.055, 1)
-    vol.inputs["Density"].default_value = 108.0
+    vol.inputs["Color"].default_value = (0.90, 0.024, 0.045, 1)
+    vol.inputs["Density"].default_value = 150.0
     out = nt.nodes["Material Output"]
     nt.links.new(vol.outputs["Volume"], out.inputs["Volume"])
     return mat
@@ -719,7 +719,9 @@ def build_slab(mat_slate, mat_wood):
 def ico_sphere(name, loc, radius, mat, scale=(1, 1, 1), rot=(0, 0, 0), subdiv=3, rough=0.0, seed=0):
     mesh = bpy.data.meshes.new(name)
     bm = bmesh.new()
-    bmesh.ops.create_icosphere(bm, subdivisions=subdiv)
+    # Blender 5.x: create_icosphere trae radius=0.0 por defecto; sin esto crea
+    # una esfera degenerada (vértices en el origen) e invisible en el render.
+    bmesh.ops.create_icosphere(bm, subdivisions=subdiv, radius=1.0)
     rng = random.Random(seed)
     for v in bm.verts:
         k = radius * (1.0 + rough * (rng.random() - 0.5)) if rough else radius
@@ -728,6 +730,7 @@ def ico_sphere(name, loc, radius, mat, scale=(1, 1, 1), rot=(0, 0, 0), subdiv=3,
         v.co.z *= k
     bm.to_mesh(mesh)
     bm.free()
+    mesh.update()
     for p in mesh.polygons:
         p.use_smooth = True
     obj = bpy.data.objects.new(name, mesh)
@@ -758,7 +761,7 @@ def build_pebbles(mats):
         )
 
 
-def build_corks(mat_cork):
+def build_corks(mat_cork, z0=SLAB_TOP, spots=None):
     """Corchos de corcho natural, uno apoyado y dos al frente."""
     profile = join(
         [(0.0, 0.0)],
@@ -767,12 +770,18 @@ def build_corks(mat_cork):
         smooth((0.0112, 0.0426), (0.0104, 0.0442), 4),
         [(0.0, 0.0446)],
     )
-    specs = [
-        # loc, rot euler, escala
-        ((-0.128, -0.165, SLAB_TOP + 0.0112), (math.radians(90), 0, math.radians(64)), (1, 1, 1)),
-        ((-0.092, -0.120, SLAB_TOP + 0.0112), (math.radians(90), 0, math.radians(101)), (1, 1, 1)),
-        ((0.060, -0.205, SLAB_TOP + 0.0114), (math.radians(96), 0, math.radians(18)), (1.02, 1.02, 0.98)),
-    ]
+    if spots is None:
+        specs = [
+            # loc, rot euler, escala
+            ((-0.128, -0.165, z0 + 0.0112), (math.radians(90), 0, math.radians(64)), (1, 1, 1)),
+            ((-0.092, -0.120, z0 + 0.0112), (math.radians(90), 0, math.radians(101)), (1, 1, 1)),
+            ((0.060, -0.205, z0 + 0.0114), (math.radians(96), 0, math.radians(18)), (1.02, 1.02, 0.98)),
+        ]
+    else:
+        specs = [
+            ((x, y, z0 + dz), (math.radians(tilt), 0, math.radians(yaw)), sc)
+            for (x, y, dz, tilt, yaw, sc) in spots
+        ]
     for i, (loc, rot, sc) in enumerate(specs):
         c = lathe(f"Corcho_{i}", profile, 28, mat_cork)
         c.location = loc
@@ -817,7 +826,7 @@ def build_brass_plaque(mat_brass, mat_dark, text_str, root_loc, tilt_deg=62.0, y
         ob.parent = root
 
 
-def build_barrel(mat_wood, mat_steel):
+def build_barrel(mat_wood, mat_steel, loc=(-1.34, 2.22, 0.29), yaw_deg=58.0):
     """Barrica al fondo (desenfocada): da escala y oficio de bodega."""
     L = 0.86
     prof = []
@@ -831,8 +840,8 @@ def build_barrel(mat_wood, mat_steel):
     prof = [(0.0, 0.0)] + prof + [(0.0, L)]
     root = bpy.data.objects.new("Barrica_root", None)
     link(root)
-    root.location = (-1.34, 2.22, 0.29)
-    root.rotation_euler = (0.0, math.radians(90), math.radians(58))
+    root.location = loc
+    root.rotation_euler = (0.0, math.radians(90), math.radians(yaw_deg))
     body = lathe("Barrica_cuerpo", prof, 64, mat_wood)
     body.parent = root
     for i, z in enumerate((0.07, 0.34, 0.66, 0.79)):
@@ -865,6 +874,264 @@ def build_bokeh():
     for i, (x, y, z, mi) in enumerate(spots):
         r = rng.uniform(0.010, 0.024)
         ico_sphere(f"Bokeh_{i}", (x, 2.30 + (y * 0.45), z), r, mats[mi], scale=(1, 1, 1), subdiv=2)
+
+
+# ── Set natural: mesa de nogal, jardín al atardecer, uvas y aceitunas ──────
+def mat_wood_planks():
+    """Nogal cálido con veta larga, poros y tinte distinto por tabla."""
+    mat = new_mat("Nogal_mesa")
+    nt = mat.node_tree
+    b = principled(mat)
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    oi = nt.nodes.new("ShaderNodeObjectInfo")
+    comb = nt.nodes.new("ShaderNodeCombineXYZ")
+    for axis, factor in (("X", 7.3), ("Y", 3.1), ("Z", 11.7)):
+        m = nt.nodes.new("ShaderNodeMath")
+        m.operation = "MULTIPLY"
+        m.inputs[1].default_value = factor
+        nt.links.new(oi.outputs["Random"], m.inputs[0])
+        nt.links.new(m.outputs["Value"], comb.inputs[axis])
+    addv = nt.nodes.new("ShaderNodeVectorMath")
+    addv.operation = "ADD"
+    nt.links.new(tc.outputs["Object"], addv.inputs[0])
+    nt.links.new(comb.outputs["Vector"], addv.inputs[1])
+
+    mapping = nt.nodes.new("ShaderNodeMapping")
+    mapping.inputs["Scale"].default_value = (0.85, 7.5, 1.0)
+    mapping.inputs["Rotation"].default_value = (0.0, 0.0, math.radians(2.5))
+    nt.links.new(addv.outputs["Vector"], mapping.inputs["Vector"])
+
+    wave = nt.nodes.new("ShaderNodeTexWave")
+    wave.wave_type = "BANDS"
+    wave.bands_direction = "Y"
+    wave.wave_profile = "SIN"
+    wave.inputs["Scale"].default_value = 1.35
+    wave.inputs["Distortion"].default_value = 9.0
+    wave.inputs["Detail"].default_value = 4.0
+    wave.inputs["Detail Scale"].default_value = 1.35
+    wave.inputs["Detail Roughness"].default_value = 0.62
+    nt.links.new(mapping.outputs["Vector"], wave.inputs["Vector"])
+
+    cloud = nt.nodes.new("ShaderNodeTexNoise")
+    cloud.inputs["Scale"].default_value = 2.6
+    cloud.inputs["Detail"].default_value = 5.0
+    cloud.inputs["Roughness"].default_value = 0.55
+    cloud.inputs["Distortion"].default_value = 0.6
+    nt.links.new(addv.outputs["Vector"], cloud.inputs["Vector"])
+
+    # MULTIPLY_ADD: Value * Multiplier + Addend → cloud * 0.38 + wave
+    mixf = nt.nodes.new("ShaderNodeMath")
+    mixf.operation = "MULTIPLY_ADD"
+    mixf.inputs[1].default_value = 0.38
+    nt.links.new(cloud.outputs["Fac"], mixf.inputs[0])
+    nt.links.new(wave.outputs["Fac"], mixf.inputs[2])
+
+    ramp = nt.nodes.new("ShaderNodeValToRGB")
+    el = ramp.color_ramp.elements
+    el[0].position = 0.22
+    el[0].color = (0.010, 0.0045, 0.0020, 1)
+    el[1].position = 1.08
+    el[1].color = (0.205, 0.108, 0.048, 1)
+    for pos, col in (
+        (0.44, (0.030, 0.013, 0.0055, 1)),
+        (0.62, (0.068, 0.032, 0.0135, 1)),
+        (0.82, (0.128, 0.064, 0.0275, 1)),
+    ):
+        e = el.new(pos)
+        e.color = col
+    nt.links.new(mixf.outputs["Value"], ramp.inputs["Fac"])
+    nt.links.new(ramp.outputs["Color"], b.inputs["Base Color"])
+
+    rr = nt.nodes.new("ShaderNodeMapRange")
+    rr.inputs["From Min"].default_value = 0.25
+    rr.inputs["From Max"].default_value = 1.05
+    rr.inputs["To Min"].default_value = 0.26
+    rr.inputs["To Max"].default_value = 0.50
+    nt.links.new(mixf.outputs["Value"], rr.inputs["Value"])
+    nt.links.new(rr.outputs["Result"], b.inputs["Roughness"])
+
+    pores = nt.nodes.new("ShaderNodeTexNoise")
+    pores.inputs["Scale"].default_value = 320.0
+    pores.inputs["Detail"].default_value = 3.0
+    pores.inputs["Roughness"].default_value = 0.6
+    nt.links.new(mapping.outputs["Vector"], pores.inputs["Vector"])
+    bump1 = nt.nodes.new("ShaderNodeBump")
+    bump1.inputs["Strength"].default_value = 0.22
+    bump1.inputs["Distance"].default_value = 0.0005
+    nt.links.new(mixf.outputs["Value"], bump1.inputs["Height"])
+    bump2 = nt.nodes.new("ShaderNodeBump")
+    bump2.inputs["Strength"].default_value = 0.30
+    bump2.inputs["Distance"].default_value = 0.0004
+    nt.links.new(pores.outputs["Fac"], bump2.inputs["Height"])
+    nt.links.new(bump1.outputs["Normal"], bump2.inputs["Normal"])
+    nt.links.new(bump2.outputs["Normal"], b.inputs["Normal"])
+    b.inputs["Coat Weight"].default_value = 0.14
+    b.inputs["Coat Roughness"].default_value = 0.26
+    return mat
+
+
+def mat_foliage(name, srgb, rough=0.55):
+    mat = new_mat(name)
+    b = principled(mat)
+    b.inputs["Base Color"].default_value = (*srgb_to_linear(srgb), 1)
+    b.inputs["Roughness"].default_value = rough
+    b.inputs["Specular IOR Level"].default_value = 0.35
+    return mat
+
+
+def mat_backdrop():
+    """Pared lejana emisiva: resplandor ámbar en el horizonte que cae a azul noche."""
+    mat = new_mat("Fondo_atardecer_mat")
+    nt = mat.node_tree
+    for node in list(nt.nodes):
+        if node.type == "BSDF_PRINCIPLED":
+            nt.nodes.remove(node)
+    out = nt.nodes["Material Output"]
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    sep = nt.nodes.new("ShaderNodeSeparateXYZ")
+    nt.links.new(tc.outputs["Object"], sep.inputs["Vector"])
+
+    # el fondo visible abarca z ≈ -0.13..0.96 en la pared: ponemos el horizonte
+    # encendido detrás del cuerpo de la botella y oscurecemos arriba y abajo.
+    zmap = nt.nodes.new("ShaderNodeMapRange")
+    zmap.inputs["From Min"].default_value = -0.15
+    zmap.inputs["From Max"].default_value = 0.97
+    nt.links.new(sep.outputs["Z"], zmap.inputs["Value"])
+
+    ramp = nt.nodes.new("ShaderNodeValToRGB")
+    el = ramp.color_ramp.elements
+    el[0].position = 0.0
+    el[0].color = (0.030, 0.026, 0.012, 1)
+    el[1].position = 1.0
+    el[1].color = (0.010, 0.018, 0.016, 1)
+    for pos, col in (
+        (0.20, (0.085, 0.070, 0.028, 1)),
+        (0.36, (0.36, 0.19, 0.060, 1)),
+        (0.46, (0.92, 0.40, 0.115, 1)),
+        (0.54, (0.60, 0.24, 0.070, 1)),
+        (0.66, (0.14, 0.095, 0.040, 1)),
+        (0.82, (0.028, 0.042, 0.028, 1)),
+    ):
+        e = el.new(pos)
+        e.color = col
+    nt.links.new(zmap.outputs["Result"], ramp.inputs["Fac"])
+
+    # foco horizontal: el resplandor se concentra detrás de la botella y la copa
+    sub = nt.nodes.new("ShaderNodeMath")
+    sub.operation = "SUBTRACT"
+    sub.inputs[1].default_value = 0.22
+    nt.links.new(sep.outputs["X"], sub.inputs[0])
+    absn = nt.nodes.new("ShaderNodeMath")
+    absn.operation = "ABSOLUTE"
+    nt.links.new(sub.outputs["Value"], absn.inputs[0])
+    xmap = nt.nodes.new("ShaderNodeMapRange")
+    xmap.interpolation_type = "SMOOTHSTEP"
+    xmap.inputs["From Min"].default_value = 0.0
+    xmap.inputs["From Max"].default_value = 2.2
+    xmap.inputs["To Min"].default_value = 1.0
+    xmap.inputs["To Max"].default_value = 0.22
+    nt.links.new(absn.outputs["Value"], xmap.inputs["Value"])
+
+    mul = nt.nodes.new("ShaderNodeVectorMath")
+    mul.operation = "SCALE"
+    nt.links.new(ramp.outputs["Color"], mul.inputs[0])
+    nt.links.new(xmap.outputs["Result"], mul.inputs[3])
+    em = nt.nodes.new("ShaderNodeEmission")
+    nt.links.new(mul.outputs["Vector"], em.inputs["Color"])
+    em.inputs["Strength"].default_value = 1.95
+    nt.links.new(em.outputs["Emission"], out.inputs["Surface"])
+    return mat
+
+
+def build_foliage(mats):
+    """Jardín detrás de la mesa: copa de hojas en la franja que ve la cámara
+    (x ≈ -1.1..0.3), que el desenfoque vuelve bokeh verde. Se deja un claro
+    a la altura del resplandor y sobre las barricas."""
+    rng = random.Random(1207)
+    idx = 0
+
+    def leaf(x, y, z, r, mi):
+        nonlocal idx
+        ico_sphere(
+            f"Hoja_{idx}", (x, y, z), r, mats[mi],
+            scale=(rng.uniform(0.85, 1.50), rng.uniform(0.24, 0.42), rng.uniform(0.50, 0.86)),
+            rot=(rng.uniform(-0.6, 0.6), rng.uniform(-0.9, 0.9), rng.uniform(0, math.tau)),
+            subdiv=2, rough=0.18, seed=200 + idx,
+        )
+        idx += 1
+
+    # copa alta: masa de hojas por encima de la línea de resplandor
+    for _ in range(150):
+        y = rng.uniform(2.20, 3.30)
+        x = rng.uniform(-1.12, 0.34)
+        z = 0.45 + (y - 2.20) * 0.22 + rng.uniform(-0.06, 0.34)
+        r = rng.uniform(0.045, 0.115)
+        mi = rng.choices(range(len(mats)), weights=[5, 4, 4, 1])[0]
+        leaf(x, y, z, r, mi)
+    # dosel alto continuo: masa verde que llena la franja superior del encuadre
+    for _ in range(110):
+        y = rng.uniform(2.35, 3.25)
+        x = rng.uniform(-0.80, 0.42)
+        z = rng.uniform(0.54, 0.82) + (y - 2.35) * 0.08
+        r = rng.uniform(0.050, 0.110)
+        mi = rng.choices(range(len(mats)), weights=[6, 4, 3, 1])[0]
+        leaf(x, y, z, r, mi)
+    # ramas que caen hacia el claro (dejan ver el resplandor entre hojas)
+    for _ in range(28):
+        y = rng.uniform(2.25, 3.05)
+        x = rng.uniform(-1.05, 0.30)
+        if -0.42 < x < 0.12 and rng.random() < 0.72:
+            continue
+        z = rng.uniform(0.24, 0.42) + (y - 2.25) * 0.10
+        leaf(x, y, z, rng.uniform(0.035, 0.070), rng.choice([0, 1, 3]))
+    # arbustos bajos a la derecha (detrás de la copa) y en el extremo izquierdo
+    for _ in range(44):
+        y = rng.uniform(1.98, 2.85)
+        x = rng.uniform(-0.05, 0.32) if rng.random() < 0.7 else rng.uniform(-1.10, -0.86)
+        z = rng.uniform(0.03, 0.20)
+        leaf(x, y, z, rng.uniform(0.028, 0.060), rng.choice([0, 2, 2, 1]))
+    # ramas cercanas a cámara, fuera de foco, en los bordes superiores
+    near = [
+        (-0.238, 0.42, 0.470, 0.052, 0), (-0.212, 0.36, 0.440, 0.040, 2), (-0.252, 0.50, 0.505, 0.045, 1),
+        (-0.214, 0.32, 0.415, 0.032, 3), (0.170, 0.42, 0.455, 0.050, 2), (0.196, 0.50, 0.500, 0.042, 0),
+        (0.150, 0.34, 0.420, 0.034, 1),
+    ]
+    for i, (x, y, z, r, mi) in enumerate(near):
+        ico_sphere(
+            f"Hoja_cerca_{i}", (x, y, z), r, mats[mi],
+            scale=(1.25, 0.32, 0.62), rot=(0.3 * i, 0.4 * i, 1.1 * i), subdiv=2, rough=0.2, seed=400 + i,
+        )
+
+
+def build_bokeh_nature():
+    """Destellos cálidos y verdes del jardín: esferas emisivas sólo visibles a cámara."""
+    palette = [
+        ((1.0, 0.56, 0.22), 4.2),
+        ((1.0, 0.72, 0.38), 4.4),
+        ((1.0, 0.40, 0.15), 3.6),
+        ((0.84, 0.88, 0.44), 3.0),
+        ((0.58, 0.78, 1.0), 2.2),
+        ((1.0, 0.86, 0.62), 4.0),
+    ]
+    mats = [mat_emission(f"BokehN_{i}", c, s) for i, (c, s) in enumerate(palette)]
+    specs = [
+        (-0.78, 2.70, 0.34, 0.042, 0), (-0.62, 2.95, 0.42, 0.034, 1), (-0.50, 2.55, 0.26, 0.050, 5),
+        (-0.36, 2.85, 0.38, 0.040, 2), (-0.24, 2.65, 0.30, 0.030, 1), (-0.12, 3.05, 0.46, 0.044, 0),
+        (0.02, 2.75, 0.36, 0.036, 5), (0.14, 2.95, 0.44, 0.030, 1), (0.24, 2.72, 0.30, 0.040, 2),
+        (-0.86, 2.90, 0.30, 0.036, 1), (-0.66, 2.60, 0.22, 0.030, 3), (-0.40, 3.15, 0.52, 0.038, 5),
+        (-0.04, 3.20, 0.54, 0.034, 0), (0.10, 2.50, 0.24, 0.028, 4), (-0.30, 2.40, 0.22, 0.032, 1),
+        (-0.72, 3.20, 0.62, 0.040, 2), (-0.22, 3.25, 0.66, 0.036, 0), (0.18, 3.15, 0.60, 0.040, 5),
+        (-0.95, 2.55, 0.44, 0.032, 3), (0.28, 2.55, 0.40, 0.028, 1), (-0.56, 2.78, 0.30, 0.026, 4),
+        (-0.10, 2.58, 0.26, 0.024, 0), (0.06, 2.88, 0.28, 0.026, 1), (-0.44, 2.72, 0.50, 0.030, 2),
+    ]
+    for i, (x, y, z, r, mi) in enumerate(specs):
+        ob = ico_sphere(f"BokehN_{i}", (x, y, z), r * 0.82, mats[mi], subdiv=2)
+        ob.visible_camera = True
+        ob.visible_diffuse = False
+        ob.visible_glossy = False
+        ob.visible_transmission = False
+        ob.visible_volume_scatter = False
+        ob.visible_shadow = False
 
 
 def build_bottle(cfg):
@@ -960,8 +1227,8 @@ def build_wine_glass(location):
     b.inputs["IOR"].default_value = 1.345
     b.inputs["Transmission Weight"].default_value = 1.0
     vol = mat_w.node_tree.nodes.new("ShaderNodeVolumeAbsorption")
-    vol.inputs["Color"].default_value = (0.94, 0.028, 0.055, 1)
-    vol.inputs["Density"].default_value = 92.0
+    vol.inputs["Color"].default_value = (0.84, 0.016, 0.036, 1)
+    vol.inputs["Density"].default_value = 260.0
     out = mat_w.node_tree.nodes["Material Output"]
     mat_w.node_tree.links.new(vol.outputs["Volume"], out.inputs["Volume"])
 
@@ -969,6 +1236,286 @@ def build_wine_glass(location):
     glass.parent = root
     wine = lathe("Copa_vino", wine_prof, 144, mat_w)
     wine.parent = root
+    return root
+
+
+# ── Set natural: mesa, uvas, cuenco de aceitunas y escena completa ─────────
+def build_table_planks(mat_wood):
+    """Mesa de tablas de nogal paralelas al eje X, con junta y bisel."""
+    rng = random.Random(51)
+    y = -1.35
+    idx = 0
+    thick = 0.034
+    while y < 1.95:
+        w = 0.158 + rng.uniform(-0.012, 0.012)
+        cy = y + w / 2
+        bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0.0, cy, -thick / 2 + rng.uniform(-0.0005, 0.0005)))
+        p = bpy.context.active_object
+        p.name = f"Tabla_{idx}"
+        p.scale = (5.2, w - 0.0028, thick)
+        p.rotation_euler = (0.0, 0.0, math.radians(rng.uniform(-0.10, 0.10)))
+        bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+        bev = p.modifiers.new("Bisel", "BEVEL")
+        bev.width = 0.0038
+        bev.segments = 2
+        bev.limit_method = "ANGLE"
+        p.data.materials.append(mat_wood)
+        y += w
+        idx += 1
+
+
+def mat_grape():
+    mat = new_mat("Uva_tinta")
+    nt = mat.node_tree
+    b = principled(mat)
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    noise = nt.nodes.new("ShaderNodeTexNoise")
+    noise.inputs["Scale"].default_value = 70.0
+    noise.inputs["Detail"].default_value = 2.0
+    noise.inputs["Roughness"].default_value = 0.5
+    ramp = nt.nodes.new("ShaderNodeValToRGB")
+    el = ramp.color_ramp.elements
+    el[0].position = 0.34
+    el[0].color = (0.010, 0.006, 0.022, 1)
+    el[1].position = 0.70
+    el[1].color = (0.062, 0.038, 0.090, 1)
+    nt.links.new(tc.outputs["Object"], noise.inputs["Vector"])
+    nt.links.new(noise.outputs["Fac"], ramp.inputs["Fac"])
+    nt.links.new(ramp.outputs["Color"], b.inputs["Base Color"])
+    b.inputs["Roughness"].default_value = 0.34
+    b.inputs["Coat Weight"].default_value = 0.35
+    b.inputs["Coat Roughness"].default_value = 0.18
+    bump = nt.nodes.new("ShaderNodeBump")
+    bump.inputs["Strength"].default_value = 0.05
+    bump.inputs["Distance"].default_value = 0.0004
+    nt.links.new(noise.outputs["Fac"], bump.inputs["Height"])
+    nt.links.new(bump.outputs["Normal"], b.inputs["Normal"])
+    return mat
+
+
+def mat_stem():
+    mat = new_mat("Ramo_parra")
+    b = principled(mat)
+    b.inputs["Base Color"].default_value = (*srgb_to_linear((0.30, 0.21, 0.12)), 1)
+    b.inputs["Roughness"].default_value = 0.72
+    return mat
+
+
+def build_grapes(loc, mat_grape, mat_stem, count=34, seed=7):
+    """Racimo de uvas tintas apoyado sobre la mesa, con rama corta."""
+    rng = random.Random(seed)
+    root = bpy.data.objects.new("Uvas_root", None)
+    link(root)
+    root.location = loc
+    placed = []
+    idx = 0
+
+    def add(x, y, z, r):
+        nonlocal idx
+        g = ico_sphere(
+            f"Uva_{idx}", (x, y, z), r, mat_grape,
+            scale=(rng.uniform(1.0, 1.18), rng.uniform(0.92, 1.06), rng.uniform(0.92, 1.08)),
+            rot=(rng.uniform(-0.5, 0.5), rng.uniform(-0.5, 0.5), rng.uniform(0, math.tau)),
+            subdiv=2, rough=0.05, seed=500 + idx,
+        )
+        g.parent = root
+        idx += 1
+
+    base = []
+    tries = 0
+    while len(base) < count and tries < 1400:
+        tries += 1
+        a = rng.uniform(0, math.tau)
+        rad = math.sqrt(rng.random())
+        x = math.cos(a) * rad * 0.090
+        y = math.sin(a) * rad * 0.058
+        r = rng.uniform(0.0108, 0.0142)
+        if all((x - px) ** 2 + (y - py) ** 2 > (r + pr) ** 2 * 0.90 for px, py, pr in base):
+            base.append((x, y, r))
+            add(x, y, r * 0.93, r)
+    top = []
+    tries = 0
+    while len(top) < 9 and tries < 900:
+        tries += 1
+        a = rng.uniform(0, math.tau)
+        rad = math.sqrt(rng.random())
+        x = math.cos(a) * rad * 0.048
+        y = math.sin(a) * rad * 0.032
+        r = rng.uniform(0.0104, 0.0132)
+        z = r + rng.uniform(0.0155, 0.0225)
+        if all((x - px) ** 2 + (y - py) ** 2 > (r + pr) ** 2 * 0.82 for px, py, zz, pr in top):
+            top.append((x, y, z, r))
+            add(x, y, z, r)
+    # rama: curva con bisel que sale del racimo hacia la derecha
+    cu = bpy.data.curves.new("Ramo_uva", "CURVE")
+    cu.dimensions = "3D"
+    cu.bevel_depth = 0.0021
+    cu.bevel_resolution = 2
+    sp = cu.splines.new("BEZIER")
+    pts = [(0.070, 0.028, 0.006), (0.052, 0.014, 0.024), (0.026, 0.004, 0.044), (-0.004, -0.002, 0.050)]
+    sp.bezier_points.add(len(pts) - 1)
+    for bp, (x, y, z) in zip(sp.bezier_points, pts):
+        bp.co = (x, y, z)
+        bp.handle_left_type = "AUTO"
+        bp.handle_right_type = "AUTO"
+    stem = bpy.data.objects.new("Ramo_uva", cu)
+    link(stem)
+    cu.materials.append(mat_stem)
+    stem.parent = root
+    return root
+
+
+def mat_ceramic(name="Ceramica_cuenco", srgb=(0.27, 0.225, 0.185), rough=0.38):
+    mat = _simple_noise_mat(
+        name,
+        stops=[(0.30, srgb_to_linear(tuple(v * 0.48 for v in srgb))), (0.72, srgb_to_linear(srgb))],
+        rough_range=(rough - 0.08, rough + 0.10),
+        bump_strength=0.05, bump_scale=180.0, noise_scale=13.0, detail=6.0, distortion=0.4, spec=0.55,
+    )
+    b = principled(mat)
+    b.inputs["Coat Weight"].default_value = 0.22
+    b.inputs["Coat Roughness"].default_value = 0.18
+    return mat
+
+
+def mat_olive(name, srgb_a, srgb_b, rough=(0.24, 0.40)):
+    mat = _simple_noise_mat(
+        name,
+        stops=[(0.30, srgb_to_linear(srgb_a)), (0.72, srgb_to_linear(srgb_b))],
+        rough_range=rough,
+        bump_strength=0.05, bump_scale=150.0, noise_scale=22.0, detail=4.0, distortion=0.3, spec=0.6,
+    )
+    b = principled(mat)
+    b.inputs["Coat Weight"].default_value = 0.28
+    b.inputs["Coat Roughness"].default_value = 0.16
+    return mat
+
+
+def build_olive_bowl(loc, mat_bowl, mat_olive_a, mat_olive_b, seed=11):
+    """Cuenco pequeño de cerámica oscura con aceitunas verdes."""
+    prof = join(
+        [(0.0, 0.0040)],
+        smooth((0.0, 0.0040), (0.030, 0.0), 6),
+        smooth((0.030, 0.0), (0.050, 0.012), 8),
+        smooth((0.050, 0.012), (0.058, 0.030), 6),
+        smooth((0.058, 0.030), (0.0575, 0.0355), 4),
+        smooth((0.0575, 0.0355), (0.054, 0.0355), 4),
+        smooth((0.054, 0.0355), (0.050, 0.030), 5),
+        smooth((0.050, 0.030), (0.040, 0.013), 8),
+        smooth((0.040, 0.013), (0.010, 0.0085), 6),
+        [(0.0, 0.0085)],
+    )
+    bowl = lathe("Cuenco", prof, 72, mat_bowl)
+    bowl.location = loc
+    rng = random.Random(seed)
+    n = 12
+    for i in range(n):
+        a = (i / min(n, 9)) * math.tau + rng.uniform(-0.2, 0.2)
+        if i < 6:
+            ring, z0 = 0.028, 0.0245
+        elif i < 9:
+            ring, z0 = 0.018, 0.0325
+        else:
+            ring, z0 = 0.007, 0.0380
+        x = math.cos(a) * ring + rng.uniform(-0.003, 0.003)
+        y = math.sin(a) * ring + rng.uniform(-0.003, 0.003)
+        z = z0 + rng.uniform(-0.002, 0.002)
+        r = rng.uniform(0.0102, 0.0120)
+        mat = mat_olive_a if i % 3 else mat_olive_b
+        ico_sphere(
+            f"Aceituna_{i}", (loc[0] + x, loc[1] + y, loc[2] + z), r, mat,
+            scale=(rng.uniform(1.18, 1.34), rng.uniform(0.86, 0.96), rng.uniform(0.84, 0.94)),
+            rot=(rng.uniform(-0.6, 0.6), rng.uniform(-0.5, 0.5), rng.uniform(0, math.tau)),
+            subdiv=2, rough=0.04, seed=700 + i,
+        )
+    return bowl
+
+
+def build_campo_scene(args, cfg):
+    """Set natural para beauty: mesa de nogal, jardín al atardecer, copa, uvas,
+    aceitunas, corchos y barrica; luz cálida de hora dorada."""
+    ls = args.light_scale
+    bottle_x = -0.060
+    glass_x, glass_y = 0.094, 0.030
+
+    plane_obj(
+        "Fondo_atardecer",
+        [(-6.0, 3.55, -0.3), (6.0, 3.55, -0.3), (6.0, 3.55, 4.8), (-6.0, 3.55, 4.8)],
+        [(0, 1, 2, 3)],
+        mat_backdrop(),
+    )
+    mat_nogal = mat_wood_planks()
+    build_table_planks(mat_nogal)
+    leaves = [
+        mat_foliage("Follaje_verde", (0.17, 0.27, 0.11)),
+        mat_foliage("Follaje_oliva", (0.33, 0.34, 0.14)),
+        mat_foliage("Follaje_oscuro", (0.07, 0.13, 0.06)),
+        mat_foliage("Follaje_otoño", (0.46, 0.30, 0.11)),
+    ]
+    build_foliage(leaves)
+    build_bokeh_nature()
+
+    mat_steel = _metal_from_srgb("Aro_barrica", (0.20, 0.17, 0.14), 0.42)
+    # barricas al fondo, detrás del borde de la mesa (desenfocadas)
+    mat_oak = mat_wood()
+    build_barrel(mat_oak, mat_steel, loc=(-0.46, 2.66, -0.085), yaw_deg=12.0)
+    build_barrel(mat_oak, mat_steel, loc=(0.20, 3.12, -0.060), yaw_deg=-16.0)
+
+    # botella y copa
+    root, _ = build_bottle(cfg)
+    root.location = (bottle_x, 0.0, 0.0)
+    root.rotation_euler = (0.0, 0.0, math.radians(args.bottle_rot))
+    if not args.no_glass:
+        build_wine_glass((glass_x, glass_y, 0.0))
+
+    # props sobre la mesa
+    grapes = build_grapes((-0.058, -0.110, 0.0), mat_grape(), mat_stem(), count=30)
+    grapes.scale = (0.82, 0.82, 0.82)
+    mat_bowl = mat_ceramic()
+    mat_olive_a = mat_olive("Aceituna_verde", (0.30, 0.32, 0.10), (0.56, 0.55, 0.20))
+    mat_olive_b = mat_olive("Aceituna_oscura", (0.18, 0.20, 0.06), (0.38, 0.38, 0.13))
+    bowl = build_olive_bowl((0.104, -0.066, 0.0), mat_bowl, mat_olive_a, mat_olive_b)
+    bowl.scale = (0.78, 0.78, 0.78)
+    build_corks(
+        mat_cork(),
+        z0=0.0,
+        spots=[
+            (0.010, -0.092, 0.0112, 90, 22, (1, 1, 1)),
+            (0.014, -0.146, 0.0112, 92, 82, (1, 1, 1)),
+            (0.050, -0.112, 0.0114, 96, -18, (1.02, 1.02, 0.98)),
+        ],
+    )
+
+    # ── luces ──────────────────────────────────────────────────────────────
+    add_area("Key_atardecer", (-0.92, -0.42, 0.60), (bottle_x, 0.0, 0.17), 0.55, 1.05, 44.0 * ls, (1.0, 0.82, 0.62), glossy=False)
+    add_area("Fill_frio", (0.62, -1.05, 0.30), (bottle_x, 0.0, 0.15), 0.85, 0.75, 7.0 * ls, (0.80, 0.89, 1.0), glossy=False)
+    add_area("Rim_ambar", (0.42, 0.44, 0.34), (bottle_x, 0.0, 0.17), 0.16, 1.05, 175.0 * ls, (1.0, 0.54, 0.26))
+    add_area("Rim_azul", (-0.38, 0.48, 0.38), (bottle_x, 0.0, 0.17), 0.13, 0.95, 70.0 * ls, (0.66, 0.79, 1.0))
+    add_area("Luz_superior", (0.02, -0.24, 0.80), (bottle_x, 0.0, 0.29), 0.38, 0.38, 10.0 * ls, (1.0, 0.88, 0.74), glossy=True)
+    # relleno suave frontal para que la etiqueta se lea (sin brillo especular)
+    add_area("Relleno_etiqueta", (bottle_x + 0.22, -0.70, 0.22), (bottle_x, -0.03, 0.105), 0.55, 0.42, 7.0 * ls, (1.0, 0.92, 0.82), glossy=False)
+    add_strip_reflector("Reflejo_izq", (-0.33, -0.38, 0.17), (bottle_x, 0.0, 0.17), 0.085, 0.62, (1.0, 0.94, 0.86), 8.5 * ls, glow=0.85)
+    add_strip_reflector("Reflejo_der", (0.30, -0.28, 0.17), (bottle_x, 0.0, 0.17), 0.052, 0.56, (1.0, 0.70, 0.42), 7.5 * ls, glow=0.80)
+
+    # resplandor de hora dorada sobre el jardín y las barricas
+    add_spot("Sol_jardin", (0.55, 0.95, 0.95), (0.25, 3.2, 0.42), 520.0 * (0.7 + 0.3 * ls / 0.34), (1.0, 0.56, 0.26), math.radians(86), 1.0, radius=0.30, glossy=False)
+    add_spot("Sol_jardin_2", (-1.15, 1.05, 0.85), (-1.05, 3.0, 0.50), 190.0, (1.0, 0.48, 0.22), math.radians(76), 1.0, radius=0.35, glossy=False)
+    add_spot("Sol_jardin_3", (1.25, 1.20, 0.75), (0.95, 3.1, 0.40), 210.0, (1.0, 0.60, 0.28), math.radians(72), 1.0, radius=0.30, glossy=False)
+
+    # luz que atraviesa la copa y enciende el vino
+    add_area("Kicker_copa", (glass_x + 0.08, 0.44, 0.16), (glass_x, glass_y, 0.128), 0.14, 0.20, 30.0 * ls, (1.0, 0.56, 0.28), glossy=False, transmission=True)
+
+    # cámara 85 mm
+    lens = args.lens if args.lens != 135.0 else 85.0
+    vfov = 2 * math.atan(18.0 / lens)
+    dist = args.view_height / (2 * math.tan(vfov / 2))
+    tx, ty, tz = 0.020, 0.02, 0.150
+    target = Vector((tx, ty, tz))
+    yaw = math.radians(args.yaw)
+    cam_loc = (tx + dist * math.sin(yaw), ty - dist * math.cos(yaw), tz + 0.060)
+    focus = Vector((bottle_x + 0.010, -BODY_R * 0.95, LABEL_Z0 + 0.042))
+    add_camera(cam_loc, target, lens=lens, fstop=args.fstop, focus_point=focus)
+    print(f"[campo] wine={args.wine} lens={lens} dist={dist:.3f} cam={tuple(round(v, 3) for v in cam_loc)} focus={(focus - Vector(cam_loc)).length:.3f}")
     return root
 
 
@@ -1145,6 +1692,87 @@ def configure_cycles(samples, threshold, exposure, look):
     s.render.image_settings.compression = 25
 
 
+# ── Sets originales (estudio y producto) ───────────────────────────────────
+def setup_clasico(args, cfg):
+    """Set de estudio con pizarra (beauty --set estudio) y producto (hero/turntable)."""
+    ls = args.light_scale
+    bottle_x = -0.058 if args.mode == "beauty" else 0.0
+    bottle_y = 0.0
+    glass_x, glass_y = 0.098, 0.036
+    aim = (0.015, 0.015, 0.19) if args.mode == "beauty" else (0.0, 0.0, 0.17)
+
+    add_area("Key_softbox", (-0.90, -0.72, 0.52), (bottle_x, 0.0, 0.15), 0.62, 1.15, 50.0 * ls, (1.0, 0.905, 0.80), glossy=False)
+    add_area("Fill_frontal", (0.70, -1.05, 0.26), (bottle_x, 0.0, 0.14), 0.85, 0.75, 9.0 * ls, (0.88, 0.93, 1.0), glossy=False)
+    add_area("Rim_calido", (0.44, 0.50, 0.33), (bottle_x, 0.0, 0.17), 0.16, 1.05, 190.0 * ls, (1.0, 0.60, 0.34))
+    add_area("Rim_frio", (-0.42, 0.46, 0.36), (bottle_x, 0.0, 0.17), 0.13, 0.95, 108.0 * ls, (0.72, 0.84, 1.0))
+    add_area("Luz_superior", (0.02, -0.25, 0.78), (bottle_x, 0.0, 0.29), 0.38, 0.38, 14.0 * ls, (1.0, 0.93, 0.84), glossy=True)
+    add_strip_reflector("Reflejo_izq", (-0.34, -0.38, 0.17), (bottle_x, 0.0, 0.17), 0.085, 0.62, (1.0, 0.96, 0.90), 7.5 * ls, glow=0.85)
+    add_strip_reflector("Reflejo_der", (0.30, -0.28, 0.17), (bottle_x, 0.0, 0.17), 0.052, 0.56, (1.0, 0.72, 0.46), 7.0 * ls, glow=0.80)
+
+    if args.mode == "beauty":
+        build_room(mat_wood(), mat_plaster())
+        build_slab(mat_slate(), mat_wood())
+        mats_peb = [
+            mat_pebble("Piedra_gris", (0.16, 0.16, 0.165), (0.34, 0.33, 0.32), (0.28, 0.42)),
+            mat_pebble("Piedra_ocre", (0.26, 0.19, 0.12), (0.48, 0.38, 0.25), (0.34, 0.50)),
+            mat_pebble("Piedra_negra", (0.030, 0.030, 0.034), (0.085, 0.080, 0.076), (0.20, 0.34)),
+        ]
+        build_pebbles(mats_peb)
+        build_corks(mat_cork())
+        mat_brass = _metal_from_srgb("Laton", (0.58, 0.43, 0.21), 0.42, brushed=False)
+        mat_engrave = new_mat("Grabado")
+        be = principled(mat_engrave)
+        be.inputs["Base Color"].default_value = (0.014, 0.010, 0.008, 1)
+        be.inputs["Roughness"].default_value = 0.58
+        be.inputs["Metallic"].default_value = 0.35
+        if args.plaque:
+            build_brass_plaque(mat_brass, mat_engrave, "ALTAVIÑA\nLOS CHACAYES · 1.180 m", (0.020, -0.192, SLAB_TOP + 0.012), tilt_deg=68.0, yaw_deg=-13.0)
+        mat_steel = _metal_from_srgb("Aro_barrica", (0.22, 0.19, 0.16), 0.45)
+        build_barrel(mat_wood(), mat_steel)
+        build_bokeh()
+
+        # halo cálido de atardecer sobre el ciclorama (detrás de la botella)
+        add_spot("Luz_fondo", (0.38, 1.05, 0.62), (0.16, 2.65, 0.60), 2900.0 * (0.6 + 0.4 * ls / 0.34), (1.0, 0.50, 0.24), math.radians(88), 1.0, radius=0.35, glossy=False)
+        add_spot("Luz_fondo_2", (-1.1, 1.3, 0.8), (-1.3, 2.65, 0.75), 420.0, (0.85, 0.42, 0.26), math.radians(70), 1.0, radius=0.4, glossy=False)
+        add_spot("Luz_fondo_3", (1.25, 1.45, 0.5), (0.62, 2.65, 0.42), 760.0, (1.0, 0.44, 0.20), math.radians(64), 1.0, radius=0.3, glossy=False)
+
+        # luz que atraviesa la copa y enciende el vino
+        add_area("Kicker_copa", (glass_x + 0.06, 0.50, 0.18), (glass_x, glass_y, SLAB_TOP + 0.128), 0.14, 0.20, 28.0 * ls, (1.0, 0.62, 0.36), glossy=False, transmission=True)
+
+        # ubicar botella y copa
+        root, _ = build_bottle(cfg)
+        root.location = (bottle_x, bottle_y, SLAB_TOP)
+        root.rotation_euler = (0.0, 0.0, math.radians(args.bottle_rot))
+        if not args.no_glass:
+            build_wine_glass((glass_x, glass_y, SLAB_TOP))
+
+        # cámara cinematográfica 85 mm
+        lens = args.lens if args.lens != 135.0 else 85.0
+        vfov = 2 * math.atan(18.0 / lens)
+        dist = args.view_height / (2 * math.tan(vfov / 2))
+        tx, ty, tz = 0.018, 0.02, 0.190
+        target = Vector((tx, ty, tz))
+        yaw = math.radians(args.yaw)
+        cam_loc = (tx + dist * math.sin(yaw), ty - dist * math.cos(yaw), tz + 0.050)
+        focus = Vector((bottle_x + 0.010, -BODY_R * 0.95, SLAB_TOP + LABEL_Z0 + 0.042))
+        add_camera(cam_loc, target, lens=lens, fstop=args.fstop, focus_point=focus)
+        print(f"[beauty] wine={args.wine} lens={lens} dist={dist:.3f} cam={tuple(round(v, 3) for v in cam_loc)} focus={(focus - Vector(cam_loc)).length:.3f}")
+        return root
+
+    root, _ = build_bottle(cfg)
+    # cámara de producto
+    lens = args.lens
+    vfov = 2 * math.atan(18.0 / lens)
+    dist = args.view_height / (2 * math.tan(vfov / 2))
+    yaw = math.radians(args.yaw)
+    tx, tz = 0.0, 0.153
+    target = Vector((tx, 0.0, tz))
+    cam_loc = (tx + dist * math.sin(yaw), -dist * math.cos(yaw), tz - 0.004)
+    focus = Vector((BODY_R * math.sin(yaw), -BODY_R * math.cos(yaw), 0.108))
+    add_camera(cam_loc, target, lens=lens, fstop=args.fstop, focus_point=focus)
+    return root
+
+
 # ── Main ───────────────────────────────────────────────────────────────────
 def main():
     argv = sys.argv[sys.argv.index("--") + 1 :] if "--" in sys.argv else []
@@ -1173,6 +1801,7 @@ def main():
     ap.add_argument("--no-glass", action="store_true")
     ap.add_argument("--bottle-rot", type=float, default=10.0)
     ap.add_argument("--plaque", type=int, default=1)
+    ap.add_argument("--set", choices=["estudio", "campo"], default="estudio", help="beauty: set de estudio (pizarra) o set natural (mesa de nogal, jardín)")
     ap.add_argument("--save-blend", type=str, default="")
     ap.add_argument("--debug", action="store_true")
     args = ap.parse_args(argv)
@@ -1181,90 +1810,12 @@ def main():
     bpy.ops.wm.read_factory_settings(use_empty=True)
     s = bpy.context.scene
     setup_world(args.hdri_rot, args.hdri_strength, args.hdri)
-    ls = args.light_scale
     cfg = WINE_CFG[args.wine]
 
-    # objetivos de luz
-    bottle_x = -0.058 if args.mode == "beauty" else 0.0
-    bottle_y = 0.0
-    glass_x, glass_y = 0.098, 0.036
-    aim = (0.015, 0.015, 0.19) if args.mode == "beauty" else (0.0, 0.0, 0.17)
-
-    # ── luces comunes ──────────────────────────────────────────────────────
-    # key lateral cálido (sólo difusa: la etiqueta se lee, sin rectángulos blancos)
-    add_area("Key_softbox", (-0.90, -0.72, 0.52), (bottle_x, 0.0, 0.15), 0.62, 1.15, 50.0 * ls, (1.0, 0.905, 0.80), glossy=False)
-    # relleno frontal frío muy suave
-    add_area("Fill_frontal", (0.70, -1.05, 0.26), (bottle_x, 0.0, 0.14), 0.85, 0.75, 9.0 * ls, (0.88, 0.93, 1.0), glossy=False)
-    # contraluz ámbar y frío (rim lights)
-    add_area("Rim_calido", (0.44, 0.50, 0.33), (bottle_x, 0.0, 0.17), 0.16, 1.05, 190.0 * ls, (1.0, 0.60, 0.34))
-    add_area("Rim_frio", (-0.42, 0.46, 0.36), (bottle_x, 0.0, 0.17), 0.13, 0.95, 108.0 * ls, (0.72, 0.84, 1.0))
-    # luz superior para la cápsula y el hombro
-    add_area("Luz_superior", (0.02, -0.25, 0.78), (bottle_x, 0.0, 0.29), 0.38, 0.38, 14.0 * ls, (1.0, 0.93, 0.84), glossy=True)
-
-    # reflectores verticales con degradado (se reflejan en el vidrio)
-    add_strip_reflector("Reflejo_izq", (-0.34, -0.38, 0.17), (bottle_x, 0.0, 0.17), 0.085, 0.62, (1.0, 0.96, 0.90), 7.5 * ls, glow=0.85)
-    add_strip_reflector("Reflejo_der", (0.30, -0.28, 0.17), (bottle_x, 0.0, 0.17), 0.052, 0.56, (1.0, 0.72, 0.46), 7.0 * ls, glow=0.80)
-
-    if args.mode == "beauty":
-        build_room(mat_wood(), mat_plaster())
-        build_slab(mat_slate(), mat_wood())
-        mats_peb = [
-            mat_pebble("Piedra_gris", (0.16, 0.16, 0.165), (0.34, 0.33, 0.32), (0.28, 0.42)),
-            mat_pebble("Piedra_ocre", (0.26, 0.19, 0.12), (0.48, 0.38, 0.25), (0.34, 0.50)),
-            mat_pebble("Piedra_negra", (0.030, 0.030, 0.034), (0.085, 0.080, 0.076), (0.20, 0.34)),
-        ]
-        build_pebbles(mats_peb)
-        build_corks(mat_cork())
-        mat_brass = _metal_from_srgb("Laton", (0.58, 0.43, 0.21), 0.42, brushed=False)
-        mat_engrave = new_mat("Grabado")
-        be = principled(mat_engrave)
-        be.inputs["Base Color"].default_value = (0.014, 0.010, 0.008, 1)
-        be.inputs["Roughness"].default_value = 0.58
-        be.inputs["Metallic"].default_value = 0.35
-        if args.plaque:
-            build_brass_plaque(mat_brass, mat_engrave, "ALTAVIÑA\nLOS CHACAYES · 1.180 m", (0.020, -0.192, SLAB_TOP + 0.012), tilt_deg=68.0, yaw_deg=-13.0)
-        mat_steel = _metal_from_srgb("Aro_barrica", (0.22, 0.19, 0.16), 0.45)
-        build_barrel(mat_wood(), mat_steel)
-        build_bokeh()
-
-        # halo cálido de atardecer sobre el ciclorama (detrás de la botella)
-        glow = add_spot("Luz_fondo", (0.38, 1.05, 0.62), (0.16, 2.65, 0.60), 2900.0 * (0.6 + 0.4 * ls / 0.34), (1.0, 0.50, 0.24), math.radians(88), 1.0, radius=0.35, glossy=False)
-        add_spot("Luz_fondo_2", (-1.1, 1.3, 0.8), (-1.3, 2.65, 0.75), 420.0, (0.85, 0.42, 0.26), math.radians(70), 1.0, radius=0.4, glossy=False)
-        add_spot("Luz_fondo_3", (1.25, 1.45, 0.5), (0.62, 2.65, 0.42), 760.0, (1.0, 0.44, 0.20), math.radians(64), 1.0, radius=0.3, glossy=False)
-
-        # luz que atraviesa la copa y enciende el vino
-        add_area("Kicker_copa", (glass_x + 0.06, 0.50, 0.18), (glass_x, glass_y, SLAB_TOP + 0.128), 0.14, 0.20, 28.0 * ls, (1.0, 0.62, 0.36), glossy=False, transmission=True)
-
-        # ubicar botella y copa
-        root, _ = build_bottle(cfg)
-        root.location = (bottle_x, bottle_y, SLAB_TOP)
-        root.rotation_euler = (0.0, 0.0, math.radians(args.bottle_rot))
-        if not args.no_glass:
-            build_wine_glass((glass_x, glass_y, SLAB_TOP))
-
-        # cámara cinematográfica 85 mm
-        lens = args.lens if args.lens != 135.0 else 85.0
-        vfov = 2 * math.atan(18.0 / lens)
-        dist = args.view_height / (2 * math.tan(vfov / 2))
-        tx, ty, tz = 0.018, 0.02, 0.190
-        target = Vector((tx, ty, tz))
-        yaw = math.radians(args.yaw)
-        cam_loc = (tx + dist * math.sin(yaw), ty - dist * math.cos(yaw), tz + 0.050)
-        focus = Vector((bottle_x + 0.010, -BODY_R * 0.95, SLAB_TOP + LABEL_Z0 + 0.042))
-        add_camera(cam_loc, target, lens=lens, fstop=args.fstop, focus_point=focus)
-        print(f"[beauty] wine={args.wine} lens={lens} dist={dist:.3f} cam={tuple(round(v, 3) for v in cam_loc)} focus={(focus - Vector(cam_loc)).length:.3f}")
+    if args.mode == "beauty" and args.set == "campo":
+        root = build_campo_scene(args, cfg)
     else:
-        root, _ = build_bottle(cfg)
-        # cámara de producto
-        lens = args.lens
-        vfov = 2 * math.atan(18.0 / lens)
-        dist = args.view_height / (2 * math.tan(vfov / 2))
-        yaw = math.radians(args.yaw)
-        tx, tz = 0.0, 0.153
-        target = Vector((tx, 0.0, tz))
-        cam_loc = (tx + dist * math.sin(yaw), -dist * math.cos(yaw), tz - 0.004)
-        focus = Vector((BODY_R * math.sin(yaw), -BODY_R * math.cos(yaw), 0.108))
-        add_camera(cam_loc, target, lens=lens, fstop=args.fstop, focus_point=focus)
+        root = setup_clasico(args, cfg)
 
     if args.debug:
         bpy.context.view_layer.update()
@@ -1276,7 +1827,7 @@ def main():
         for o in bpy.data.objects:
             if o.type not in {"MESH", "FONT", "EMPTY"}:
                 continue
-            if o.name in watch or o.name.startswith("Reflejo"):
+            if o.name in watch or o.name.startswith("Reflejo") or o.name in {"Uva_0", "Uva_20", "Hoja_0", "Hoja_50", "Hoja_150", "Aceituna_0", "Aceituna_10", "Hoja_cerca_0", "Ramo_uva"}:
                 bb = [o.matrix_world @ Vector(c) for c in o.bound_box]
                 xs = [p.x for p in bb]; ys = [p.y for p in bb]; zs = [p.z for p in bb]
                 print(f"[debug] {o.name}: x[{min(xs):.2f},{max(xs):.2f}] y[{min(ys):.2f},{max(ys):.2f}] z[{min(zs):.2f},{max(zs):.2f}] scale={tuple(round(v,3) for v in o.matrix_world.to_scale())} vis_cam={o.visible_camera} hide={o.hide_render}", flush=True)

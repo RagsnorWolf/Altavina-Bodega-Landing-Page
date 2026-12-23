@@ -19,8 +19,9 @@ la derecha interpola la cota entre secciones. La v4 sumó **fotografía real de
 ambientación** (Wikimedia Commons, licencias CC/PD, gradada a la paleta), el
 **mapa interactivo de parcelas** (`vinedos.html`) y el **Cuaderno de altura**
 (`diario.html` + 4 notas), más FAQ y créditos. La **v5** reemplaza la botella
-procedural por **renders fotorrealistas de estudio hechos en Blender 5.3.1
-(Cycles, CPU)**, convierte la portada en un **carrusel de tres vinos
+procedural por **renders fotorrealistas hechos en Blender 5.3.1 (Cycles, CPU)**:
+retratos de estudio (hero y giro) y escenas de bodega al atardecer, y convierte
+la portada en un **carrusel de tres vinos
 destacados** con giro arrastrable de 11 fotogramas y suma la novena etiqueta,
 **Hormiga Negra** (Parcela 9 · La Alta, 1.210 m), con la sección
 **«04 — Edición limitada»**.
@@ -41,7 +42,7 @@ destacados** con giro arrastrable de 11 fotogramas y suma la novena etiqueta,
 | Motion | CSS + IntersectionObserver; **GSAP + ScrollTrigger** vendorizados y cargados sólo al acercarse el descenso, sólo en desktop. `prefers-reduced-motion` deja todo en estado final |
 | Tipografía | Fraunces variable (romana + itálica) e Instrument Sans variable, woff2 self-hosted **recortados con fonttools** al juego de caracteres real del sitio (136 KB; maestros latinos en `tools/fonts-master/`); la itálica se precarga |
 | Fotografía | 16 piezas de ambientación desde **14 fotos CC/PD de Wikimedia Commons** (autores y licencias en `CREDITS.md`): 42 WebP responsivos + 6 AVIF para el hero. `tools/photos.py` revela (recorte, grading, export), `photos.js` y `credits.js` se generan. Nunca se presentan como la bodega ficticia |
-| Renders de producto | **Blender 5.3.1 + Cycles (CPU)**, script reproducible `tools/blender/scene.py`: 3 heroes transparentes (420×1260 → WebP de 640/480 px), 3 escenas de estudio (780×1040 → WebP) y un giro de **11 fotogramas** de Cota 1180 (330×990 → WebP). Botella, vidrio, vino, cápsula, etiqueta, copa, set y props se construyen por código; las etiquetas (color, foil, rugosidad, relieve) se dibujan con `tools/blender/label.py`. Único recurso externo: HDRI `Studio Small 08` de Poly Haven (CC0). No son fotografías de productos reales |
+| Renders de producto | **Blender 5.3.1 + Cycles (CPU)**, script reproducible `tools/blender/scene.py`: 3 heroes transparentes (420×1260 → WebP de 640/480 px), 3 escenas de bodega (780×1040 → WebP, `--set campo`) y un giro de **11 fotogramas** de Cota 1180 (330×990 → WebP). Botella, vidrio, vino, cápsula, etiqueta, copa, mesa de nogal, follaje, barricas, uvas, aceitunas y corchos se construyen por código; las etiquetas (color, foil, rugosidad, relieve) se dibujan con `tools/blender/label.py`. Único recurso externo: HDRI `Studio Small 08` de Poly Haven (CC0) para los retratos y el giro. No son fotografías de productos reales |
 | Arte generado | `tools/art.py` (placa de cordillera, `og.jpg`), botellas WebP 320×1040 con alfa (`qa/bottles.mjs` → `tools/bottles_webp.py`), SVG inline de suelos, contornos, sellos y mapas. Sin IA ni stock |
 | Datos | `localStorage` para carrito, cava, comparador, reservas, pedidos y formularios |
 | 3D en runtime | **Ninguno**: sin Three.js ni WebGL. Lo tridimensional son los renders de Blender y el giro de 11 fotogramas |
@@ -57,7 +58,7 @@ sólo se corre cuando cambian datos, parciales o CSS.
 |---|---|
 | `index.html` | **Hero carrusel** con tres vinos destacados (Hormiga Negra, Cota 1180, Altavina Malbec) en render Blender: autoplay de 7,2 s con barra de progreso, flechas, teclado, dots, swipe, contadores, partículas en canvas 2D y **arrastre del giro de Cota 1180** sobre 11 fotogramas. Sigue: manifiesto, **el descenso** (pin+scrub 1.210→1.180), finca en papel con banda fotográfica, catálogo destacado, **04 — Edición limitada** (Hormiga Negra, 3.200 botellas), proceso, **06 Cuaderno y viñedos**, cava, experiencias, club, visitas |
 | `vinos.html` | Catálogo de **9 etiquetas** con filtros (tipo, varietal, cosecha, precio), orden, contador y estado en URL; las 3 etiquetas con render muestran su botella renderizada |
-| `vino-<id>.html` | **9 fichas**: estructura en barras, ventana de guarda, suelo, cata, maridaje, fotografía de ambientación con crédito, ficha técnica. Hormiga Negra, Cota 1180 y Altavina Malbec llevan render de estudio (`assets/img/render/`); **Cota 1180** suma el visor de 11 fotogramas. Las otras 6 usan botella WebP con alfa |
+| `vino-<id>.html` | **9 fichas**: estructura en barras, ventana de guarda, suelo, cata, maridaje, fotografía de ambientación con crédito, ficha técnica. Hormiga Negra, Cota 1180 y Altavina Malbec llevan render de bodega (`assets/img/render/`); **Cota 1180** suma el visor de 11 fotogramas. Las otras 6 usan botella WebP con alfa |
 | `bodega.html` | Historia, equipo, proceso por etapas, cronología, placas técnicas, bandas y dúo fotográfico con créditos |
 | `vinedos.html` | **Mapa interactivo de 8 parcelas** (SVG + pestañas + fichas sincronizadas, teclado, guardar en cava), bandas y enlaces a los 9 vinos |
 | `diario.html` | **Cuaderno de altura**: nota destacada, 4 notas, filtros por sección con contador y estado vacío accesible |
@@ -139,8 +140,8 @@ altavina/
 | Buscador global ⌘K / Ctrl+K | **Real**: índice de vinos, páginas, experiencias y las 4 notas del cuaderno (grupo «Cuaderno»); navegación por teclado, sin red |
 | Hero carrusel (`hero.js`) | **Real**: 3 vinos con render Blender; autoplay de 7,2 s con barra de progreso, flechas, teclado, dots y swipe; se pausa en hover, foco, arrastre, fuera de vista o pestaña oculta; contadores animados; partículas en canvas 2D; parallax suave de puntero y scroll; `prefers-reduced-motion` lo deja estático. Sin WebGL |
 | Giro de Cota 1180 (`viewer.js`) | **Real como secuencia**: 11 fotogramas pre-renderizados en Blender; se arrastra en el hero y se abre como visor en la ficha (arrastre, flechas, Escape); no es 3D en tiempo real |
-| Renders de producto | **Reales como imagen**: renders fotorrealistas de Blender de Hormiga Negra, Cota 1180 y Altavina Malbec (hero transparente y escena de estudio). No son fotografías de productos reales; declarado en `legal.html` y `CREDITS.md` |
-| Sección «04 — Edición limitada» | **Real** en la home: ficha editorial de Hormiga Negra con render de estudio y CTA a su ficha |
+| Renders de producto | **Reales como imagen**: renders fotorrealistas de Blender de Hormiga Negra, Cota 1180 y Altavina Malbec (hero transparente y escena de bodega). No son fotografías de productos reales; declarado en `legal.html` y `CREDITS.md` |
+| Sección «04 — Edición limitada» | **Real** en la home: ficha editorial de Hormiga Negra con render de bodega y CTA a su ficha |
 | Mapa de parcelas (`vinedos.html`) | **Real**: SVG con 8 bloques y 8 pestañas sincronizadas, panel único visible, hover cruzado, flechas/Inicio/Fin con foco, CTA a la ficha y guardar en cava; ilustración propia, sin datos catastrales |
 | Cuaderno de altura (`diario.html`) | **Real**: 4 notas, filtro normalizado por sección con contador y estado vacío; lectura con barra de progreso (`aria-valuenow`) y copiar enlace con estado accesible |
 | Cava personal | **Real**: guarda etiquetas, calcula estado por año en curso (guardar / en su punto / beber ahora / fuera de ventana), resumen y sugerencia; `altavina.cellar.v1` |
@@ -208,6 +209,10 @@ python tools/blender/convert.py
 `finals.bat` y `run.bat` son los scripts usados para los assets finales de la v5
 (Cycles CPU, OIDN; 22 muestras en heroes y beauty, 12 en el turntable). Cada
 render se puede repetir suelto con `run.bat --mode hero|beauty|turntable --wine <id> …`.
+Las tres escenas de bodega (beauty) usan `--set campo` (set natural: mesa de
+nogal, jardín al atardecer, barricas, uvas, aceitunas y corchos) con `--yaw 8
+--view-height 0.42 --fstop 2.8 --exposure -0.8`; los heroes y el turntable usan
+el set de estudio clásico.
 
 ## Verificación
 
@@ -224,10 +229,12 @@ Servidor local: `node _kit/serve.mjs altavina 4175` desde la raíz del bench.
 ## Notas honestas
 
 - **Renders de producto, no fotos.** Las botellas de Hormiga Negra, Cota 1180 y
-  Altavina Malbec (hero, escena de estudio) y el giro de 11 fotogramas de Cota
-  1180 son piezas propias modeladas y renderizadas en Blender 5.3.1 (Cycles,
-  CPU) con `tools/blender/scene.py`; usan como entorno el HDRI CC0 *Studio Small
-  08* de Sergej Majboroda (Poly Haven). No son fotografías de productos reales.
+  Altavina Malbec (hero transparente, escena de bodega al atardecer) y el giro
+  de 11 fotogramas de Cota 1180 son piezas propias modeladas y renderizadas en
+  Blender 5.3.1 (Cycles, CPU) con `tools/blender/scene.py`; los retratos y el
+  giro usan como entorno el HDRI CC0 *Studio Small 08* de Sergej Majboroda
+  (Poly Haven) y las escenas de bodega usan una escena natural modelada por el
+  mismo script. No son fotografías de productos reales.
   El resto de las etiquetas usa botellas WebP generadas desde `bottleSvg`.
 - **Fotografía real, pero de ambientación.** Las 16 piezas vienen de 14 fotos
   de Wikimedia Commons con licencias CC / dominio público verificadas (ver
