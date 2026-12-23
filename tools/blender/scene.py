@@ -75,6 +75,27 @@ WINE_CFG = {
         "ring": "gold",
         "top": "gold",
     },
+    "cima-1210": {
+        "label": "cima-1210",
+        "band_srgb": (0.032, 0.030, 0.036),
+        "band_finish": "matte",
+        "ring": "gold",
+        "top": "gold",
+    },
+    "pedernal": {
+        "label": "pedernal",
+        "band_srgb": (0.040, 0.070, 0.064),
+        "band_finish": "matte",
+        "ring": "gold",
+        "top": "gold",
+    },
+    "noche-alta": {
+        "label": "noche-alta",
+        "band_srgb": (0.030, 0.048, 0.125),
+        "band_finish": "gloss",
+        "ring": "gold",
+        "top": "gold",
+    },
 }
 
 
@@ -322,9 +343,9 @@ def mat_glass():
     mat = new_mat("Vidrio_oliva")
     nt = mat.node_tree
     b = principled(mat)
-    b.inputs["Base Color"].default_value = (0.955, 0.985, 0.955, 1)
-    b.inputs["Roughness"].default_value = 0.012
-    b.inputs["IOR"].default_value = 1.52
+    b.inputs["Base Color"].default_value = (0.965, 0.988, 0.965, 1)
+    b.inputs["Roughness"].default_value = 0.010
+    b.inputs["IOR"].default_value = 1.53
     b.inputs["Transmission Weight"].default_value = 1.0
     b.inputs["Specular IOR Level"].default_value = 0.5
 
@@ -358,8 +379,8 @@ def mat_wine():
     b.inputs["IOR"].default_value = 1.345
     b.inputs["Transmission Weight"].default_value = 1.0
     vol = nt.nodes.new("ShaderNodeVolumeAbsorption")
-    vol.inputs["Color"].default_value = (0.90, 0.024, 0.045, 1)
-    vol.inputs["Density"].default_value = 150.0
+    vol.inputs["Color"].default_value = (0.92, 0.030, 0.055, 1)
+    vol.inputs["Density"].default_value = 185.0
     out = nt.nodes["Material Output"]
     nt.links.new(vol.outputs["Volume"], out.inputs["Volume"])
     return mat
@@ -1124,8 +1145,26 @@ def build_bokeh_nature():
         (-0.95, 2.55, 0.44, 0.032, 3), (0.28, 2.55, 0.40, 0.028, 1), (-0.56, 2.78, 0.30, 0.026, 4),
         (-0.10, 2.58, 0.26, 0.024, 0), (0.06, 2.88, 0.28, 0.026, 1), (-0.44, 2.72, 0.50, 0.030, 2),
     ]
+    # banda de bokeh tipo luces de jardín: muchos discos chicos y unos pocos grandes
+    extra = [
+        (-0.88, 2.62, 0.16, 0.020, 2), (-0.72, 2.48, 0.12, 0.018, 0), (-0.58, 2.86, 0.18, 0.022, 4),
+        (-0.46, 2.42, 0.14, 0.018, 1), (-0.34, 2.66, 0.20, 0.020, 5), (-0.20, 2.50, 0.16, 0.018, 0),
+        (-0.08, 2.82, 0.22, 0.022, 2), (0.04, 2.44, 0.14, 0.016, 5), (0.16, 2.62, 0.18, 0.020, 1),
+        (0.26, 2.86, 0.24, 0.020, 0), (0.36, 2.58, 0.20, 0.018, 2), (-0.66, 3.10, 0.30, 0.020, 3),
+        (-0.14, 3.08, 0.34, 0.020, 5), (0.14, 3.06, 0.32, 0.018, 0), (-0.28, 2.34, 0.10, 0.014, 1),
+        (0.08, 2.36, 0.11, 0.014, 4), (-0.80, 2.82, 0.24, 0.020, 0), (0.40, 2.92, 0.28, 0.018, 3),
+        (-0.52, 3.24, 0.40, 0.018, 1), (0.02, 3.28, 0.42, 0.016, 2), (-0.94, 3.02, 0.36, 0.018, 5),
+    ]
+    for i, (x, y, z, r, mi) in enumerate(extra):
+        ob = ico_sphere(f"BokehN_x{i}", (x, y, z), r * 0.80, mats[mi], subdiv=2)
+        ob.visible_camera = True
+        ob.visible_diffuse = False
+        ob.visible_glossy = False
+        ob.visible_transmission = False
+        ob.visible_volume_scatter = False
+        ob.visible_shadow = False
     for i, (x, y, z, r, mi) in enumerate(specs):
-        ob = ico_sphere(f"BokehN_{i}", (x, y, z), r * 0.82, mats[mi], subdiv=2)
+        ob = ico_sphere(f"BokehN_{i}", (x, y, z), r * 0.62, mats[mi], subdiv=2)
         ob.visible_camera = True
         ob.visible_diffuse = False
         ob.visible_glossy = False
@@ -1486,7 +1525,7 @@ def build_campo_scene(args, cfg):
         ],
     )
 
-    # ── luces ──────────────────────────────────────────────────────────────
+    # ── luces: clave lateral cálida + contra + tiras verticales limpias ───
     add_area("Key_atardecer", (-0.92, -0.42, 0.60), (bottle_x, 0.0, 0.17), 0.55, 1.05, 44.0 * ls, (1.0, 0.82, 0.62), glossy=False)
     add_area("Fill_frio", (0.62, -1.05, 0.30), (bottle_x, 0.0, 0.15), 0.85, 0.75, 7.0 * ls, (0.80, 0.89, 1.0), glossy=False)
     add_area("Rim_ambar", (0.42, 0.44, 0.34), (bottle_x, 0.0, 0.17), 0.16, 1.05, 175.0 * ls, (1.0, 0.54, 0.26))
@@ -1496,6 +1535,9 @@ def build_campo_scene(args, cfg):
     add_area("Relleno_etiqueta", (bottle_x + 0.22, -0.70, 0.22), (bottle_x, -0.03, 0.105), 0.55, 0.42, 7.0 * ls, (1.0, 0.92, 0.82), glossy=False)
     add_strip_reflector("Reflejo_izq", (-0.33, -0.38, 0.17), (bottle_x, 0.0, 0.17), 0.085, 0.62, (1.0, 0.94, 0.86), 8.5 * ls, glow=0.85)
     add_strip_reflector("Reflejo_der", (0.30, -0.28, 0.17), (bottle_x, 0.0, 0.17), 0.052, 0.56, (1.0, 0.70, 0.42), 7.5 * ls, glow=0.80)
+    # banderas negras: sólo visibles al reflejo, ahondan el borde del vidrio
+    add_negative_flag("Flag_izq", (-0.30, -0.47, 0.16), (bottle_x, -0.02, 0.16), 0.10, 0.70)
+    add_negative_flag("Flag_der", (0.38, -0.34, 0.16), (bottle_x, -0.02, 0.16), 0.08, 0.68)
 
     # resplandor de hora dorada sobre el jardín y las barricas
     add_spot("Sol_jardin", (0.55, 0.95, 0.95), (0.25, 3.2, 0.42), 520.0 * (0.7 + 0.3 * ls / 0.34), (1.0, 0.56, 0.26), math.radians(86), 1.0, radius=0.30, glossy=False)
@@ -1520,6 +1562,31 @@ def build_campo_scene(args, cfg):
 
 
 # ── Luces ──────────────────────────────────────────────────────────────────
+def add_negative_flag(name, loc, target, width, height):
+    """Banderola negra (negative fill): no tapa luz ni cámara; sólo recorta
+    los reflejos del vidrio en los flancos para ahondar su contorno."""
+    hw, hh = width / 2, height / 2
+    verts = [(-hw, 0.0, -hh), (hw, 0.0, -hh), (hw, 0.0, hh), (-hw, 0.0, hh)]
+    mesh = bpy.data.meshes.new(name)
+    mesh.from_pydata(verts, [], [(0, 1, 2, 3)])
+    mesh.update()
+    obj = bpy.data.objects.new(name, mesh)
+    link(obj)
+    obj.location = loc
+    direction = Vector(target) - Vector(loc)
+    obj.rotation_euler = direction.to_track_quat("Y", "Z").to_euler()
+    obj.visible_camera = False
+    obj.visible_diffuse = False
+    obj.visible_shadow = False
+    obj.visible_glossy = True
+    obj.visible_transmission = True
+    mat = new_mat(name + "_mat")
+    b = principled(mat)
+    b.inputs["Base Color"].default_value = (0.004, 0.004, 0.004, 1)
+    b.inputs["Roughness"].default_value = 0.92
+    b.inputs["Specular IOR Level"].default_value = 0.0
+    obj.data.materials.append(mat)
+    return obj
 def add_area(name, loc, target, size_x, size_y, power, color, glossy=True, transmission=False, camera=False):
     data = bpy.data.lights.new(name, "AREA")
     data.shape = "RECTANGLE"
@@ -1664,19 +1731,19 @@ def configure_cycles(samples, threshold, exposure, look):
     c.denoiser = "OPENIMAGEDENOISE"
     c.denoising_prefilter = "FAST"
     c.denoising_input_passes = "RGB_ALBEDO_NORMAL"
-    c.denoising_quality = "BALANCED"
-    c.max_bounces = 12
-    c.transmission_bounces = 10
-    c.transparent_max_bounces = 8
-    c.glossy_bounces = 4
-    c.diffuse_bounces = 3
-    c.volume_bounces = 1
+    c.denoising_quality = "HIGH"
+    c.max_bounces = 16
+    c.transmission_bounces = 14
+    c.transparent_max_bounces = 10
+    c.glossy_bounces = 5
+    c.diffuse_bounces = 4
+    c.volume_bounces = 2
     c.caustics_reflective = False
     c.caustics_refractive = False
-    c.blur_glossy = 0.5
-    c.sample_clamp_indirect = 8.0
+    c.blur_glossy = 0.35
+    c.sample_clamp_indirect = 10.0
     c.use_light_tree = True
-    c.light_sampling_threshold = 0.005
+    c.light_sampling_threshold = 0.004
     s.render.use_persistent_data = True
     s.render.threads_mode = "AUTO"
     s.render.dither_intensity = 1.0

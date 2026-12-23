@@ -562,13 +562,14 @@ class Label:
 
 
 def save_preview(images: list[tuple[str, Image.Image]]):
-    cols = len(images)
+    cols = 3
+    rows = (len(images) + cols - 1) // cols
     tw, th = 760, 507
-    sheet = Image.new("RGB", (cols * tw + (cols + 1) * 24, th + 48), (10, 9, 8))
-    x = 24
-    for name, img in images:
-        sheet.paste(img.resize((tw, th), Image.LANCZOS), (x, 24))
-        x += tw + 24
+    sheet = Image.new("RGB", (cols * tw + (cols + 1) * 24, rows * th + (rows + 1) * 24), (10, 9, 8))
+    for i, (name, img) in enumerate(images):
+        x = 24 + (i % cols) * (tw + 24)
+        y = 24 + (i // cols) * (th + 24)
+        sheet.paste(img.resize((tw, th), Image.LANCZOS), (x, y))
     sheet.save(PREVIEW / "labels-preview.png", optimize=True)
     print("[preview]", PREVIEW / "labels-preview.png")
 
@@ -668,8 +669,153 @@ def label_malbec() -> Image.Image:
     return L.finish("altavina-malbec")
 
 
+# ── Etiquetas de los tres íconos ──────────────────────────────────────────
+def draw_cima(targets: dict, cx, cy, s, lw=8):
+    """Emblema Cima: rombo doble, cordillera central y sol alto, en foil."""
+    d = targets["foil_draw"]
+    draw_diamond(d, cx, cy, s, fill=None, outline=255, width=lw)
+    draw_diamond(d, cx, cy, s * 0.86, fill=None, outline=255, width=max(2, lw // 3))
+    pts = ridge_points(cx, cy + s * 0.24, s * 1.02, amp=0.30)
+    d.line(pts, fill=255, width=lw, joint="curve")
+    # nieve en la cima más alta
+    d.line([(cx - s * 0.17, cy + s * 0.085), (cx - s * 0.06, cy - s * 0.012), (cx + s * 0.035, cy + s * 0.075)],
+           fill=255, width=max(2, lw - 2), joint="curve")
+    sr = s * 0.115
+    sy = cy - s * 0.38
+    d.ellipse((cx - sr, sy - sr, cx + sr, sy + sr), fill=255)
+    for ang in range(-150, -29, 30):
+        a = math.radians(ang)
+        d.line((cx + math.cos(a) * sr * 1.35, sy + math.sin(a) * sr * 1.35,
+                cx + math.cos(a) * sr * 1.85, sy + math.sin(a) * sr * 1.85), fill=255, width=max(2, lw - 3))
+    for sign in (-1, 1):
+        draw_diamond(d, cx + sign * s * 0.64, cy - s * 0.08, s * 0.045, fill=255)
+        draw_diamond(d, cx + sign * s * 0.76, cy + s * 0.12, s * 0.028, fill=255)
+
+
+def label_cima() -> Image.Image:
+    """Cima 1210: Malbec de la hilera más alta; negro antracita y oro."""
+    ink = (238, 226, 206)
+    ink_soft = (204, 190, 166)
+    L = Label(top=(42, 39, 43), bottom=(11, 10, 13), seed=1210, ink_rgb=ink, foil_pal=FOIL_GOLD,
+              grain=19.0, fibers=3000, fiber_rgb=(178, 166, 148), mottle=0.52)
+    t = L.targets
+    draw_frame(t, foil=True, inset=150, lw=6)
+    cx = W / 2
+    L.arch_foil("ALTAVIÑA", cinzel(150, 700), 28, 2600, cx, 214 + 2600)
+    L.text_ink((cx, 352), "GRAN VINO DE ALTURA · EST. 1998", garamond(68, 620), (*ink_soft, 235), tracking=16)
+    draw_divider(L, cx, 402, 330, foil=True, width=5)
+
+    draw_cima(t, cx, 540, 152, lw=9)
+
+    L.text_foil((cx, 800), "CIMA", cinzel(282, 700), tracking=34)
+    L.text_foil((cx, 978), "1210", cinzel(178, 640), tracking=58)
+
+    L.text_ink((cx, 1092), "MALBEC DE PARCELA · 1.210 M S.N.M.", garamond(76, 640), (*ink, 245), tracking=8)
+    draw_ridge(t, cx, 1180, 480, amp=0.26, lw=8)
+    L.text_ink((cx, 1254), "COSECHA 2020 · 1.200 BOTELLAS NUMERADAS", garamond(62, 600), (*ink_soft, 232), tracking=4)
+    L.text_ink((cx, 1312), "HILERA SUPERIOR · PARCELA 9 · LA ALTA", garamond(60, 580), (*ink_soft, 220), tracking=6)
+    draw_divider(L, cx, 1360, 270, foil=True, width=4, gap=28)
+    L.text_ink((cx, 1408), "750 ML · LOS CHACAYES · VALLE DE UCO", garamond(58, 600), (*ink, 235), tracking=8)
+    return L.finish("cima-1210")
+
+
+def draw_flint(targets: dict, cx, cy, s, lw=8):
+    """Emblema Pedernal: punta de sílex facetada dentro de doble aro."""
+    d = targets["foil_draw"]
+    r = s * 0.62
+    d.ellipse((cx - r, cy - r, cx + r, cy + r), outline=255, width=lw)
+    d.ellipse((cx - r + 15, cy - r + 15, cx + r - 15, cy + r - 15), outline=255, width=max(2, lw // 3))
+    p = [(cx, cy - s * 0.44), (cx + s * 0.22, cy - s * 0.06), (cx + s * 0.10, cy + s * 0.40),
+         (cx - s * 0.10, cy + s * 0.40), (cx - s * 0.22, cy - s * 0.06)]
+    d.line(p + [p[0]], fill=255, width=lw, joint="curve")
+    d.line([p[0], (cx, cy + s * 0.40)], fill=255, width=max(2, lw - 3))
+    d.line([p[4], (cx, cy + s * 0.02), p[1]], fill=255, width=max(2, lw - 3))
+    d.line([(cx, cy + s * 0.02), (cx, cy + s * 0.40)], fill=255, width=max(2, lw - 3))
+    d.line([(cx - s * 0.06, cy - s * 0.20), (cx + s * 0.06, cy - s * 0.05)], fill=255, width=max(3, lw - 2))
+    for ang in range(45, 360, 90):
+        a = math.radians(ang)
+        draw_diamond(d, cx + math.cos(a) * (r + 20), cy + math.sin(a) * (r + 20), 8, fill=255)
+
+
+def label_pedernal() -> Image.Image:
+    """Pedernal: Cabernet Franc de Piedra Negra; pizarra verde y oro."""
+    ink = (238, 231, 214)
+    ink_soft = (196, 200, 180)
+    L = Label(top=(46, 60, 57), bottom=(15, 24, 23), seed=1195, ink_rgb=ink, foil_pal=FOIL_GOLD,
+              grain=20.0, fibers=3200, fiber_rgb=(176, 198, 186), mottle=0.56)
+    t = L.targets
+    draw_frame(t, foil=True, inset=150, lw=6)
+    cx = W / 2
+    L.arch_foil("ALTAVIÑA", cinzel(150, 700), 28, 2600, cx, 214 + 2600)
+    L.text_ink((cx, 352), "PARCELA 7 · PIEDRA NEGRA", garamond(68, 620), (*ink_soft, 235), tracking=18)
+    draw_divider(L, cx, 402, 330, foil=True, width=5)
+
+    draw_flint(t, cx, 552, 158, lw=9)
+
+    L.text_foil((cx, 824), "PEDERNAL", cinzel(188, 700), tracking=18)
+    L.text_ink((cx, 946), "CABERNET FRANC", cinzel(92, 700), (*ink, 246), tracking=34)
+    draw_ridge(t, cx, 1056, 440, amp=0.26, lw=8)
+    L.text_ink((cx, 1140), "2021 · 1.195 M S.N.M. · 900 BOTELLAS", garamond(74, 640), (*ink, 240), tracking=6)
+    L.text_ink((cx, 1206), "PARCELA ÚNICA · COSECHA MANUAL", garamond(62, 580), (*ink_soft, 228), tracking=6)
+    L.text_ink((cx, 1264), "PIMIENTA NEGRA · MORA · SÍLEX", garamond(60, 560), (*ink_soft, 215), tracking=8)
+    draw_divider(L, cx, 1316, 270, foil=True, width=4, gap=28)
+    L.text_ink((cx, 1364), "PIEDRA NEGRA · LOS CHACAYES", garamond(60, 600), (*ink, 236), tracking=8)
+    L.text_ink((cx, 1420), "MENDOZA · ARGENTINA · 750 ML", garamond(56, 580), (*ink_soft, 222), tracking=10)
+    return L.finish("pedernal")
+
+
+def draw_noche(targets: dict, cx, cy, s, lw=8):
+    """Emblema Noche Alta: luna creciente, estrellas y cordillera en foil."""
+    d = targets["foil_draw"]
+    r = s * 0.54
+    d.ellipse((cx - r, cy - r, cx + r, cy + r), outline=255, width=lw)
+    d.ellipse((cx - r + 15, cy - r + 15, cx + r - 15, cy + r - 15), outline=255, width=max(2, lw // 3))
+    mr = s * 0.29
+    mx, my = cx - s * 0.04, cy - s * 0.08
+    d.ellipse((mx - mr, my - mr, mx + mr, my + mr), fill=255)
+    d.ellipse((mx - mr + s * 0.105, my - mr - s * 0.035, mx + mr + s * 0.105, my + mr - s * 0.035), fill=0)
+    for dx, dy, rr in ((0.20, -0.22, 0.036), (0.28, 0.02, 0.030), (0.06, 0.16, 0.024),
+                       (-0.28, 0.14, 0.028), (0.10, -0.04, 0.020), (-0.20, -0.24, 0.022)):
+        draw_diamond(d, cx + dx * s, cy + dy * s, rr * s, fill=255)
+    pts = ridge_points(cx, cy + s * 0.38, s * 0.82, amp=0.26)
+    d.line(pts, fill=255, width=max(3, lw - 2), joint="curve")
+
+
+def label_noche() -> Image.Image:
+    """Noche Alta: Gran Reserva extra brut; azul medianoche y oro."""
+    ink = (234, 228, 214)
+    ink_soft = (176, 190, 216)
+    L = Label(top=(24, 31, 58), bottom=(7, 10, 22), seed=1185, ink_rgb=ink, foil_pal=FOIL_GOLD,
+              grain=18.0, fibers=2800, fiber_rgb=(156, 174, 214), mottle=0.56)
+    t = L.targets
+    draw_frame(t, foil=True, inset=150, lw=6)
+    cx = W / 2
+    L.arch_foil("ALTAVIÑA", cinzel(150, 700), 28, 2600, cx, 214 + 2600)
+    L.text_ink((cx, 352), "GRAN RESERVA · MÉTODO TRADICIONAL", garamond(64, 620), (*ink_soft, 235), tracking=12)
+    draw_divider(L, cx, 402, 330, foil=True, width=5)
+
+    draw_noche(t, cx, 552, 156, lw=9)
+
+    L.text_foil((cx, 810), "Noche Alta", vibes(316))
+    L.text_foil((cx, 984), "EXTRA BRUT", cinzel(128, 700), tracking=46)
+    L.text_ink((cx, 1088), "2019 · 48 MESES SOBRE LÍAS · 1.180 M", garamond(68, 640), (*ink, 242), tracking=6)
+    draw_ridge(t, cx, 1156, 430, amp=0.24, lw=8)
+    L.text_ink((cx, 1236), "CHARDONNAY · PINOT NOIR · 850 BOTELLAS", garamond(60, 580), (*ink_soft, 228), tracking=4)
+    draw_divider(L, cx, 1290, 260, foil=True, width=4, gap=28)
+    L.text_ink((cx, 1340), "COSECHA NOCTURNA · TIRADA DE 850 BOTELLAS", garamond(56, 600), (*ink, 232), tracking=4)
+    L.text_ink((cx, 1396), "750 ML · LOS CHACAYES · MENDOZA · ARGENTINA", garamond(52, 580), (*ink_soft, 220), tracking=4)
+    return L.finish("noche-alta")
+
+
 def main() -> None:
-    imgs = [("cota-1180", label_cota()), ("hormiga-negra", label_hormiga()), ("altavina-malbec", label_malbec())]
+    imgs = [
+        ("cota-1180", label_cota()),
+        ("hormiga-negra", label_hormiga()),
+        ("altavina-malbec", label_malbec()),
+        ("cima-1210", label_cima()),
+        ("pedernal", label_pedernal()),
+        ("noche-alta", label_noche()),
+    ]
     save_preview(imgs)
 
 

@@ -27,7 +27,7 @@ Cada pieza fue recortada y graduada al color de la casa; los originales conserva
 | Pieza | Autoría / fuente | Licencia | Nota |
 |---|---|---|---|
 | HDRI de estudio `studio_small_08_2k.hdr` | Sergej Majboroda (Poly Haven) | CC0 1.0 | [Poly Haven](https://polyhaven.com/a/studio_small_08) — entorno de los retratos de botella y del giro de Cota 1180 |
-| Renders de botella Hormiga Negra, Cota 1180 y Altavina Malbec (hero transparente y escena de bodega con copa, uvas, aceitunas y corchos) | Pieza propia del proyecto | © | Modelado, materiales, etiqueta, cápsula, props y render realizados en Blender 5.3.1 (Cycles, CPU) con script reproducible en `tools/blender/scene.py` (`--set campo` para la escena de bodega); no son fotografías de productos reales |
+| Renders de botella Cima 1210, Pedernal, Noche Alta, Hormiga Negra, Cota 1180 y Altavina Malbec (hero transparente y escena de campo al atardecer con copa, uvas, aceitunas y corchos) | Pieza propia del proyecto | © | Modelado, materiales, etiqueta, cápsula, props y render realizados en Blender 5.3.1 (Cycles, CPU) con script reproducible en `tools/blender/scene.py` (`--set campo` para las escenas de campo); no son fotografías de productos reales |
 | Tipografías de las etiquetas (Cinzel, Cormorant Garamond, Pinyon Script, Great Vibes) | Google Fonts | SIL Open Font License 1.1 | Descargadas de `github.com/google/fonts` a `tools/fonts-master/`; se usan sólo para generar las texturas de etiqueta, no se sirven en la web |
 | Giro de Cota 1180 (11 fotogramas, ±30°) | Pieza propia del proyecto | © | Mismo script (`--mode turntable`), usado en el visor de la ficha y en el arrastre del hero de portada; no es 3D en tiempo real |
 

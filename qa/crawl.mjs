@@ -1,4 +1,4 @@
-// ALTAVIÑA — crawl de las 27 páginas: título, h1, imágenes rotas, overflow
+// ALTAVIÑA — crawl de las 30 páginas: título, h1, imágenes rotas, overflow
 // horizontal, errores de consola y respuestas HTTP >= 400.
 // Uso: node qa/crawl.mjs [http://127.0.0.1:4175]
 // Requiere playwright-core y Chrome (CHROME_PATH opcional).

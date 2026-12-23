@@ -1,4 +1,4 @@
-// ALTAVIÑA — hero de portada. Carrusel de tres vinos con render real:
+// ALTAVIÑA — hero de portada. Carrusel de cuatro vinos con render real:
 // autoplay con progreso, flechas, teclado y swipe; botón de la botella Cota
 // 1180 con arrastre sobre 11 fotogramas reales; polvo de oro en canvas 2D;
 // parallax suave de puntero y scroll; contadores. Todo se apaga con

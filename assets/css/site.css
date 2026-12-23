@@ -3032,7 +3032,7 @@ kbd {
 
 .hero__dots {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: clamp(0.5rem, 1.4vw, 1.1rem);
 }
 
@@ -3241,10 +3241,11 @@ kbd {
     gap: 0.5rem;
   }
   .hero__dot-head {
-    gap: 0.3rem;
+    gap: 0.1rem 0.3rem;
+    flex-wrap: wrap;
   }
   .hero__dot-name {
-    font-size: 0.84rem;
+    font-size: 0.72rem;
   }
   .hero__dot-num {
     font-size: 0.5rem;
@@ -7385,6 +7386,166 @@ kbd {
   }
 }
 
+/* ── home: los íconos ───────────────────────────────────────── */
+
+.icons {
+  position: relative;
+  overflow: clip;
+}
+
+.icons::before {
+  content: "";
+  position: absolute;
+  right: -10%;
+  top: -20%;
+  width: min(70vw, 820px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 16%, transparent) 0%, transparent 68%);
+  pointer-events: none;
+}
+
+.icons > .wrap {
+  position: relative;
+  z-index: 1;
+}
+
+.icon-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.25rem, 2.6vw, 2.25rem);
+}
+
+.icon-card {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 1.05rem;
+  min-width: 0;
+  align-content: start;
+}
+
+.icon-card__media {
+  position: relative;
+  display: block;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: var(--bg-2);
+  text-decoration: none;
+  color: inherit;
+  transition: border-color var(--dur-3) var(--ease-soft);
+}
+
+.icon-card:hover .icon-card__media,
+.icon-card:focus-within .icon-card__media {
+  border-color: var(--line-strong);
+}
+
+.icon-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: scale(1.015);
+  transition: transform 1.3s var(--ease-out);
+}
+
+.icon-card:hover .icon-card__media img,
+.icon-card:focus-within .icon-card__media img {
+  transform: scale(1.065);
+}
+
+.icon-card__index,
+.icon-card__tag {
+  position: absolute;
+  z-index: 2;
+  font-size: 0.5625rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #f3ead9;
+  background: rgba(10, 8, 7, 0.52);
+  border: 1px solid rgba(243, 234, 217, 0.24);
+  padding: 0.34rem 0.55rem;
+  backdrop-filter: blur(6px);
+  pointer-events: none;
+}
+
+.icon-card__index {
+  top: 0.8rem;
+  left: 0.8rem;
+}
+
+.icon-card__tag {
+  right: 0.8rem;
+  bottom: 0.8rem;
+}
+
+.icon-card__body {
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  gap: 0.4rem;
+  align-content: start;
+}
+
+.icon-card__body .eyebrow {
+  font-size: 0.55rem;
+  letter-spacing: 0.07em;
+}
+
+.icon-card h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 1.35rem + 1vw, 2.2rem);
+  font-weight: 380;
+  font-variation-settings: "opsz" 60;
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+}
+
+.icon-card h3 a {
+  text-decoration: none;
+}
+
+.icon-card h3 a:hover {
+  color: var(--accent-text);
+}
+
+.icon-card__note {
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  max-width: 42ch;
+}
+
+.icon-card__foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.5rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--line);
+}
+
+@media (max-width: 960px) {
+  .icon-grid {
+    grid-template-columns: 1fr;
+    gap: clamp(1.75rem, 5vw, 2.75rem);
+  }
+  .icon-card {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+    gap: clamp(1.1rem, 4vw, 2rem);
+    align-items: center;
+  }
+}
+
+@media (max-width: 600px) {
+  .icon-card {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+}
+
 /* ── motion.css ─────────────────────────────── */
 /* ALTAVIÑA — movimiento. Todo con causa: entrar, dibujar, cambiar de estado. */
 
@@ -7699,7 +7860,169 @@ summary:focus-visible {
   outline-offset: 3px;
 }
 
+/* ── capa global de movimiento (assets/js/modules/motion.js) ── */
+
+.scroll-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 2px;
+  z-index: 61;
+  pointer-events: none;
+  background: linear-gradient(90deg, #e07a63, #f3c38a);
+  transform: scaleX(var(--p, 0));
+  transform-origin: left center;
+  will-change: transform;
+}
+
+.hdr {
+  transition:
+    background-color 0.35s var(--ease-soft),
+    box-shadow 0.35s var(--ease-soft),
+    border-color 0.35s var(--ease-soft);
+}
+
+.hdr.is-scrolled {
+  background: color-mix(in srgb, var(--bg) 86%, transparent);
+  backdrop-filter: blur(14px) saturate(1.12);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.34);
+}
+
+/* banda de fotografía con paralaje de scroll */
+.photo-band .photo[data-parallax],
+.finca__band img[data-parallax] {
+  transform: translate3d(0, var(--py, 0px), 0) scale(1.14);
+  will-change: transform;
+}
+
+/* tarjetas que se inclinan con el puntero */
+.js [data-tilt] {
+  transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition:
+    transform 620ms var(--ease-out),
+    border-color var(--dur-3) var(--ease-soft);
+}
+
+.js [data-tilt].is-tilting {
+  transition:
+    transform 90ms linear,
+    border-color var(--dur-3) var(--ease-soft);
+}
+
+/* brillo que sigue al puntero sobre la tapa de los íconos */
+.icon-card__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: radial-gradient(460px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 236, 205, 0.2), transparent 58%);
+  opacity: 0;
+  transition: opacity 0.35s var(--ease-soft);
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+.icon-card:hover .icon-card__media::after,
+.icon-card:focus-within .icon-card__media::after {
+  opacity: 1;
+}
+
+/* botones magnéticos y flechas del hero */
+.js .btn--solid,
+.js .hero__arrow {
+  translate: var(--tx, 0px) var(--ty, 0px);
+  transition:
+    translate 0.32s var(--ease-out),
+    background-color var(--dur-2) var(--ease-soft),
+    color var(--dur-2) var(--ease-soft),
+    border-color var(--dur-2) var(--ease-soft),
+    transform 0.25s var(--ease-soft);
+}
+
+/* pasos del proceso: el que está en foco se marca */
+.process-step {
+  transition:
+    border-color 0.5s var(--ease-soft),
+    opacity 0.5s var(--ease-soft);
+}
+
+.process-step__num {
+  transition: color 0.4s var(--ease-soft);
+}
+
+.process-step.is-active {
+  border-top-color: color-mix(in srgb, var(--accent-text) 55%, transparent);
+}
+
+.process-step.is-active .process-step__num {
+  color: var(--accent-text);
+}
+
+/* cinta de palabras arriba del pie */
+.marquee {
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-2);
+  padding-block: 0.7rem;
+}
+
+.marquee__track {
+  display: flex;
+  width: max-content;
+  animation: marquee-slide 44s linear infinite;
+  will-change: transform;
+}
+
+.marquee:hover .marquee__track {
+  animation-play-state: paused;
+}
+
+.marquee__group {
+  display: flex;
+  align-items: center;
+  gap: 2.6rem;
+  padding-right: 2.6rem;
+}
+
+.marquee__group span {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+@keyframes marquee-slide {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .scroll-progress {
+    display: none;
+  }
+  .marquee__track {
+    animation: none;
+  }
+  .photo-band .photo[data-parallax],
+  .finca__band img[data-parallax] {
+    transform: none;
+  }
+  .js [data-tilt] {
+    transform: none;
+  }
+  .js .btn--solid,
+  .js .hero__arrow {
+    translate: none;
+  }
+  .hdr,
+  .process-step,
+  .process-step__num {
+    transition: none;
+  }
   .cota-line {
     stroke-dashoffset: 0;
     animation: none;

@@ -126,7 +126,7 @@ function paint() {
     body.innerHTML = `<div class="cart-empty">
       <p class="eyebrow">Selección vacía</p>
       <h2 class="serif" style="font-size:1.5rem">Todavía no elegiste nada.</h2>
-      <p>Las nueve etiquetas están a un clic. El carrito queda guardado en este dispositivo.</p>
+      <p>Las doce etiquetas están a un clic. El carrito queda guardado en este dispositivo.</p>
       <a class="btn btn--sm" href="vinos.html">Ver el catálogo</a>
     </div>`;
     foot.innerHTML = `<p class="shipping-note">Compra de demostración. No se procesa ningún pago.</p>`;

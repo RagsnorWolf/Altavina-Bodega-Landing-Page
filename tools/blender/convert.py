@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[2]
 SRC = ROOT / "_qa" / "render" / "final"
 OUT = ROOT / "assets" / "img" / "render"
 
-WINES = ["hormiga-negra", "cota-1180", "altavina-malbec"]
+WINES = ["cima-1210", "pedernal", "noche-alta", "hormiga-negra", "cota-1180", "altavina-malbec"]
 
 
 def save(im, path, quality, alpha=False):

@@ -101,12 +101,15 @@ function soilSvg() {
 }
 
 const HERO_PROMISE = {
-  "hormiga-negra": "El Malbec de la hilera más alta: 1.210 metros, edición limitada de 3.200 botellas.",
+  "cima-1210": "El gran vino de la casa: Malbec de la hilera superior de La Alta, veinte meses en foudre y 1.200 botellas numeradas.",
+  "pedernal": "Cabernet Franc de una sola parcela: pimienta negra, mora y un filo de sílex que corta como piedra.",
+  "noche-alta": "El gran espumante de la casa: extra brut, cuarenta y ocho meses sobre lías y una mousse que no se apura.",
   "cota-1180": "La parcela que le da nombre a la bodega: doce meses en foudre y una mineralidad que no se olvida.",
+  "hormiga-negra": "El Malbec de la hilera más alta: 1.210 metros, edición limitada de 3.200 botellas.",
   "altavina-malbec": "El Malbec de todos los días: fruta roja, piedra y una acidez que refresca la mesa.",
 };
 
-/** Hero de portada: carrusel de tres vinos con render real, anillo y progreso. */
+/** Hero de portada: carrusel de vinos con render real, anillo y progreso. */
 function homeHero(wines) {
   const first = wines[0];
   const shortPlot = (w) => String(w.plot.name).split("·")[0].trim();
@@ -134,12 +137,12 @@ function homeHero(wines) {
         <p class="hero__promise" data-hero-promise>${esc(HERO_PROMISE[first.id])}</p>
         <div class="hero__actions">
           <a class="btn btn--solid" href="experiencias.html#reservar">Reservar una visita</a>
-          <a class="btn" href="vinos.html">Ver los nueve vinos</a>
+          <a class="btn" href="vinos.html">Ver los doce vinos</a>
         </div>
         <dl class="hero__meta">
           <div><dt>Altitud</dt><dd><span data-count="1180" data-format="es">1.180</span> <small>m</small></dd></div>
           <div><dt>Hectáreas</dt><dd><span data-count="84">84</span></dd></div>
-          <div><dt>Etiquetas</dt><dd><span data-count="9" data-pad="2">09</span></dd></div>
+          <div><dt>Etiquetas</dt><dd><span data-count="12" data-pad="2">12</span></dd></div>
         </dl>
       </div>
       <div class="hero__stage" data-hero-stage data-active-id="${first.id}">
@@ -200,10 +203,32 @@ function homeHero(wines) {
 
 /* ── inicio ───────────────────────────────────────────────── */
 
+/** Tarjeta grande de la selección de íconos: render de escena + ficha. */
+function iconCard(wine, i) {
+  const href = `vino-${wine.id}.html`;
+  return `<article class="icon-card" data-reveal data-tilt style="--i:${i}">
+  <a class="icon-card__media" href="${href}" aria-label="${esc(wine.name)} ${wine.vintage}: ver ficha">
+    <img src="assets/img/render/${wine.id}-beauty.webp" width="780" height="1040" alt="Render de escena de la botella ${esc(wine.name)} ${wine.vintage} junto a una copa de vino, sobre mesa de madera con jardín al atardecer" loading="lazy" decoding="async">
+    <span class="icon-card__index mono" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span>
+    <span class="icon-card__tag mono" aria-hidden="true">${esc(wine.varietal)} · ${wine.vintage}</span>
+  </a>
+  <div class="icon-card__body">
+    <p class="eyebrow eyebrow--accent">${esc(wine.plot.name)} · ${px(wine.altitude)} m</p>
+    <h3><a href="${href}">${esc(wine.name)}</a></h3>
+    <p class="icon-card__note">${esc(wine.summary)}</p>
+    <div class="icon-card__foot">
+      <span class="price">${price(wine.price)}<small>${wine.format} · cosecha ${wine.vintage}</small></span>
+      <a class="arrow-link" href="${href}">Ver ficha <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</article>`;
+}
+
 export function home() {
   const featured = WINES.filter((w) => w.featured).slice(0, 3);
+  const icons = WINES.filter((w) => w.icon);
   const keep = ["gran-altavina", "reserva-de-familia", "metodo-tradicional"].map(getWine).filter(Boolean);
-  const heroWines = ["hormiga-negra", "cota-1180", "altavina-malbec"].map(getWine).filter(Boolean);
+  const heroWines = ["cima-1210", "pedernal", "noche-alta", "cota-1180"].map(getWine).filter(Boolean);
   const hormiga = getWine("hormiga-negra");
   const hormigaRender = RENDERED[hormiga.id]?.beauty;
   const descentWines = ["gran-altavina", "piedra-negra", "cota-1180"]
@@ -215,7 +240,7 @@ export function home() {
     "@type": "Winery",
     name: "Altavina",
     description:
-      "Bodega ficticia de altura en Los Chacayes, Valle de Uco. Nueve etiquetas de parcela a 1.180–1.210 m s.n.m.",
+      "Bodega ficticia de altura en Los Chacayes, Valle de Uco. Doce etiquetas de parcela a 1.180–1.210 m s.n.m.",
     url: SITE.url,
     image: `${SITE.url}/assets/img/og.jpg`,
     telephone: SITE.phone,
@@ -236,7 +261,7 @@ export function home() {
   return `${head({
     title: "",
     description:
-      "Altavina: bodega ficticia de altura en Los Chacayes, Valle de Uco. Nueve vinos de parcela entre 1.180 y 1.210 m, cosecha manual y series cortas. Sitio de demostración.",
+      "Altavina: bodega ficticia de altura en Los Chacayes, Valle de Uco. Doce vinos de parcela entre 1.180 y 1.210 m, cosecha manual y series cortas. Sitio de demostración.",
     file: "index.html",
     jsonLd,
     imageAlt: "Viñedo al atardecer en el Valle de Uco, frente a la cordillera de los Andes (fotografía de ambientación)",
@@ -266,10 +291,10 @@ ${altimeter()}
         </div>
       </div>
       <div class="stat-row" style="margin-top:clamp(2.5rem,5vw,4rem)" data-reveal>
-        <div class="stat"><span class="stat__value">1.180<span class="stat__unit">m</span></span><span class="stat__label">Altitud de la finca</span></div>
-        <div class="stat"><span class="stat__value">84<span class="stat__unit">ha</span></span><span class="stat__label">Hectáreas plantadas</span></div>
-        <div class="stat"><span class="stat__value">09<span class="stat__unit">etq.</span></span><span class="stat__label">Etiquetas embotelladas</span></div>
-        <div class="stat"><span class="stat__value">1998<span class="stat__unit">·</span></span><span class="stat__label">Primera cosecha</span></div>
+        <div class="stat"><span class="stat__value"><span data-count="1180" data-format="es">1.180</span><span class="stat__unit">m</span></span><span class="stat__label">Altitud de la finca</span></div>
+        <div class="stat"><span class="stat__value"><span data-count="84">84</span><span class="stat__unit">ha</span></span><span class="stat__label">Hectáreas plantadas</span></div>
+        <div class="stat"><span class="stat__value"><span data-count="12">12</span><span class="stat__unit">etq.</span></span><span class="stat__label">Etiquetas embotelladas</span></div>
+        <div class="stat"><span class="stat__value"><span data-count="1998">1998</span><span class="stat__unit">·</span></span><span class="stat__label">Primera cosecha</span></div>
       </div>
     </div>
   </section>
@@ -338,11 +363,26 @@ ${altimeter()}
     </div>
   </section>
 
+  <section class="section icons" id="iconos" data-cota="1205" data-cota-label="Los íconos">
+    <div class="wrap">
+      ${sectionHead({
+        eyebrow: "Selección de la casa",
+        title: "Los íconos.<br>Tres botellas, <em>tres alturas</em>.",
+        aside:
+          "Lo que la casa guarda para las mejores añadas: Malbec de la hilera superior de La Alta, Cabernet Franc del bloque de piedra y un extra brut de 48 meses sobre lías. Tiradas cortas, numeradas una por una.",
+      })}
+      <div class="icon-grid" data-icons>
+        ${icons.map((w, i) => iconCard(w, i)).join("\n")}
+      </div>
+      <p class="form-note" style="margin-top:1.75rem">Renders de escena hechos en Blender 5.3 (Cycles). Bodega, vinos, precios y disponibilidad son ficticios.</p>
+    </div>
+  </section>
+
   <section class="section" data-cota="1150" data-cota-label="El catálogo">
     <div class="wrap">
       ${sectionHead({
         eyebrow: "03 — Catálogo",
-        title: "Nueve etiquetas.<br>Ninguna de más.",
+        title: "Doce etiquetas.<br>Ninguna de más.",
         aside:
           "Cada vino sale de una parcela identificada. La añada, la altitud y el suelo están en la ficha, sin letra chica. Empezá por los tres que definen la casa.",
       })}
@@ -387,11 +427,11 @@ ${altimeter()}
         <figure class="edition__media" data-reveal>
           ${
             hormigaRender
-              ? `<img src="assets/img/render/${hormiga.id}-beauty.webp" width="780" height="1040" alt="Render de estudio de la botella Hormiga Negra ${hormiga.vintage} junto a una copa de vino, sobre piedra oscura" loading="lazy" decoding="async">`
+              ? `<img src="assets/img/render/${hormiga.id}-beauty.webp" width="780" height="1040" alt="Render de escena de la botella Hormiga Negra ${hormiga.vintage} junto a una copa de vino, sobre mesa de madera con jardín al atardecer" loading="lazy" decoding="async">`
               : ""
           }
           <figcaption>
-            <span class="eyebrow eyebrow--accent">Render de estudio</span>
+            <span class="eyebrow eyebrow--accent">Render de escena</span>
             <span class="mono">Hormiga Negra ${hormiga.vintage} · Malbec de 1.210 m · Blender Cycles</span>
           </figcaption>
         </figure>
@@ -558,7 +598,7 @@ export function vinos() {
   return `${head({
     title: "Vinos",
     description:
-      "Catálogo de Altavina: nueve vinos de parcela entre 1.180 y 1.210 metros en Los Chacayes, Valle de Uco. Fichas con suelo, crianza, guarda y maridaje. Demostración.",
+      "Catálogo de Altavina: doce vinos de parcela entre 1.180 y 1.210 metros en Los Chacayes, Valle de Uco. Fichas con suelo, crianza, guarda y maridaje. Demostración.",
     file: "vinos.html",
     jsonLd,
   })}
@@ -567,7 +607,7 @@ ${header("vinos")}
 <main id="contenido">
   ${pageHead({
     eyebrow: "Catálogo",
-    title: "Nueve vinos.<br>Ocho parcelas.",
+    title: "Doce vinos.<br>Ocho parcelas.",
     lead:
       "Cada etiqueta viene de un bloque identificado de la finca. Filtrá por tipo, varietal, cosecha o precio, y entrá a la ficha con notas de cata, guarda y maridaje.",
     crumbs: `<nav class="crumbs" aria-label="Migas de pan"><a href="index.html">Inicio</a><span aria-hidden="true">/</span><span aria-current="page">Vinos</span></nav>`,
@@ -587,6 +627,7 @@ ${header("vinos")}
         <select data-filter-varietal aria-label="Filtrar por varietal">
           <option value="todos">Varietal: todos</option>
           <option value="malbec">Malbec</option>
+          <option value="franc">Cabernet Franc</option>
           <option value="corte">Cortes</option>
           <option value="chardonnay">Chardonnay</option>
         </select>
@@ -616,13 +657,13 @@ ${header("vinos")}
 
   <section class="section">
     <div class="wrap">
-      <h2 class="sr-only">Los nueve vinos</h2>
+      <h2 class="sr-only">Los doce vinos</h2>
       <div class="catalog-grid" data-catalog-grid>
         ${WINES.map((w, i) => card(w, i + 1)).join("\n")}
       </div>
       <div class="empty" data-catalog-empty hidden style="margin-top:2rem">
         <h2>No hay vinos con esa combinación.</h2>
-        <p>Probá quitando un filtro o volviendo al catálogo completo. Hay nueve etiquetas disponibles.</p>
+        <p>Probá quitando un filtro o volviendo al catálogo completo. Hay doce etiquetas disponibles.</p>
         <button class="btn" type="button" data-filter-reset>Ver todos</button>
       </div>
       <p class="form-note" style="margin-top:2rem">Precios en pesos argentinos, botella de 750 ml. Stock y disponibilidad de demostración: nada se procesa ni se envía.</p>
@@ -721,13 +762,13 @@ ${header("vinos")}
       <div class="wine-hero">
         <div class="wine-media">
           <div class="wine-media__stage" data-reveal>
-            ${bottleImg(wine, { decorative: false, title: `Botella de ${wine.name} ${wine.vintage}${isRendered ? ", render fotorrealista de estudio" : ""}`, lazy: false })}
+            ${bottleImg(wine, { decorative: false, title: `Botella de ${wine.name} ${wine.vintage}${isRendered ? ", render fotorrealista" : ""}`, lazy: false })}
             ${seal(wine)}
           </div>
           <div class="wine-media__tools">
             ${
               isRendered
-                ? `<span class="mono muted">Render de estudio · ${wine.format}</span>
+                ? `<span class="mono muted">Render de escena · ${wine.format}</span>
             ${hasTT ? `<button class="btn btn--ghost btn--sm" type="button" data-open-render>Ver render</button>` : ""}`
                 : `<span class="mono muted">Etiqueta ilustrada · ${wine.format}</span>`
             }
@@ -809,11 +850,11 @@ ${header("vinos")}
         ${
           render?.beauty
             ? `<figure class="wine-render" data-reveal>
-          <img src="assets/img/render/${wine.id}-beauty.webp" width="780" height="1040" alt="Render de estudio de la botella ${esc(wine.name)} ${wine.vintage} junto a una copa de vino, sobre piedra oscura" loading="lazy" decoding="async">
+          <img src="assets/img/render/${wine.id}-beauty.webp" width="780" height="1040" alt="Render de la botella ${esc(wine.name)} ${wine.vintage} junto a una copa de vino, sobre mesa de madera con jardín al atardecer" loading="lazy" decoding="async">
           <figcaption>
-            <span class="eyebrow eyebrow--accent">Render de estudio</span>
-            <strong>${esc(wine.name)} en escena.</strong>
-            <span>Botella, etiqueta, cápsula y copa modeladas por código y renderizadas en <b>Blender 5.3 · Cycles</b> (CPU, denoise OIDN). El HDRI de estudio es <i>Studio Small 08</i>, de Sergej Majboroda (Poly Haven, CC0). Es un render ilustrativo del proyecto, no una fotografía del producto.</span>
+            <span class="eyebrow eyebrow--accent">Render de escena</span>
+            <strong>${esc(wine.name)} en la mesa.</strong>
+            <span>Botella, etiqueta, cápsula, copa y set modelados por código y renderizados en <b>Blender 5.3 · Cycles</b> (CPU, denoise OIDN). La escena es un set de demostración con jardín y bokeh al atardecer; no es una fotografía del producto.</span>
             ${hasTT ? `<button class="btn btn--ghost btn--sm" type="button" data-open-render>Ver giro de 11 fotogramas</button>` : ""}
           </figcaption>
         </figure>`
@@ -868,14 +909,14 @@ ${hasTT ? renderViewer() : ""}
 }
 
 /**
- * Visor del render de estudio (sólo Cota 1180): 11 fotogramas reales de
+ * Visor del render de Cota 1180 (sólo esa etiqueta): 11 fotogramas reales de
  * Blender que se recorren arrastrando, con flechas, botones o el slider.
  * Sin WebGL ni Three.js: ver assets/js/modules/viewer.js.
  */
 function renderViewer() {
   return `<div class="viewer" data-viewer hidden>
-  <div class="viewer__stage" data-viewer-stage tabindex="0" role="group" aria-label="Render de estudio de Cota 1180: arrastrá para girar la botella">
-    <img class="viewer__frame" data-viewer-frame src="assets/img/render/turntable/frame-05.webp" width="330" height="990" alt="Botella de Cota 1180 2021, render fotorrealista de estudio en Blender; vista frontal" draggable="false">
+  <div class="viewer__stage" data-viewer-stage tabindex="0" role="group" aria-label="Render de Cota 1180: arrastrá para girar la botella">
+    <img class="viewer__frame" data-viewer-frame src="assets/img/render/turntable/frame-05.webp" width="330" height="990" alt="Botella de Cota 1180 2021, render fotorrealista en Blender; vista frontal" draggable="false">
   </div>
   <button class="viewer__close drawer__close" type="button" data-close-render aria-label="Cerrar visor del render">✕</button>
   <div class="viewer__bar">
@@ -902,6 +943,7 @@ export function bodega() {
     ["2012", "Llega Isabel Arroyo", "Después de diez cosechas en Salta, la enóloga toma la dirección técnica. Baja la intervención, suma hormigón y reduce el uso de madera nueva."],
     ["2019", "Gran Altavina", "La cosecha permite la primera edición de Gran Altavina, sólo de la parcela más alta. Se producen 4.800 botellas con etiqueta ilustrada."],
     ["2024", "Nueve etiquetas, ocho parcelas", "El catálogo suma Hormiga Negra, de la hilera superior de La Alta, y queda en nueve vinos. Ninguna etiqueta supera las 12.000 botellas. La bodega trabaja con el 100 % de energía de origen solar."],
+    ["2026", "Tres íconos, doce etiquetas", "Llegan Cima 1210, Pedernal y Noche Alta: la selección de autor de la casa. Tres tiradas cortas y numeradas —1.200, 900 y 850 botellas— que llevan el catálogo a doce vinos sobre las mismas ocho parcelas."],
   ];
 
   const steps = [
@@ -1168,7 +1210,7 @@ export function maridajes() {
   return `${head({
     title: "Maridajes",
     description:
-      "Motor de maridaje de Altavina: elegí un plato y el sitio puntúa los nueve vinos por peso, grasa, sal, dulzor, picante y humo, con la regla que explica cada resultado.",
+      "Motor de maridaje de Altavina: elegí un plato y el sitio puntúa los doce vinos por peso, grasa, sal, dulzor, picante y humo, con la regla que explica cada resultado.",
     file: "maridajes.html",
     image: "assets/img/photos/racimo-1600.webp",
     imageAlt: "Racimo de uvas Malbec oscuras entre hojas de vid (fotografía de ambientación)",

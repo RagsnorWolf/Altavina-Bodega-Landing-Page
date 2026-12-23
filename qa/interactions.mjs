@@ -1,6 +1,7 @@
-// ALTAVIÑA — QA de interacción v5: carrusel del hero, arrastre del turntable,
-// edición limitada, catálogo de 9 vinos, fichas con render, visor de Cota 1180,
-// móvil 390 px y prefers-reduced-motion.
+// ALTAVIÑA — QA de interacción v6: carrusel del hero (4 vinos), sección de
+// íconos, arrastre del turntable, edición limitada, catálogo de 12 vinos,
+// fichas con render, visor de Cota 1180, capa de movimiento, móvil 390 px y
+// prefers-reduced-motion.
 // Uso: node qa/interactions.mjs [http://127.0.0.1:4175]
 // Requiere playwright-core y Chrome (CHROME_PATH opcional).
 import { chromium } from "playwright-core";
@@ -27,7 +28,18 @@ page.on("response", (r) => { if (r.status() >= 400) errs.push("HTTP" + r.status(
 page.setDefaultTimeout(12000);
 
 await page.goto(BASE + "index.html", { waitUntil: "load", timeout: 45000 });
-await page.waitForTimeout(3800);
+await page
+  .waitForFunction(
+    () => {
+      const p = parseFloat(document.querySelector(".hero__dot.is-active")?.style.getPropertyValue("--p") || "0");
+      const dds = [...document.querySelectorAll(".hero__meta dd")].map((d) => d.textContent.replace(/\s+/g, " ").trim());
+      return p > 0.26 && p < 0.9 && dds.join("|") === "1.180 m|84|12";
+    },
+    null,
+    { timeout: 20000 },
+  )
+  .catch(() => {});
+await page.waitForTimeout(200);
 const hero = await page.evaluate(() => {
   const sc = document.querySelector("[data-hero-showcase]");
   return {
@@ -39,10 +51,10 @@ const hero = await page.evaluate(() => {
     p: document.querySelector(".hero__dot.is-active")?.style.getPropertyValue("--p"),
   };
 });
-check("hero: 3 vinos destacados", hero.dots.length === 3, hero.dots.join(", "));
-check("hero: arranca en Hormiga Negra", hero.active === "hormiga-negra");
-check("hero: contadores 1.180 / 84 / 09", hero.meta.join("|") === "1.180 m|84|09", hero.meta.join(" | "));
-check("hero: 3 renders cargados", hero.imgs.length === 3 && hero.imgs.every((i) => i.ok));
+check("hero: 4 vinos destacados", hero.dots.length === 4, hero.dots.join(", "));
+check("hero: arranca en Cima 1210", hero.active === "cima-1210");
+check("hero: contadores 1.180 / 84 / 12", hero.meta.join("|") === "1.180 m|84|12", hero.meta.join(" | "));
+check("hero: 4 renders cargados", hero.imgs.length === 4 && hero.imgs.every((i) => i.ok));
 check("hero: autoplay avanza", parseFloat(hero.p) > 0, "p=" + hero.p);
 check("hero: escenario visible", hero.showcase && hero.showcase[0] > 300 && hero.showcase[1] > 300, JSON.stringify(hero.showcase));
 
@@ -54,9 +66,11 @@ const afterNext = await page.evaluate(() => ({
   link: document.querySelector("[data-hero-link]")?.getAttribute("href"),
   justOne: [...document.querySelectorAll("[data-hero-img]")].filter((i) => i.classList.contains("is-active")).map((i) => i.dataset.id),
 }));
-check("hero: flecha siguiente → Cota 1180", afterNext.id === "cota-1180" && afterNext.justOne.join() === "cota-1180", JSON.stringify(afterNext));
+check("hero: flecha siguiente → Pedernal", afterNext.id === "pedernal" && afterNext.justOne.join() === "pedernal", JSON.stringify(afterNext));
 
-// arrastre del turntable (Cota 1180)
+// arrastre del turntable (Cota 1180: tercer clic en dot desde el inicio)
+await page.click('[data-hero-dot][data-id="cota-1180"]');
+await page.waitForTimeout(600);
 const box = await page.locator("[data-hero-showcase]").boundingBox();
 await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
 await page.mouse.down();
@@ -79,20 +93,21 @@ check("hero: arrastre gira el turntable", drag.turning && drag.ttOk && drag.ttOp
 await page.keyboard.press("ArrowRight");
 await page.waitForTimeout(900);
 const afterKey = await page.evaluate(() => document.querySelector(".hero__dot.is-active")?.dataset.id);
-check("hero: teclado → Altavina Malbec", afterKey === "altavina-malbec", afterKey);
+check("hero: teclado → vuelve a Cima 1210", afterKey === "cima-1210", afterKey);
 
-await page.click('[data-hero-dot][data-id="hormiga-negra"]');
+await page.click('[data-hero-dot][data-id="noche-alta"]');
 await page.waitForTimeout(500);
 const afterDot = await page.evaluate(() => document.querySelector(".hero__dot.is-active")?.dataset.id);
-check("hero: click en dot → Hormiga Negra", afterDot === "hormiga-negra", afterDot);
+check("hero: click en dot → Noche Alta", afterDot === "noche-alta", afterDot);
 
 await page.evaluate(async () => {
-  for (let y = 0; y < document.body.scrollHeight; y += 700) {
+  for (let y = 0; y < document.body.scrollHeight; y += 500) {
     window.scrollTo(0, y);
-    await new Promise((r) => setTimeout(r, 110));
+    await new Promise((r) => setTimeout(r, 160));
   }
 });
-await page.waitForTimeout(900);
+await page.waitForFunction(() => [...document.images].every((i) => i.complete && i.naturalWidth > 0), null, { timeout: 12000 }).catch(() => {});
+await page.waitForTimeout(400);
 const brokenHome = await page.evaluate(() => [...document.images].filter((i) => !(i.complete && i.naturalWidth > 0)).map((i) => i.currentSrc || i.src));
 check("home: sin imágenes rotas", brokenHome.length === 0, brokenHome.join(", "));
 
@@ -103,6 +118,34 @@ const edition = await page.evaluate(() => {
 });
 check("home: sección 04 Edición limitada", edition.ok && edition.imgOk, JSON.stringify(edition));
 
+const iconos = await page.evaluate(() => {
+  const cards = [...document.querySelectorAll("#iconos .icon-card")];
+  return {
+    n: cards.length,
+    ids: cards.map((c) => c.querySelector("a[href^='vino-']")?.getAttribute("href")),
+    imgs: cards.map((c) => c.querySelector("img")).map((i) => ({
+      src: i?.currentSrc.split("/").pop(),
+      ok: !!i && i.complete && i.naturalWidth > 0,
+    })),
+    bar: !!document.querySelector(".scroll-progress"),
+    p: parseFloat(document.querySelector(".scroll-progress")?.style.getPropertyValue("--p") || "0"),
+    marquee: getComputedStyle(document.querySelector(".marquee__track")).animationName,
+    tilt: getComputedStyle(cards[0]).transform !== "none" || cards[0].hasAttribute("data-tilt"),
+  };
+});
+check(
+  "home: sección Los íconos con 3 renders de escena",
+  iconos.n === 3 &&
+    iconos.imgs.every((i) => i.ok && /-beauty\.webp$/.test(i.src || "")) &&
+    iconos.ids.join(",") === "vino-cima-1210.html,vino-pedernal.html,vino-noche-alta.html",
+  JSON.stringify(iconos),
+);
+check(
+  "motion: barra de progreso, marquee y tilt activos",
+  iconos.bar && iconos.p > 0.05 && iconos.marquee === "marquee-slide" && iconos.tilt,
+  JSON.stringify({ bar: iconos.bar, p: iconos.p, marquee: iconos.marquee, tilt: iconos.tilt }),
+);
+
 /* ── 2. catálogo ──────────────────────────────────────────── */
 await page.goto(BASE + "vinos.html", { waitUntil: "load", timeout: 45000 });
 await page.waitForTimeout(800);
@@ -112,11 +155,11 @@ const cat = await page.evaluate(() => ({
   h1: document.querySelector("h1")?.textContent.replace(/\s+/g, " ").trim(),
   rendered: [...document.querySelectorAll(".catalog-grid .bottle--render")].map((i) => ({ src: i.currentSrc.split("/").pop(), ok: i.complete && i.naturalWidth > 0 })),
 }));
-check("catálogo: 9 vinos", cat.cards === 9 && /9/.test(cat.count || ""), JSON.stringify({ count: cat.count, h1: cat.h1 }));
-check("catálogo: 3 tarjetas con render", cat.rendered.length === 3 && cat.rendered.every((i) => i.ok), cat.rendered.map((i) => i.src).join(", "));
+check("catálogo: 12 vinos", cat.cards === 12 && /12/.test(cat.count || ""), JSON.stringify({ count: cat.count, h1: cat.h1 }));
+check("catálogo: 6 tarjetas con render", cat.rendered.length === 6 && cat.rendered.every((i) => i.ok), cat.rendered.map((i) => i.src).join(", "));
 
 /* ── 3. fichas ────────────────────────────────────────────── */
-const rendered = ["hormiga-negra", "cota-1180", "altavina-malbec"];
+const rendered = ["cima-1210", "pedernal", "noche-alta", "hormiga-negra", "cota-1180", "altavina-malbec"];
 for (const id of rendered) {
   await page.goto(BASE + `vino-${id}.html`, { waitUntil: "load", timeout: 45000 });
   await page.waitForTimeout(800);
@@ -187,7 +230,7 @@ const mob = await page.evaluate(() => {
   };
 });
 check("móvil 390: sin overflow horizontal", mob.sw <= mob.cw, `${mob.sw} <= ${mob.cw}`);
-check("móvil 390: hero y escenario visibles", mob.active === "hormiga-negra" && mob.showcase && mob.showcase[0] > 100 && mob.showcase[1] > 100, JSON.stringify(mob));
+check("móvil 390: hero y escenario visibles", mob.active === "cima-1210" && mob.showcase && mob.showcase[0] > 100 && mob.showcase[1] > 100, JSON.stringify(mob));
 
 const ignore = /favicon|ERR_ABORTED|googleapis/;
 const bad = errs.filter((e) => !ignore.test(e));
@@ -207,9 +250,21 @@ const reduced = await rm.evaluate(() => {
     ring: getComputedStyle(document.querySelector(".hero__ring")).animationName,
     wrap: getComputedStyle(document.querySelector(".hero__bottle-wrap")).animationName,
     meta: [...document.querySelectorAll(".hero__meta dd")].map((d) => d.textContent.replace(/\s+/g, " ").trim()),
+    bar: getComputedStyle(document.querySelector(".scroll-progress")).display,
+    marquee: getComputedStyle(document.querySelector(".marquee__track")).animationName,
   };
 });
-check("reduced-motion: hero estático y meta en estado final", reduced.active === "hormiga-negra" && reduced.p === "" && reduced.ring === "none" && reduced.wrap === "none" && reduced.meta.join("|") === "1.180 m|84|09", JSON.stringify(reduced));
+check(
+  "reduced-motion: hero estático, meta final y motion apagado",
+  reduced.active === "cima-1210" &&
+    reduced.p === "" &&
+    reduced.ring === "none" &&
+    reduced.wrap === "none" &&
+    reduced.meta.join("|") === "1.180 m|84|12" &&
+    reduced.bar === "none" &&
+    reduced.marquee === "none",
+  JSON.stringify(reduced),
+);
 await rmCtx.close();
 
 await browser.close();

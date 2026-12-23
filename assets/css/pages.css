@@ -517,7 +517,7 @@
 
 .hero__dots {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: clamp(0.5rem, 1.4vw, 1.1rem);
 }
 
@@ -726,10 +726,11 @@
     gap: 0.5rem;
   }
   .hero__dot-head {
-    gap: 0.3rem;
+    gap: 0.1rem 0.3rem;
+    flex-wrap: wrap;
   }
   .hero__dot-name {
-    font-size: 0.84rem;
+    font-size: 0.72rem;
   }
   .hero__dot-num {
     font-size: 0.5rem;
@@ -4867,5 +4868,165 @@
   .diario-feature:hover .diario-feature__media .photo,
   .explore-card:hover .explore-card__media .photo {
     transform: none;
+  }
+}
+
+/* ── home: los íconos ───────────────────────────────────────── */
+
+.icons {
+  position: relative;
+  overflow: clip;
+}
+
+.icons::before {
+  content: "";
+  position: absolute;
+  right: -10%;
+  top: -20%;
+  width: min(70vw, 820px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 16%, transparent) 0%, transparent 68%);
+  pointer-events: none;
+}
+
+.icons > .wrap {
+  position: relative;
+  z-index: 1;
+}
+
+.icon-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.25rem, 2.6vw, 2.25rem);
+}
+
+.icon-card {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 1.05rem;
+  min-width: 0;
+  align-content: start;
+}
+
+.icon-card__media {
+  position: relative;
+  display: block;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: var(--bg-2);
+  text-decoration: none;
+  color: inherit;
+  transition: border-color var(--dur-3) var(--ease-soft);
+}
+
+.icon-card:hover .icon-card__media,
+.icon-card:focus-within .icon-card__media {
+  border-color: var(--line-strong);
+}
+
+.icon-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: scale(1.015);
+  transition: transform 1.3s var(--ease-out);
+}
+
+.icon-card:hover .icon-card__media img,
+.icon-card:focus-within .icon-card__media img {
+  transform: scale(1.065);
+}
+
+.icon-card__index,
+.icon-card__tag {
+  position: absolute;
+  z-index: 2;
+  font-size: 0.5625rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #f3ead9;
+  background: rgba(10, 8, 7, 0.52);
+  border: 1px solid rgba(243, 234, 217, 0.24);
+  padding: 0.34rem 0.55rem;
+  backdrop-filter: blur(6px);
+  pointer-events: none;
+}
+
+.icon-card__index {
+  top: 0.8rem;
+  left: 0.8rem;
+}
+
+.icon-card__tag {
+  right: 0.8rem;
+  bottom: 0.8rem;
+}
+
+.icon-card__body {
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  gap: 0.4rem;
+  align-content: start;
+}
+
+.icon-card__body .eyebrow {
+  font-size: 0.55rem;
+  letter-spacing: 0.07em;
+}
+
+.icon-card h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 1.35rem + 1vw, 2.2rem);
+  font-weight: 380;
+  font-variation-settings: "opsz" 60;
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+}
+
+.icon-card h3 a {
+  text-decoration: none;
+}
+
+.icon-card h3 a:hover {
+  color: var(--accent-text);
+}
+
+.icon-card__note {
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  max-width: 42ch;
+}
+
+.icon-card__foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.5rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--line);
+}
+
+@media (max-width: 960px) {
+  .icon-grid {
+    grid-template-columns: 1fr;
+    gap: clamp(1.75rem, 5vw, 2.75rem);
+  }
+  .icon-card {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+    gap: clamp(1.1rem, 4vw, 2rem);
+    align-items: center;
+  }
+}
+
+@media (max-width: 600px) {
+  .icon-card {
+    grid-template-columns: 1fr;
+    align-items: start;
   }
 }

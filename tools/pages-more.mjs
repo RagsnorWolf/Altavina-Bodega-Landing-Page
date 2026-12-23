@@ -742,7 +742,7 @@ ${header("legal")}
         <p class="small muted" data-wipe-status role="status" style="margin-top:.75rem"></p>
 
         <h2>4. Propiedad intelectual</h2>
-        <p>Las ilustraciones y recursos gráficos del sitio fueron generados para este proyecto. Los renders fotorrealistas de las botellas <b>Hormiga Negra</b>, <b>Cota 1180</b> y <b>Altavina Malbec</b> (portada, fichas y escena de estudio) y el giro de 11 fotogramas de Cota 1180 son piezas propias modeladas y renderizadas en <b>Blender 5.3.1</b> (Cycles, CPU) mediante un script reproducible (<code>tools/blender/scene.py</code>); usan como iluminación de estudio el HDRI <i>Studio Small 08</i> de Sergej Majboroda (Poly Haven, <a href="https://polyhaven.com/a/studio_small_08" rel="license noopener" target="_blank">CC0 1.0</a>). No son fotografías de productos reales. Las fotografías de ambientación se usan bajo licencias Creative Commons o de dominio público y se atribuyen en el punto 7. Las tipografías Fraunces e Instrument Sans se distribuyen bajo SIL Open Font License. El resto del contenido es ficticio y se usa con fines de demostración.</p>
+        <p>Las ilustraciones y recursos gráficos del sitio fueron generados para este proyecto. Los renders fotorrealistas de las botellas <b>Cima 1210</b>, <b>Pedernal</b>, <b>Noche Alta</b>, <b>Hormiga Negra</b>, <b>Cota 1180</b> y <b>Altavina Malbec</b> (portada, fichas y escenas de campo) y el giro de 11 fotogramas de Cota 1180 son piezas propias modeladas y renderizadas en <b>Blender 5.3.1</b> (Cycles, CPU) mediante un script reproducible (<code>tools/blender/scene.py</code>); usan como iluminación el HDRI <i>Studio Small 08</i> de Sergej Majboroda (Poly Haven, <a href="https://polyhaven.com/a/studio_small_08" rel="license noopener" target="_blank">CC0 1.0</a>). Son renders ilustrativos de un set de demostración con jardín al atardecer, no fotografías de productos reales. Las fotografías de ambientación se usan bajo licencias Creative Commons o de dominio público y se atribuyen en el punto 7. Las tipografías Fraunces e Instrument Sans se distribuyen bajo SIL Open Font License. El resto del contenido es ficticio y se usa con fines de demostración.</p>
 
         <h2>5. Condiciones de uso</h2>
         <p>El sitio se ofrece como muestra de capacidades de diseño y desarrollo. No se ofrece ningún producto ni servicio real, y ninguna compra o reserva genera obligación alguna para ninguna de las partes.</p>
@@ -752,7 +752,7 @@ ${header("legal")}
 
         <h2 id="fotografias">7. Créditos fotográficos</h2>
         <p>Las fotografías de este sitio son piezas de <strong>ambientación</strong>: ilustran el paisaje, el oficio y el clima del vino, pero <strong>no muestran la bodega, la finca ni las botellas de Altavina</strong>, que son ficticias. Provienen de Wikimedia Commons bajo licencias Creative Commons o de dominio público; cada una se atribuye a su autor y licencia. El recorte y el tratamiento de color son del proyecto.</p>
-        <p>Los renders fotorrealistas de las botellas <strong>Hormiga Negra</strong>, <strong>Cota 1180</strong> y <strong>Altavina Malbec</strong> (imagen de portada, ficha de vino y escena de estudio) y el giro de 11 fotogramas de Cota 1180 fueron modelados y renderizados por el proyecto en <strong>Blender 5.3.1 (Cycles, CPU)</strong>. La iluminación de estudio usa el HDRI <em>Studio Small 08</em> de Sergej Majboroda (<a href="https://polyhaven.com/a/studio_small_08" rel="license noopener" target="_blank">Poly Haven, CC0 1.0</a>). No son fotografías de productos reales.</p>
+        <p>Los renders fotorrealistas de las botellas <strong>Cima 1210</strong>, <strong>Pedernal</strong>, <strong>Noche Alta</strong>, <strong>Hormiga Negra</strong>, <strong>Cota 1180</strong> y <strong>Altavina Malbec</strong> (portada, ficha de vino y escena de campo) y el giro de 11 fotogramas de Cota 1180 fueron modelados y renderizados por el proyecto en <strong>Blender 5.3.1 (Cycles, CPU)</strong>. Son renders ilustrativos de un set de demostración con jardín al atardecer, no fotografías de productos reales. La iluminación usa el HDRI <em>Studio Small 08</em> de Sergej Majboroda (<a href="https://polyhaven.com/a/studio_small_08" rel="license noopener" target="_blank">Poly Haven, CC0 1.0</a>).</p>
                 <ul class="credits">
           ${PHOTO_CREDITS.map(
             (c) => `<li>
@@ -790,7 +790,7 @@ ${header("")}
     <p class="nf__num" aria-hidden="true">404</p>
     <p class="eyebrow">Fuera de cota</p>
     <h1>Esta página no está en el mapa.</h1>
-    <p class="lede">Puede que el enlace haya cambiado o que la botella ya no esté en catálogo. Probá desde el inicio o mirá las nueve etiquetas.</p>
+    <p class="lede">Puede que el enlace haya cambiado o que la botella ya no esté en catálogo. Probá desde el inicio o mirá las doce etiquetas.</p>
     <div class="cluster"><a class="btn btn--solid" href="index.html">Volver al inicio</a><a class="btn btn--ghost" href="vinos.html">Ver los vinos</a></div>
   </section>
 </main>

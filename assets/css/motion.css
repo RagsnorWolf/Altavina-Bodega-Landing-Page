@@ -311,7 +311,169 @@ summary:focus-visible {
   outline-offset: 3px;
 }
 
+/* ── capa global de movimiento (assets/js/modules/motion.js) ── */
+
+.scroll-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 2px;
+  z-index: 61;
+  pointer-events: none;
+  background: linear-gradient(90deg, #e07a63, #f3c38a);
+  transform: scaleX(var(--p, 0));
+  transform-origin: left center;
+  will-change: transform;
+}
+
+.hdr {
+  transition:
+    background-color 0.35s var(--ease-soft),
+    box-shadow 0.35s var(--ease-soft),
+    border-color 0.35s var(--ease-soft);
+}
+
+.hdr.is-scrolled {
+  background: color-mix(in srgb, var(--bg) 86%, transparent);
+  backdrop-filter: blur(14px) saturate(1.12);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.34);
+}
+
+/* banda de fotografía con paralaje de scroll */
+.photo-band .photo[data-parallax],
+.finca__band img[data-parallax] {
+  transform: translate3d(0, var(--py, 0px), 0) scale(1.14);
+  will-change: transform;
+}
+
+/* tarjetas que se inclinan con el puntero */
+.js [data-tilt] {
+  transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition:
+    transform 620ms var(--ease-out),
+    border-color var(--dur-3) var(--ease-soft);
+}
+
+.js [data-tilt].is-tilting {
+  transition:
+    transform 90ms linear,
+    border-color var(--dur-3) var(--ease-soft);
+}
+
+/* brillo que sigue al puntero sobre la tapa de los íconos */
+.icon-card__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: radial-gradient(460px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 236, 205, 0.2), transparent 58%);
+  opacity: 0;
+  transition: opacity 0.35s var(--ease-soft);
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+.icon-card:hover .icon-card__media::after,
+.icon-card:focus-within .icon-card__media::after {
+  opacity: 1;
+}
+
+/* botones magnéticos y flechas del hero */
+.js .btn--solid,
+.js .hero__arrow {
+  translate: var(--tx, 0px) var(--ty, 0px);
+  transition:
+    translate 0.32s var(--ease-out),
+    background-color var(--dur-2) var(--ease-soft),
+    color var(--dur-2) var(--ease-soft),
+    border-color var(--dur-2) var(--ease-soft),
+    transform 0.25s var(--ease-soft);
+}
+
+/* pasos del proceso: el que está en foco se marca */
+.process-step {
+  transition:
+    border-color 0.5s var(--ease-soft),
+    opacity 0.5s var(--ease-soft);
+}
+
+.process-step__num {
+  transition: color 0.4s var(--ease-soft);
+}
+
+.process-step.is-active {
+  border-top-color: color-mix(in srgb, var(--accent-text) 55%, transparent);
+}
+
+.process-step.is-active .process-step__num {
+  color: var(--accent-text);
+}
+
+/* cinta de palabras arriba del pie */
+.marquee {
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-2);
+  padding-block: 0.7rem;
+}
+
+.marquee__track {
+  display: flex;
+  width: max-content;
+  animation: marquee-slide 44s linear infinite;
+  will-change: transform;
+}
+
+.marquee:hover .marquee__track {
+  animation-play-state: paused;
+}
+
+.marquee__group {
+  display: flex;
+  align-items: center;
+  gap: 2.6rem;
+  padding-right: 2.6rem;
+}
+
+.marquee__group span {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+@keyframes marquee-slide {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .scroll-progress {
+    display: none;
+  }
+  .marquee__track {
+    animation: none;
+  }
+  .photo-band .photo[data-parallax],
+  .finca__band img[data-parallax] {
+    transform: none;
+  }
+  .js [data-tilt] {
+    transform: none;
+  }
+  .js .btn--solid,
+  .js .hero__arrow {
+    translate: none;
+  }
+  .hdr,
+  .process-step,
+  .process-step__num {
+    transition: none;
+  }
   .cota-line {
     stroke-dashoffset: 0;
     animation: none;

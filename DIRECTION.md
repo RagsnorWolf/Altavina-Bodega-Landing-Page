@@ -1,16 +1,22 @@
 # ALTAVIÑA — dirección (v4, «Cota» + cuaderno)
 
-> **Nota v5 (vigente).** La dirección creativa de este documento se mantiene,
+> **Nota v6 (vigente).** La dirección creativa de este documento se mantiene,
 > pero lo descrito en «Firmas», «Motion» y «3D» sobre el hero con Three.js y el
-> visor 3D procedural quedó **reemplazado en la v5**: los renders de producto
-> son piezas fotorrealistas hechas en **Blender 5.3.1 (Cycles, CPU)** de tres
-> etiquetas (Hormiga Negra, Cota 1180 y Altavina Malbec); la portada es un
-> **carrusel de tres vinos** con esos renders y un **giro arrastrable de 11
-> fotogramas** de Cota 1180 (el mismo visor en su ficha); se sumó la novena
-> etiqueta **Hormiga Negra** (Parcela 9 · La Alta, 1.210 m) con la sección
-> **«04 — Edición limitada»**; y el sitio ya **no carga Three.js ni WebGL**.
-> Cifras y detalle técnico vigentes (27 páginas, 9 vinos, 26 URLs de sitemap):
-> ver `README.md`.
+> visor 3D procedural quedó **reemplazado**: los renders de producto son piezas
+> fotorrealistas hechas en **Blender 5.3.1 (Cycles, CPU)** de seis etiquetas
+> (Cima 1210, Pedernal, Noche Alta, Hormiga Negra, Cota 1180 y Altavina
+> Malbec) sobre set de campo al atardecer; la portada es un **carrusel de
+> cuatro vinos** con esos renders y un **giro arrastrable de 11 fotogramas** de
+> Cota 1180 (el mismo visor en su ficha); la v5 sumó la novena etiqueta
+> **Hormiga Negra** (Parcela 9 · La Alta, 1.210 m) con la sección **«04 —
+> Edición limitada»** y la v6 sumó tres vinos ícono —**Cima 1210**, **Pedernal**
+> y **Noche Alta**— con sección propia **«Los íconos»** en la portada, dejó
+> **12 etiquetas** en 8 parcelas, estrenó una **capa de movimiento global**
+> (`motion.js`: progreso de lectura, cabecera condensada, contadores, tilt,
+> botones magnéticos, paralaje, paso activo del proceso, marquee en el pie)
+> apagada con `prefers-reduced-motion`, y el sitio **no carga Three.js ni
+> WebGL**. Cifras y detalle técnico vigentes (30 páginas, 12 vinos, 29 URLs de
+> sitemap): ver `README.md`.
 
 **Tesis:** una bodega de altura en Los Chacayes que embotella ocho parcelas
 entre 1.180 y 1.210 m. La web no es un catálogo: es un **dossier de altura**

@@ -28,7 +28,7 @@ export const NAV = [
 ];
 
 export const MENU = [
-  { href: "vinos.html", label: "Vinos", key: "vinos", note: "Nueve etiquetas de parcela" },
+  { href: "vinos.html", label: "Vinos", key: "vinos", note: "Doce etiquetas de parcela" },
   { href: "vinedos.html", label: "Viñedos", key: "vinedos", note: "Mapa de las ocho parcelas" },
   { href: "bodega.html", label: "Bodega", key: "bodega", note: "La finca y el proceso" },
   { href: "diario.html", label: "Cuaderno", key: "diario", note: "Notas desde los 1.180 m" },
@@ -43,7 +43,7 @@ export const MENU = [
 
 export const PAGES = [
   { href: "index.html", label: "Inicio", desc: "Bodega de altura en Los Chacayes, Valle de Uco." },
-  { href: "vinos.html", label: "Vinos", desc: "Catálogo de nueve etiquetas de parcela." },
+  { href: "vinos.html", label: "Vinos", desc: "Catálogo de doce etiquetas de parcela." },
   { href: "bodega.html", label: "Bodega", desc: "La finca, el suelo, el proceso y la mano del enólogo." },
   { href: "vinedos.html", label: "Viñedos", desc: "Mapa interactivo de las ocho parcelas: altitud, suelo y vino." },
   { href: "diario.html", label: "Cuaderno de altura", desc: "Cuatro notas de la enóloga y del equipo sobre altura, caliza, cosecha y guarda." },

@@ -294,7 +294,7 @@ ${altimeter()}
         </div>
         <div class="manifesto__aside">
           <p>Una degustación dura una hora y ya cambia la forma de leer estas parcelas. Si querés recorrer el viñedo, la cosecha con el enólogo se hace sólo en marzo y abril.</p>
-          <div class="cluster"><a class="btn btn--solid" href="experiencias.html#reservar">Reservar una visita</a><a class="btn btn--ghost" href="vinos.html">Ver los nueve vinos</a></div>
+          <div class="cluster"><a class="btn btn--solid" href="experiencias.html#reservar">Reservar una visita</a><a class="btn btn--ghost" href="vinos.html">Ver los doce vinos</a></div>
         </div>
       </div>
     </div>
@@ -473,8 +473,8 @@ ${header("diario")}
           <h2 class="section-title" style="font-size:clamp(2rem,1.5rem+2.8vw,3.8rem);margin-top:1rem">Del cuaderno<br>a la <em>copa</em>.</h2>
         </div>
         <div class="manifesto__aside">
-          <p>Si una nota te dejó con ganas de probar, las nueve etiquetas están a un clic. Y si querés venir, la reserva se hace en línea con cupo real por franja.</p>
-          <div class="cluster"><a class="btn btn--solid" href="vinos.html">Ver los nueve vinos</a><a class="btn btn--ghost" href="experiencias.html#reservar">Reservar una visita</a></div>
+          <p>Si una nota te dejó con ganas de probar, las doce etiquetas están a un clic. Y si querés venir, la reserva se hace en línea con cupo real por franja.</p>
+          <div class="cluster"><a class="btn btn--solid" href="vinos.html">Ver los doce vinos</a><a class="btn btn--ghost" href="experiencias.html#reservar">Reservar una visita</a></div>
         </div>
       </div>
     </div>

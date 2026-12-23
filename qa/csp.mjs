@@ -1,5 +1,5 @@
 // ALTAVIÑA — coherencia entre la CSP de vercel.json y el HTML generado.
-// Comprueba que cada <script> ejecutable inline de las 27 páginas esté
+// Comprueba que cada <script> ejecutable inline de las 30 páginas esté
 // autorizado por su hash sha256 en script-src, y que no haya handlers on*.
 // Uso: node qa/csp.mjs
 import { readFileSync, readdirSync } from "node:fs";

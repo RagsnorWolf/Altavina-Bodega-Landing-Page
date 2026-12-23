@@ -157,11 +157,24 @@ export function header(active) {
 /* ── pie ───────────────────────────────────────────────────── */
 
 export function footer() {
+  const marqueeWords = [
+    "Valle de Uco",
+    "1.180 m s.n.m.",
+    "Cosecha manual",
+    "Doce etiquetas",
+    "Ocho parcelas",
+    "Serie corta",
+    "Los Chacayes · Mendoza",
+  ];
+  const marqueeGroup = `<div class="marquee__group">${marqueeWords.map((w) => `<span>${w}</span>`).join("")}</div>`;
   return `<footer class="ftr">
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track">${marqueeGroup}${marqueeGroup}</div>
+  </div>
   <div class="wrap">
     <div class="ftr__top">
       <p class="ftr__word">Alta<em>viña</em></p>
-      <p class="ftr__claim">Nueve etiquetas de parcela entre 1.180 y 1.210 metros. Cosecha manual, series cortas, una sola idea: que la altura se sienta en la copa.</p>
+      <p class="ftr__claim">Doce etiquetas de parcela entre 1.180 y 1.210 metros. Cosecha manual, series cortas, una sola idea: que la altura se sienta en la copa.</p>
     </div>
     <div class="ftr__cols">
       <div class="ftr__col">
@@ -338,12 +351,12 @@ export function pageHead({ eyebrow, title, lead, aside, crumbs, id = "page-title
 }
 
 export function sectionHead({ eyebrow, title, aside, id }) {
-  return `<div class="section-head">
+  return `<div class="section-head" data-reveal>
   <div>
     <p class="eyebrow">${eyebrow}</p>
     <h2 class="section-title"${id ? ` id="${id}"` : ""}>${title}</h2>
   </div>
-  <div class="section-head__aside"><p>${aside}</p></div>
+  <div class="section-head__aside" style="--i:1"><p>${aside}</p></div>
 </div>`;
 }
 

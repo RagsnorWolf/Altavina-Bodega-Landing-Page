@@ -14,6 +14,7 @@ boot(true, () => import("./modules/nav.js").then((m) => m.initNav()));
 boot(true, () => import("./modules/cart.js").then((m) => m.initCart()));
 boot(true, () => import("./modules/search.js").then((m) => m.initSearch()));
 boot(true, () => import("./modules/reveal.js").then((m) => m.initReveal()));
+boot(true, () => import("./modules/motion.js").then((m) => m.initMotion()));
 boot(true, () => import("./modules/chrome.js").then((m) => m.initChrome()));
 
 /* piezas de portada */
